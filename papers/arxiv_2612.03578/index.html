@@ -547,7 +547,7 @@ div.pswp__img--placeholder,
     </aside>
     <main class="academic-main"><article><div class="markdown-image-gallery"><p><a href="../../date/">← 返回日报目录</a></p>
 <h1 id="complete3d-unified-3d-scene-reconstruction-and-completion">Complete3D: Unified 3D Scene Reconstruction and Completion</h1>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03578">arXiv</a> · <a href="https://huggingface.co/papers/2612.03578">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03578">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03578v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.03578">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03578">AlphaXiv</a></p>
 <p><strong>一句话主题：</strong> 面向不完整点云的三维场景重建与补全</p>
 <p><strong>领域标签：</strong> 计算机视觉 / 三维场景重建 / 点云补全</p>
 <h2 id="快速理解">快速理解</h2>
@@ -572,6 +572,7 @@ div.pswp__img--placeholder,
 <h2 id="4-推理阶段整体流程与基模-约400字">4. 推理阶段整体流程与基模（约400字）</h2>
 <p>实际部署时，Complete3D 以 GenRecon（其场景生成路线继承 TRELLIS.2）为生成基模，负责在条件特征下把噪声变成结构、几何和材质的压缩表示；配套解码器把这些表示变成可导出的网格和纹理。</p>
 <ol><li>输入：部分点云（扫描或图像预测）、可选带位姿图像、可选布局框 → 黑箱模块：统一到同一场景坐标系；点端点标为占用，沿观测射线到端点前标为自由空间，其余标为未知；图像提取视觉特征，布局框栅格化为空间证据 → 输出/交给下一步：空间对齐的条件特征场，交给结构生成。</li><li>输入：条件特征场与随机噪声 → 黑箱模块：结构生成器生成场景块的空间占据/结构压缩表示 → 输出/交给下一步：结构表示，交给几何与材质生成。</li><li>输入：结构表示、较高分辨率图像特征、占用与自由空间证据 → 黑箱模块：几何与材质生成器生成几何细节和材质压缩表示 → 输出/交给下一步：几何与材质表示，交给解码器。</li><li>输入：结构、几何、材质表示 → 黑箱模块：解码器把它们解码为占据、表面几何和颜色/材质，组合成带纹理网格块 → 输出/交给下一步：场景块网格。</li><li>输入：多个重叠场景块 → 黑箱模块：按重叠区域融合并拼接，导出完整场景网格 → 输出/交给下一步：完整带纹理场景，交给仿真器或用户。</li><li>输入：完整场景网格与导航任务（起点、目标点） → 黑箱模块：导入 Habitat，配置导航网格；现成的 DD-PPO 深度导航策略根据深度观测输出动作，环境返回状态与轨迹 → 输出：可运行仿真环境及任务成功/失败轨迹。</li></ol>
+<p><span class="embedded-image"><a class="pswp-image" href="assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="assets/pipeline.svg" alt="依据论文原文重绘的方法流程；配图为原文示例" loading="lazy"></a><span class="image-caption">依据论文原文重绘的方法流程；配图为原文示例</span></span></p>
 <h2 id="5-核心方法-按论文-method-小节总结-约600字">5. 核心方法：按论文 Method 小节总结（约600字）</h2>
 <h3 id="3-1-multi-modal-guidance-for-scene-generation-多模态场景生成引导">3.1 Multi-modal guidance for scene generation（多模态场景生成引导）</h3>
 <p>本小节目的是把点云、图像和布局框放入同一场景坐标系，形成生成器可用的条件，并显式区分三种空间状态。点云被编码为占用掩码 \(o(x)\)、由射线雕刻得到的自由空间掩码 \(f(x)\) 和可靠度场 \(w(x)\)： \[ e(x)= \begin{cases} \text{observed surface}, &amp; o(x)=1,\\ \text{observed free}, &amp; o(x)=0,\ f(x)=1,\\ \text{unknown}, &amp; o(x)=0,\ f(x)=0. \end{cases} \] 这里“自由空间”指观测射线已经穿过、可认为没有表面的区域；“未知”才是既非表面也非自由空间、可交给先验补全的区域。结构编码器把占用、自由空间和可靠度编码成几何证据 \(F_{\mathrm{geo}}\)。图像用 DINOv3 提取特征，并按带位姿视角投影聚合到空间特征网格 \(G\)，聚合模块接受可变数量视角且与视角顺序无关。布局框被栅格化为盒面占用，形成 \(F_{\mathrm{layout}}\)，它只提供粗略空间引导，不被当作实测表面。融合条件为 \[ c=F_{\mathrm{DINO}}+\Phi(F_{\mathrm{geo}},F_{\mathrm{layout}}), \] 其中 \(\Phi\) 联合编码点与布局占用并投影到视觉特征维度；融合条件通过逐块投影注入结构 Transformer。几何与材质阶段再在活跃潜坐标处收集更高分辨率编码特征和占用/自由空间证据。缺失模态用零输入处理。该小节为后续保持学习提供“哪里是观测支持区”的空间定义，也为生成提供几何与视觉条件。</p>
