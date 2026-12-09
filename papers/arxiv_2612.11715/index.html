@@ -576,6 +576,7 @@ div.pswp__img--placeholder,
 <ol><li><strong>最终稠密状态 → 射线/深度解码器 → 每像素射线与深度。</strong> 只有最终的稠密状态进入读出，记忆本身不被解码；解码器输出每个像素的射线方向和深度值。</li></ol>
 <ol><li><strong>射线与深度 → 几何后处理 → 世界点与相机位姿。</strong> 由预测射线拟合出相机位姿，再把深度反投影为世界坐标点，得到最终的点云/深度图和相机轨迹并返回给用户。</li></ol>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.11715v2/figures/web/insight.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.11715v2/figures/web/insight.png" alt="Figure 3：紧凑工作记忆使更深层空间推理变得可负担。全局交换每步使用 2NL 个 token 对而非 N^2 个，同时保留全部 N 个视觉 token（L≪N）。视觉特征与记忆均演化；图 4 展示完整更新。" loading="lazy"></a><span class="image-caption">Figure 3：紧凑工作记忆使更深层空间推理变得可负担。全局交换每步使用 2NL 个 token 对而非 N^2 个，同时保留全部 N 个视觉 token（L≪N）。视觉特征与记忆均演化；图 4 展示完整更新。</span></span></p>
+<p><span class="embedded-image"><a class="pswp-image" href="assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="assets/pipeline.svg" alt="依据论文原文重绘的方法流程；配图为原文示例" loading="lazy"></a><span class="image-caption">依据论文原文重绘的方法流程；配图为原文示例</span></span></p>
 <h2 id="5-核心方法-按论文-method-小节总结-约600字">5. 核心方法：按论文 Method 小节总结（约600字）</h2>
 <h3 id="3-1-recurrent-visual-memory-interaction-循环视觉-记忆交互">3.1 Recurrent Visual–Memory Interaction（循环视觉–记忆交互）</h3>
 <p>这一小节定义循环核心如何同时维护稠密视觉状态 \(\mathbf{X}_r\in\mathbb{R}^{N\times d}\) 和紧凑工作记忆 \(\mathbf{M}_r\in\mathbb{R}^{L\times d}\)。编码器先给出初始稠密状态</p>

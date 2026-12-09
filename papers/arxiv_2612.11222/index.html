@@ -574,6 +574,7 @@ div.pswp__img--placeholder,
 <ol><li><strong>模拟推进与环境反馈。</strong> 输入：共享状态、客户端动作、程序控制与编辑。→ 模拟器按跟驰、变道和信号规则推进，处理接触、碰撞、鸣笛等事件，生成运行报告。→ 输出未来状态 \(s_{t:t+T}\) 给渲染；运行报告反馈给服务器 agent，用于修正程序。</li></ol>
 <ol><li><strong>生成渲染条件与缓存锚点。</strong> 输入：未来状态、查询相机、检索到的街景图像、Consensus Cache。→ 把仿真状态投影成抽象视频，检索并深度变形相关街景，缓存提供车辆外观点和场景帧锚点。→ 输出像素对齐条件、参考图、可选历史帧和缓存锚点，交给视频生成器。</li></ol>
 <ol><li><strong>生成最终视频。</strong> 输入：上述条件与缓存锚点。→ 视频生成器渲染指定车辆视角的视频，并把新视图中的车辆与场景外观写回缓存。→ 输出从指定车辆、指定时刻开始，并与其他视图一致的世界视频。</li></ol>
+<p><span class="embedded-image"><a class="pswp-image" href="assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="assets/pipeline.svg" alt="依据论文原文重绘的方法流程；配图为原文示例" loading="lazy"></a><span class="image-caption">依据论文原文重绘的方法流程；配图为原文示例</span></span></p>
 <h2 id="5-核心方法-按论文-method-小节总结-约600字">5. 核心方法：按论文 Method 小节总结（约600字）</h2>
 <h3 id="3-1-interactive-programmable-driving-simulation-交互式可编程驾驶仿真">3.1 Interactive programmable driving simulation（交互式可编程驾驶仿真）</h3>
 <p><strong>Grounding in a real city（以真实城市为仿真依据）。</strong> 目的是让仿真世界不是抽象网格，而是首尔的真实道路和交通条件。世界状态写成 \(s_t=(\mathcal{G},\sigma_t,\mathcal{X}_t)\)：\(\mathcal{G}\) 是车道级道路图与车辆不能穿过的建筑，\(\sigma_t\) 来自 C-ITS 信号数据，\(\mathcal{X}_t\) 是车辆和行人的状态，包括 3D 框、速度、车道，检测到的车辆还可带文本描述。场景可从预定义模拟器场景初始化，也可从一张街景图像初始化：检测图中车辆，放到车道上的 3D 位姿，再用该地点和时间的交通测量初始化背景交通。</p>
