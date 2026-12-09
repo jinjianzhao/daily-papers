@@ -567,7 +567,6 @@ div.pswp__img--placeholder,
 <h2 id="4-推理阶段整体流程与基模-约400字">4. 推理阶段整体流程与基模（约400字）</h2>
 <p>实际推理时，系统按目标域选用已就绪的 Wan2.1-T2V-1.3B、Sana-600M、Text2CT 或 MAISI 生成主干；生成主干保持原有权重不变，负责把用户条件与初始噪声变成可解码的潜变量。</p>
 <ol><li>用户输入属性记录、可选文本和目标域 → 系统检查字段、处理缺失字段并路由到对应生成主干 → 输出规范化属性记录和文本提示给下一步。</li><li>规范化属性记录 → 属性编码模块把数值和类别字段变成联合条件表示 → 输出条件表示给下一步。</li><li>联合条件表示、可选文本和初始噪声 → 生成主干迭代生成，把噪声逐步变为干净潜变量 → 输出潜变量给下一步。</li><li>干净潜变量 → 对应解码器还原为CT体积、卫星图像或视频帧 → 输出视觉内容给下一步。</li><li>视觉内容和原始属性 → 可选的外部属性预测或分割工具核对关键属性与结构 → 符合则作为最终输出；不符合则把差异反馈给用户调整输入并回到步骤1。</li></ol>
-<p><span class="embedded-image"><a class="pswp-image" href="assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="assets/pipeline.svg" alt="依据论文原文重绘的方法流程；配图为原文示例" loading="lazy"></a><span class="image-caption">依据论文原文重绘的方法流程；配图为原文示例</span></span></p>
 <h2 id="5-核心方法-按论文-method-小节总结-约600字">5. 核心方法：按论文 Method 小节总结（约600字）</h2>
 <h3 id="3-1-problem-formulation-问题形式化">3.1 Problem Formulation（问题形式化）</h3>
 <p>目标是给已有生成主干增加对 \(K\) 个数值和类别字段的控制。属性记录为 \(\mathbf a=(a_1,\ldots,a_K)\)，其中数值字段 \(a_i\in\mathbb R\)，类别字段 \(a_i\in\{1,\ldots,C_i\}\)。给定记录 \(\mathbf a\) 和可选文本 \(p\)，希望生成反映这些属性的图像、视频或CT体积。生成主干权重冻结，只新增可学习模块来编码和注入属性。该小节定义输入输出，后续小节分别说明属性如何表示、如何注入以及如何训练推理。</p>
