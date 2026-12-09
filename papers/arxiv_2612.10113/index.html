@@ -566,7 +566,6 @@ div.pswp__img--placeholder,
 <h2 id="4-推理阶段整体流程与基模-约400字">4. 推理阶段整体流程与基模（约400字）</h2>
 <p>实际使用时，基模是已就绪的 SynOphsis 联合 token 去噪器：它把用户给定的图像、体积、en-face 和元数据放进同一序列，按掩码补全缺失项，再由解码器还原为图像或体积。它不依赖任务专用分支，换任务主要换“哪些是给定、哪些待生成”。</p>
 <ol><li>用户输入与任务选择：输入是临床描述、设备/视野元数据，以及任意已有的 2D 图像、OCT B-scan/体积或 en-face 图像；黑箱模块把请求解析成“给定项/待生成项”的任务模式；输出是结构化任务请求，交给下一步。</li><li>条件整理与掩码构造：输入是结构化任务请求；黑箱模块统一协议、视野和模态标记，把给定项标为观测、待生成项标为缺失；输出联合条件与掩码，交给下一步。</li><li>编码到共同 token 空间：输入是给定数据与掩码；黑箱模块把 2D 图像、薄/厚体积和 en-face 变成同一序列单元，并保留类型、位置、设备与文本信息；输出带观测标记的联合 token 序列，交给下一步。</li><li>联合补全：输入是联合 token 序列；黑箱模块按掩码迭代补全缺失单元，可同时生成体积和 en-face，也可只生成其中一项；输出补全后的联合 token 序列，交给下一步。</li><li>解码与拆分：输入是补全后的联合 token 序列；黑箱模块将其还原为像素/体素并拆成体积、en-face 或 2D 图像；输出候选生成结果，交给下一步。</li><li>一致性检查与反馈：输入是候选结果和用户/下游工具约束；黑箱模块检查配对视图是否指向同一只眼、设备/视野/任务是否满足；若不满足，把反馈转成新的条件或掩码并回到步骤 2 重新采样；若满足，输出最终图像/体积。</li></ol>
-<p><span class="embedded-image"><a class="pswp-image" href="assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="assets/pipeline.svg" alt="依据论文原文重绘的方法流程；配图为原文示例" loading="lazy"></a><span class="image-caption">依据论文原文重绘的方法流程；配图为原文示例</span></span></p>
 <h2 id="5-核心方法-按论文-method-小节总结-约600字">5. 核心方法：按论文 Method 小节总结（约600字）</h2>
 <p>论文 Method 即第 3 节，标题为“SynOphsis: Masked Completion over Joint 3D–2D Tokens”。其组织是：先定义共享 token 网格上的 3D 感知 SiT，再把体积与 en-face 拼成联合序列并用掩码做条件，最后给出跨维度表示对齐与训练目标。</p>
 <h3 id="3-1-a-3d-aware-sit-on-a-shared-token-grid-共享-token-网格上的-3d-感知-sit">3.1 A 3D-Aware SiT on a Shared Token Grid（共享 token 网格上的 3D 感知 SiT）</h3>

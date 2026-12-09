@@ -569,7 +569,6 @@ div.pswp__img--placeholder,
 <h2 id="4-推理阶段整体流程与基模-约400字">4. 推理阶段整体流程与基模（约400字）</h2>
 <p>推理时使用的基模是共享因果 Transformer 场景 token 预测器：它读取已有 token 前缀，交替续写位置 token 与特征 token，并由同一状态上的逐单元语义读出给出类别。Tokenizer 解码器负责把 token 序列还原成显式高斯；编辑模块在推理时按类别与空间连通性对高斯分组。</p>
 <ol><li>输入：用户给出空场景、已有/部分 3D Gaussian 场景或待补全上下文；黑箱模块：场景 tokenizer 将显式高斯压缩成按空间顺序排列的位置 token 与特征 token 前缀（空场景得到空前缀）；输出：token 前缀交给因果 Transformer。</li><li>输入：token 前缀以及用户指定的补全边界或空间上下文；黑箱模块：因果 Transformer 逐个预测下一位置 token 和对应特征 token，每完成一个特征 token，语义读出从同一状态输出该 cell 的类别；输出：新的 cell token 与类别，追加到前缀。</li><li>输入：步骤 2 刚追加的新 cell token 与前缀；黑箱模块：检查是否满足停止条件（用户要求的块完成、补全达到边界或采样结束），不满足则把新前缀送回步骤 2 继续预测；输出：满足时得到完整场景 token 序列和每个 cell 的类别。</li><li>输入：完整 token 序列与 cell 类别；黑箱模块：tokenizer 解码器把 token 还原为高斯属性，并把 cell 类别传给该单元内的高斯；输出：带类别、可渲染的显式 3D Gaussian 场景。</li><li>输入：带类别的高斯场景和用户查看或编辑请求；黑箱模块：按预测类别和空间连通性选择物体，执行删除、旋转、复制或渲染；输出：编辑后的场景、RGB 渲染或可导出结果。</li></ol>
-<p><span class="embedded-image"><a class="pswp-image" href="assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="assets/pipeline.svg" alt="依据论文原文重绘的方法流程；配图为原文示例" loading="lazy"></a><span class="image-caption">依据论文原文重绘的方法流程；配图为原文示例</span></span></p>
 <h2 id="5-核心方法-按论文-method-小节总结-约600字">5. 核心方法：按论文 Method 小节总结（约600字）</h2>
 <h3 id="4-1-semantic-generative-state-coupling-语义-生成状态耦合">4.1 Semantic-generative state coupling（语义—生成状态耦合）</h3>
 <p>目的是让生成状态同时承担识别，使类别监督塑造续写表示。论文的关键设计是：在特征 token \(f_i\) 实现之后，从共享状态 \(h_i=\mathbf{H}_{2i}(x_{\le 2i})\) 读出类别，而不是在生成结束后另接分割器。</p>

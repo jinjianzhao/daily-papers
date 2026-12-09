@@ -566,7 +566,6 @@ div.pswp__img--placeholder,
 <h2 id="4-推理阶段整体流程与基模-约400字">4. 推理阶段整体流程与基模（约400字）</h2>
 <p>实际使用时，系统以一个已具备代码生成、文件操作和工具调用能力的通用 coding agent 作为控制核心；它不是直接预测物理正确的场景，而是把观测转成仿真文件，并借助沙箱内的渲染、加载和公开自检规则反复修正，最后提交资产包给外部评估器。</p>
 <ol><li>输入真实观测、目标引擎和输出规范 → coding agent 解析任务，判断属于房间、物体还是演示 track，并规划需要哪些文件、几何、关节、物性和 manifest 条目 → 输出构建计划和初始文件骨架。</li><li>构建计划与媒体输入 → agent 调用 shell、文件工具、Blender、渲染工具和允许的网页搜索工具，编写 MJCF 或 USD，生成几何、碰撞、质量/摩擦、关节、交互点和对象清单 → 输出初版资产包。</li><li>初版资产包 → 在沙箱内尝试加载、渲染，并按提示中给出的公开自检规则检查；房间任务还要求至少三轮“渲染—批评—改进” → 输出错误、缺失文件和渲染差异，作为反馈。</li><li>错误与渲染差异 → agent 修改资产文件和 manifest，必要时重做几何、碰撞代理、物理参数、关节限位或交互点 → 输出更新后的资产包并再次自检。</li><li>自检通过或时间预算用尽 → agent 停止修改，输出最终资产包给外部评估器；评估器独立检查 readiness 和机器人交互，且不把保真度分数反馈给 agent。</li></ol>
-<p><span class="embedded-image"><a class="pswp-image" href="assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="assets/pipeline.svg" alt="依据论文原文重绘的方法流程；配图为原文示例" loading="lazy"></a><span class="image-caption">依据论文原文重绘的方法流程；配图为原文示例</span></span></p>
 <h2 id="5-核心方法-按论文-method-小节总结-约600字">5. 核心方法：按论文 Method 小节总结（约600字）</h2>
 <p>论文没有单独命名为 Method 的章节，方法骨架体现在第 3 节 Task Formalization；以下严格按该节原始小节编号、顺序和英文标题展开。</p>
 <h3 id="3-1-evaluation-tracks-评估赛道">3.1 Evaluation Tracks（评估赛道）</h3>
