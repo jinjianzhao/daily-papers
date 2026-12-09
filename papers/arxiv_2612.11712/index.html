@@ -567,6 +567,7 @@ div.pswp__img--placeholder,
 <h2 id="4-推理阶段整体流程与基模-约400字">4. 推理阶段整体流程与基模（约400字）</h2>
 <p>推理时使用部署后的 Code-Any-Shape，它以 Qwen3.5-4B 视觉语言模型为基模：基模负责读取输入图像并自回归写出 GeoFunc 程序；GeoFunc 执行器负责把程序变成可检查的 3D 结果。</p>
 <ol><li>输入一张单物体、无纹理渲染图像 → 系统按固定读取口径把图像交给 Code-Any-Shape 的视觉语言模型 → 得到图像条件，进入程序生成。</li><li>图像条件 → 模型一次前向、自回归生成 GeoFunc 程序文本，不做多轮渲染比较 → 输出候选程序。</li><li>候选程序 → GeoFunc 检查器与 Blender 执行器在沙箱中检查语法并执行 → 成功则输出 mesh/parts；失败则输出错误信息。</li><li>程序与执行结果 → 系统把可执行程序、重建的 mesh/parts，以及由变量或函数命名的部件结构一起返回 → 用户得到最终 3D 形状和可编辑结构。</li><li>用户修改参数或操作（例如尺寸、布尔调用） → 对同一程序重新执行 → 返回更新后的程序与 mesh/parts。</li><li>需要迁移或复现时 → 把程序导出为自包含 Blender Python 文件 → 可在 Blender 环境中重新执行。</li></ol>
+<p><span class="embedded-image"><a class="pswp-image" href="assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="assets/pipeline.svg" alt="依据论文原文重绘的方法流程；配图为原文示例" loading="lazy"></a><span class="image-caption">依据论文原文重绘的方法流程；配图为原文示例</span></span></p>
 <h2 id="5-核心方法-按论文-method-小节总结-约600字">5. 核心方法：按论文 Method 小节总结（约600字）</h2>
 <p>论文 Method 包含 Section 3 GeoFunc、Section 4 CAS-600K and CAS-Bench、Section 5 Code-Any-Shape；下面保留原始英文小标题并按顺序展开。</p>
 <h3 id="3-1-program-design-程序设计">3.1 Program Design（程序设计）</h3>
