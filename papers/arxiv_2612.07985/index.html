@@ -570,7 +570,6 @@ div.pswp__img--placeholder,
 <h2 id="4-推理阶段整体流程与基模-约400字">4. 推理阶段整体流程与基模（约400字）</h2>
 <p>部署时使用一个已就绪的 StereoViT（M 或 L）作为立体视觉基模；它的角色是把左右图像转成视差/米制深度和可复用立体特征，分别服务抓取与扩散策略。</p>
 <ol><li>输入：同一时刻已校正的左右 RGB 图像。→ StereoViT 进行单次前向推理，输出左视图视差图、米制深度图和立体特征。→ 深度图交给抓取分支，立体特征交给策略分支。</li><li>输入：深度图与相机内参。→ 几何反投影模块把深度变成米制点云，现成 6-DoF 抓取检测器在点云上给出候选抓取位姿与评分。→ 候选抓取交给选择/执行模块。</li><li>输入：立体特征、机器人本体状态和历史观测。→ 扩散策略网络把视觉特征与状态组合成观测条件，生成未来一段动作块。→ 动作块交给机器人控制器。</li><li>输入：候选抓取或动作块。→ 机器人执行抓取/动作并与环境交互。→ 产生新的左右图像和本体状态。</li><li>输入：新的左右图像和本体状态。→ 任务监控器判断是否完成；未完成则回到第 1 步继续感知—决策—执行，完成则停止并输出最终状态/成功标志。</li></ol>
-<p><span class="embedded-image"><a class="pswp-image" href="assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="assets/pipeline.svg" alt="依据论文原文重绘的方法流程；配图为原文示例" loading="lazy"></a><span class="image-caption">依据论文原文重绘的方法流程；配图为原文示例</span></span></p>
 <h2 id="5-核心方法-按论文-method-小节总结-约600字">5. 核心方法：按论文 Method 小节总结（约600字）</h2>
 <h3 id="3-1-network-architecture-网络架构">3.1 Network architecture（网络架构）</h3>
 <p>目的是把校正立体对映射为左视图视差，并在同一前向中产生下游可用的 \(C\) 通道立体特征。给定左右视图 \(I_l,I_r\)，共享图像编码器 \(\mathcal E\)、跨视图解码器 \(\mathcal D\) 和视差头 \(\mathcal H\) 组成：</p>
