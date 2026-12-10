@@ -582,12 +582,12 @@ margin:10px 0;cursor:auto}
 .personal-todos [hidden]{display:none!important}
 </style>
 <details class="personal-todos" id="personal-todos" open>
-<summary>待办事项</summary>
+<summary>我的笔记本</summary>
 <div class="todo-body">
 <div class="todo-document" id="personal-todos-content" contenteditable="false" role="textbox"
-aria-label="待办事项" aria-multiline="true" spellcheck="false" data-placeholder="写点待办…"></div>
+aria-label="我的笔记本" aria-multiline="true" spellcheck="false" data-placeholder="写点笔记…"></div>
 <p class="todo-error" role="status" aria-live="polite" hidden></p>
-<noscript>请启用 JavaScript 以使用个人待办。</noscript>
+<noscript>请启用 JavaScript 以使用我的笔记本。</noscript>
 </div></details>
 <script>
 (async () => {
@@ -718,7 +718,7 @@ aria-label="待办事项" aria-multiline="true" spellcheck="false" data-placehol
       if (!editor.textContent.trim() && !editor.querySelector("img")) html = "";
       storage.setItem(contentKey, JSON.stringify({version:3, html}));
       error.hidden = true;
-    } catch (_) { warn("保存失败，请先复制待办内容。"); }
+    } catch (_) { warn("保存失败，请先复制笔记内容。"); }
   }
   function caret(event = null) {
     if (event) {
@@ -790,7 +790,7 @@ aria-label="待办事项" aria-multiline="true" spellcheck="false" data-placehol
     if (!storage || event.storageArea !== storage) return;
     if ([contentKey, prefix + "text", prefix + "document", prefix + "content", null].includes(event.key)) {
       try { editor.replaceChildren(...read().childNodes); void showImages(); }
-      catch (_) { warn("无法读取浏览器中的待办。"); }
+      catch (_) { warn("无法读取浏览器中的笔记。"); }
     }
     if (event.key === expandedKey || event.key === null) panel.open = event.newValue !== "false";
   });
