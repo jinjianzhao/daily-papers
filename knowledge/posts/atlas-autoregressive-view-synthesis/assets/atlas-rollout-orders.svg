@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Atlas 的三种 rollout 顺序">
+  <style>
+    .t { font-family: -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .lbl { font-size: 15px; fill: #2b2b2b; font-weight: 600; }
+    .small { font-size: 12px; fill: #6b6b6b; }
+    .node { font-size: 15px; fill: #1f1f1f; font-weight: 600; }
+    .num { font-size: 12px; fill: #ffffff; font-weight: 700; }
+    .cap { font-size: 12px; fill: #555; }
+  </style>
+
+  <rect x="0" y="0" width="900" height="470" fill="#ffffff"/>
+
+  <text class="t lbl" x="28" y="30">同一组视图 A–G，三种生成顺序</text>
+  <text class="t small" x="28" y="52">节点上的编号是「第几个生成」，不是时间顺序。A 是所有情况下最先得到的输入视图。</text>
+
+  <!-- ========== Row 1: temporal ========== -->
+  <text class="t cap" x="28" y="98" font-weight="600">① 自然时序</text>
+  <text class="t cap" x="28" y="118">像视频一样顺着时间推进</text>
+
+  <g class="t">
+    <line x1="120" y1="105" x2="850" y2="105" stroke="#e6e6e6" stroke-width="2"/>
+    <!-- nodes -->
+    <circle cx="150" cy="105" r="20" fill="#1f8f8f"/><text class="num" x="150" y="110" text-anchor="middle">1</text>
+    <circle cx="265" cy="105" r="20" fill="#e07a2f"/><text class="num" x="265" y="110" text-anchor="middle">2</text>
+    <circle cx="380" cy="105" r="20" fill="#e07a2f"/><text class="num" x="380" y="110" text-anchor="middle">3</text>
+    <circle cx="495" cy="105" r="20" fill="#e07a2f"/><text class="num" x="495" y="110" text-anchor="middle">4</text>
+    <circle cx="610" cy="105" r="20" fill="#e07a2f"/><text class="num" x="610" y="110" text-anchor="middle">5</text>
+    <circle cx="725" cy="105" r="20" fill="#e07a2f"/><text class="num" x="725" y="110" text-anchor="middle">6</text>
+    <circle cx="840" cy="105" r="20" fill="#e07a2f"/><text class="num" x="840" y="110" text-anchor="middle">7</text>
+    <text class="node" x="150" y="146" text-anchor="middle">A</text>
+    <text class="node" x="265" y="146" text-anchor="middle">B</text>
+    <text class="node" x="380" y="146" text-anchor="middle">C</text>
+    <text class="node" x="495" y="146" text-anchor="middle">D</text>
+    <text class="node" x="610" y="146" text-anchor="middle">E</text>
+    <text class="node" x="725" y="146" text-anchor="middle">F</text>
+    <text class="node" x="840" y="146" text-anchor="middle">G</text>
+  </g>
+
+  <line x1="28" y1="176" x2="872" y2="176" stroke="#ececec" stroke-width="1"/>
+
+  <!-- ========== Row 2: bit reversal ========== -->
+  <text class="t cap" x="28" y="214" font-weight="600">② 位反转（bit-reversal）</text>
+  <text class="t cap" x="28" y="234">先跳着生成远处的视图，再回填中间 → 稀疏视图生成</text>
+
+  <g class="t">
+    <line x1="120" y1="221" x2="850" y2="221" stroke="#e6e6e6" stroke-width="2"/>
+    <circle cx="150" cy="221" r="20" fill="#1f8f8f"/><text class="num" x="150" y="226" text-anchor="middle">1</text>
+    <circle cx="265" cy="221" r="20" fill="#e07a2f"/><text class="num" x="265" y="226" text-anchor="middle">5</text>
+    <circle cx="380" cy="221" r="20" fill="#e07a2f"/><text class="num" x="380" y="226" text-anchor="middle">3</text>
+    <circle cx="495" cy="221" r="20" fill="#e07a2f"/><text class="num" x="495" y="226" text-anchor="middle">2</text>
+    <circle cx="610" cy="221" r="20" fill="#e07a2f"/><text class="num" x="610" y="226" text-anchor="middle">6</text>
+    <circle cx="725" cy="221" r="20" fill="#e07a2f"/><text class="num" x="725" y="226" text-anchor="middle">4</text>
+    <circle cx="840" cy="221" r="20" fill="#e07a2f"/><text class="num" x="840" y="226" text-anchor="middle">7</text>
+    <text class="node" x="150" y="262" text-anchor="middle">A</text>
+    <text class="node" x="265" y="262" text-anchor="middle">B</text>
+    <text class="node" x="380" y="262" text-anchor="middle">C</text>
+    <text class="node" x="495" y="262" text-anchor="middle">D</text>
+    <text class="node" x="610" y="262" text-anchor="middle">E</text>
+    <text class="node" x="725" y="262" text-anchor="middle">F</text>
+    <text class="node" x="840" y="262" text-anchor="middle">G</text>
+  </g>
+
+  <line x1="28" y1="292" x2="872" y2="292" stroke="#ececec" stroke-width="1"/>
+
+  <!-- ========== Row 3: hierarchical ========== -->
+  <text class="t cap" x="28" y="330" font-weight="600">③ 分层（hierarchical）</text>
+  <text class="t cap" x="28" y="350">先生成关键帧并缓存，再并行生成每段内部</text>
+
+  <g class="t">
+    <!-- keyframe bracket -->
+    <line x1="150" y1="337" x2="495" y2="337" stroke="#1f8f8f" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="495" y1="337" x2="840" y2="337" stroke="#1f8f8f" stroke-width="2" stroke-dasharray="4 3"/>
+    <text class="cap" x="322" y="332" text-anchor="middle">段 1</text>
+    <text class="cap" x="667" y="332" text-anchor="middle">段 2</text>
+
+    <circle cx="150" cy="358" r="20" fill="#1f8f8f"/><text class="num" x="150" y="363" text-anchor="middle">1</text>
+    <circle cx="265" cy="358" r="20" fill="#e07a2f"/><text class="num" x="265" y="363" text-anchor="middle">4</text>
+    <circle cx="380" cy="358" r="20" fill="#e07a2f"/><text class="num" x="380" y="363" text-anchor="middle">5</text>
+    <circle cx="495" cy="358" r="22" fill="#0f6b6b" stroke="#1f8f8f" stroke-width="3"/><text class="num" x="495" y="363" text-anchor="middle">2</text>
+    <circle cx="610" cy="358" r="20" fill="#e07a2f"/><text class="num" x="610" y="363" text-anchor="middle">6</text>
+    <circle cx="725" cy="358" r="20" fill="#e07a2f"/><text class="num" x="725" y="363" text-anchor="middle">7</text>
+    <circle cx="840" cy="358" r="22" fill="#0f6b6b" stroke="#1f8f8f" stroke-width="3"/><text class="num" x="840" y="363" text-anchor="middle">3</text>
+
+    <text class="node" x="150" y="399" text-anchor="middle">A</text>
+    <text class="node" x="265" y="399" text-anchor="middle">B</text>
+    <text class="node" x="380" y="399" text-anchor="middle">C</text>
+    <text class="node" x="495" y="399" text-anchor="middle">D◆</text>
+    <text class="node" x="610" y="399" text-anchor="middle">E</text>
+    <text class="node" x="725" y="399" text-anchor="middle">F</text>
+    <text class="node" x="840" y="399" text-anchor="middle">G◆</text>
+  </g>
+
+  <text class="t small" x="28" y="436">◆ = 关键帧，生成后一直留在缓存在；每段内的视图同时看到两端关键帧，误差不单向累积。</text>
+  <text class="t small" x="28" y="456">2048 视图时 LPIPS：分层 .219 / 滑动窗口 .839 —— 同样模型，差 4 倍。</text>
+</svg>
