@@ -563,6 +563,104 @@ div.pswp__img--placeholder,
     <main class="academic-main"><article><div class="markdown-image-gallery"><p><a href="../../index.html">论文阅读首页</a> <a href="../../date/index.html">日报目录</a> <a href="../../week/index.html">周报目录</a> <a href="../index.html">月报目录</a></p>
 <h1 id="2026-08-论文月报">2026-08 · 论文月报</h1>
 <blockquote>收录 <strong>336 篇</strong>论文，重点解析 <strong>60 篇</strong>。正文按需展开，或可单独打开。</blockquote>
+
+<!-- personal-todos:start -->
+<style>
+.personal-todos{margin:28px 0 32px}
+.personal-todos summary{padding:8px 0;cursor:pointer;color:#24364a;font-weight:750}
+.personal-todos summary:focus-visible{outline:2px solid #1769aa;outline-offset:2px}
+.personal-todos .todo-body{padding-top:8px}
+.personal-todos textarea{display:block;box-sizing:border-box;width:100%;min-height:140px;
+resize:vertical;padding:14px 16px;border:1px solid #dfe7ef;border-radius:8px;
+background:#fff;color:#172033;font:inherit;line-height:1.8}
+.personal-todos textarea:focus{outline:2px solid #1769aa;outline-offset:1px}
+.personal-todos .todo-error{margin:8px 0 0;color:#a23b25;font-size:13px}
+.personal-todos [hidden]{display:none!important}
+</style>
+<details class="personal-todos" id="personal-todos" open>
+<summary>待办事项</summary>
+<div class="todo-body">
+<textarea id="personal-todos-content" aria-label="待办事项" placeholder="写点待办…"
+spellcheck="false" autocomplete="off" disabled></textarea>
+<p class="todo-error" role="status" aria-live="polite" hidden></p>
+<noscript>请启用 JavaScript 以使用个人待办。</noscript>
+</div></details>
+<script>
+(() => {
+  "use strict";
+  const panel = document.getElementById("personal-todos");
+  const editor = panel.querySelector("textarea");
+  const error = panel.querySelector(".todo-error");
+  const base = location.pathname.replace(/\/month(?:\/.*)?$/, "");
+  const prefix = "paper-reading:" + base + ":personal-todos:v1:";
+  const contentKey = prefix + "text";
+  const documentKey = prefix + "document";
+  const legacyKey = prefix + "content";
+  const expandedKey = prefix + "expanded";
+  let storage = null;
+  let readFailed = false;
+  function warn(text) { error.textContent = text; error.hidden = false; }
+  function documentText(html) {
+    // An inert template preserves old text without loading images or executing HTML.
+    const template = document.createElement("template");
+    template.innerHTML = html;
+    function text(node) {
+      if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+      if (node.nodeType !== Node.ELEMENT_NODE) return "";
+      if (["SCRIPT","STYLE","IFRAME","OBJECT","SVG","MATH"].includes(node.tagName)) return "";
+      if (node.tagName === "BR") return "\n";
+      if (node.tagName === "IMG") return "[" + (node.getAttribute("alt") || "表情") + "]";
+      let result = Array.from(node.childNodes, text).join("");
+      if (node.tagName === "LI") result = "- " + result;
+      if (["P","DIV","LI","UL","OL"].includes(node.tagName) && !result.endsWith("\n")) result += "\n";
+      return result;
+    }
+    return Array.from(template.content.childNodes, text).join("").replace(/\n$/, "");
+  }
+  function read() {
+    const current = storage.getItem(contentKey);
+    if (current !== null) return current;
+    // Read earlier versions once; leave their data untouched as a backup.
+    const raw = storage.getItem(documentKey);
+    if (raw !== null) {
+      const value = JSON.parse(raw);
+      if (value.version !== 2 || typeof value.html !== "string") throw new Error("invalid document");
+      return documentText(value.html);
+    }
+    return storage.getItem(legacyKey) || "";
+  }
+  try {
+    storage = window.localStorage;
+    editor.value = read();
+    panel.open = storage.getItem(expandedKey) !== "false";
+  } catch (_) {
+    readFailed = true;
+    warn("无法读取浏览器存储，当前修改刷新后会丢失。");
+  }
+  editor.disabled = false;
+  editor.addEventListener("input", () => {
+    if (readFailed) return;
+    try {
+      storage.setItem(contentKey, editor.value);
+      error.hidden = true;
+    } catch (_) { warn("保存失败，请先复制待办内容。"); }
+  });
+  panel.addEventListener("toggle", () => {
+    if (!storage || readFailed) return;
+    try { storage.setItem(expandedKey, String(panel.open)); }
+    catch (_) { warn("无法保存展开状态。"); }
+  });
+  window.addEventListener("storage", (event) => {
+    if (!storage || event.storageArea !== storage) return;
+    if ([contentKey, documentKey, legacyKey, null].includes(event.key)) {
+      try { editor.value = read(); }
+      catch (_) { warn("无法读取浏览器中的待办。"); }
+    }
+    if (event.key === expandedKey || event.key === null) panel.open = event.newValue !== "false";
+  });
+})();
+</script>
+<!-- personal-todos:end -->
 <h2 id="重点解析">重点解析</h2>
 <h3 id="3d">3D</h3>
 <h4 id="2026-08-31">2026-08-31</h4>
