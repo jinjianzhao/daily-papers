@@ -4,4 +4,85 @@
 a{color:#1769aa}.topbar{border-bottom:1px solid #dfe7ef;background:#fff}.topbar-inner,main{width:min(980px,calc(100% - 40px));margin:0 auto}.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0}.brand{color:#334155;font-size:14px;font-weight:800;text-decoration:none}.nav{display:flex;gap:6px}.nav a{padding:6px 10px;border-radius:6px;color:#64748b;font-size:13px;font-weight:700;text-decoration:none}.nav a[aria-current=page]{background:#eaf3fb;color:#1769aa}main{padding:52px 0 84px}.eyebrow{margin:0 0 7px;color:#1769aa;font-size:12px;font-weight:800}h1{margin:0;color:#1769aa;font-size:30px;line-height:1.25}.description{margin:12px 0 30px;color:#64748b}.list{margin:0;padding:0;list-style:none;border-top:1px solid #dfe7ef}.list a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 2px;border-bottom:1px solid #dfe7ef;text-decoration:none}.list strong{color:#24364a}.list span{color:#64748b;font-size:13px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{display:block;padding:20px;border:1px solid #dfe7ef;border-radius:8px;background:#fff;color:inherit;text-decoration:none}.card h2{margin:0 0 6px;color:#1769aa;font-size:20px}.card p{margin:0;color:#64748b;font-size:14px}@media(max-width:680px){.topbar-inner,main{width:min(100% - 28px,980px)}.cards{grid-template-columns:1fr}}
 </style></head><body>
 <header class="topbar"><div class="topbar-inner"><a class="brand" href="../">论文阅读</a><nav class="nav" aria-label="报告与专题"><a href='../date/'>日报</a><a href='../week/'>周报</a><a href='./' aria-current="page">月报</a><a href='../daily-arxiv/'>arXiv 3D</a><a href='../surveys/'>Survey</a><a href='../knowledge/'>Knowledge</a></nav></div></header>
-<main><p class="eyebrow">PAPER READING</p><h1>论文月报</h1><p class="description">按时间浏览已生成的论文月报。</p><ul class="list"><li><a href='2026-12/'><strong>2026-12</strong><span>510 篇论文</span></a></li><li><a href='2026-11/'><strong>2026-11</strong><span>829 篇论文</span></a></li><li><a href='2026-10-supplement/'><strong>2026-10-补充</strong><span>15 篇论文</span></a></li><li><a href='2026-10/'><strong>2026-10</strong><span>1134 篇论文</span></a></li><li><a href='2026-09/'><strong>2026-09</strong><span>764 篇论文</span></a></li><li><a href='2026-08/'><strong>2026-08</strong><span>336 篇论文</span></a></li><li><a href='2026-07/'><strong>2026-07</strong><span>43 篇论文</span></a></li><li><a href='2026-06/'><strong>2026-06</strong><span>116 篇论文</span></a></li><li><a href='2026-05/'><strong>2026-05</strong><span>173 篇论文</span></a></li><li><a href='2026-04/'><strong>2026-04</strong><span>121 篇论文</span></a></li><li><a href='2026-03/'><strong>2026-03</strong><span>8 篇论文</span></a></li></ul></main></body></html>
+<main><p class="eyebrow">PAPER READING</p><h1>论文月报</h1><p class="description">按时间浏览已生成的论文月报。</p>
+<style>
+.personal-todos{margin:0 0 30px;border:1px solid #dfe7ef;border-radius:10px;background:#fff}
+.personal-todos summary{padding:15px 18px;cursor:pointer;color:#24364a;font-weight:700}
+.personal-todos summary:focus-visible{outline:2px solid #1769aa;outline-offset:3px}
+.personal-todos .todo-body{padding:0 18px 16px}
+.personal-todos label{display:block;margin-bottom:9px;font-size:13px;color:#64748b}
+.personal-todos textarea{display:block;width:100%;min-height:180px;resize:vertical;padding:12px;
+border:1px solid #cbd5e1;border-radius:6px;background:#fbfcfe;color:#172033;font:inherit;line-height:1.7}
+.personal-todos textarea:focus{outline:2px solid #1769aa;outline-offset:2px}
+.personal-todos .todo-status{margin:9px 0 0;min-height:1.6em;font-size:12px;color:#64748b}
+.personal-todos .todo-status[data-error=true]{color:#a23b25}
+</style>
+<details class="personal-todos" id="personal-todos" open>
+<summary>待办事项</summary>
+<div class="todo-body">
+<label for="personal-todos-content">写下自己的待办，每行一项。仅保存在此浏览器，不会上传。</label>
+<textarea id="personal-todos-content" aria-describedby="personal-todos-status"
+placeholder="例如：阅读本月关注的论文&#10;整理实验计划" spellcheck="false" autocomplete="off" disabled></textarea>
+<p class="todo-status" id="personal-todos-status" role="status" aria-live="polite">正在读取浏览器中的待办……</p>
+<noscript><p>请启用 JavaScript，以使用保存在浏览器中的个人待办。</p></noscript>
+</div></details>
+<script>
+(() => {
+  "use strict";
+  const panel = document.getElementById("personal-todos");
+  const editor = document.getElementById("personal-todos-content");
+  const status = document.getElementById("personal-todos-status");
+  // Separate GitHub Pages sites on the same origin must not share notes.
+  const base = location.pathname.replace(/\/month(?:\/index\.html)?\/?$/, "");
+  const prefix = "paper-reading:" + base + ":personal-todos:v1:";
+  const contentKey = prefix + "content";
+  const expandedKey = prefix + "expanded";
+  let restored = false;
+  let readFailed = false;
+  function message(text, error = false) {
+    status.textContent = text;
+    status.dataset.error = String(error);
+  }
+  try {
+    editor.value = localStorage.getItem(contentKey) || "";
+    const expanded = localStorage.getItem(expandedKey);
+    if (expanded !== null) panel.open = expanded !== "false";
+    message("自动保存在此浏览器 · 清除浏览器数据会删除待办");
+  } catch (_) {
+    readFailed = true;
+    message("无法读取浏览器存储。当前编辑仅在本页有效，刷新后会丢失。", true);
+  }
+  editor.disabled = false;
+  // Initial details toggle events are queued; do not treat restoration as a user choice.
+  setTimeout(() => { restored = true; }, 0);
+  editor.addEventListener("input", () => {
+    if (readFailed) return;
+    try {
+      localStorage.setItem(contentKey, editor.value);
+      message("已保存在此浏览器 · 清除浏览器数据会删除待办");
+    } catch (_) {
+      message("保存失败。请先复制待办内容，刷新后可能丢失本次修改。", true);
+    }
+  });
+  panel.addEventListener("toggle", () => {
+    if (!restored || readFailed) return;
+    try {
+      localStorage.setItem(expandedKey, String(panel.open));
+    } catch (_) {
+      message("无法保存展开状态，请检查浏览器存储设置。", true);
+    }
+  });
+  // Keep two open month tabs consistent without changing the site's files.
+  window.addEventListener("storage", (event) => {
+    if (event.storageArea !== localStorage) return;
+    if (event.key === contentKey || event.key === null) {
+      editor.value = event.newValue || "";
+      message("已同步此浏览器中的待办");
+    }
+    if (event.key === expandedKey || event.key === null) {
+      panel.open = event.newValue !== "false";
+    }
+  });
+})();
+</script>
+<ul class="list"><li><a href='2026-12/'><strong>2026-12</strong><span>510 篇论文</span></a></li><li><a href='2026-11/'><strong>2026-11</strong><span>829 篇论文</span></a></li><li><a href='2026-10-supplement/'><strong>2026-10-补充</strong><span>15 篇论文</span></a></li><li><a href='2026-10/'><strong>2026-10</strong><span>1134 篇论文</span></a></li><li><a href='2026-09/'><strong>2026-09</strong><span>764 篇论文</span></a></li><li><a href='2026-08/'><strong>2026-08</strong><span>336 篇论文</span></a></li><li><a href='2026-07/'><strong>2026-07</strong><span>43 篇论文</span></a></li><li><a href='2026-06/'><strong>2026-06</strong><span>116 篇论文</span></a></li><li><a href='2026-05/'><strong>2026-05</strong><span>173 篇论文</span></a></li><li><a href='2026-04/'><strong>2026-04</strong><span>121 篇论文</span></a></li><li><a href='2026-03/'><strong>2026-03</strong><span>8 篇论文</span></a></li></ul></main></body></html>
