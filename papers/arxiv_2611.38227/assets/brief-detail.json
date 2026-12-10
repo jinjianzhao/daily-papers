@@ -1,0 +1,23 @@
+{
+  "domain": "视觉几何预测",
+  "task_intro": "从多张照片估计相机位置和场景三维结构",
+  "core_idea": "不重新训练模型，把计算步骤多跑几遍并温和混合结果，让几何预测更准",
+  "inputs": "多视图RGB图像",
+  "outputs": "相机位姿、深度图、点图或3D重建",
+  "motivation": "既有模型直接前向推理，重训成本高，希望不重训就提升几何预测",
+  "baseline_paradigm": "基线为各几何基础模型未启用循环推理的原始单次前向推理",
+  "core_paradigm": "在冻结模型上循环重复连续计算片段，用阻尼更新合并状态，保持原生注意力与缓存一致",
+  "core_work": "提出免训练循环推理框架，在五种几何模型上重复计算片段并验证性能提升",
+  "contributions": [
+    "提出免训练循环推理框架",
+    "双流缓存更新适配稠密头",
+    "覆盖五个模型九个基准",
+    "揭示窗口特征与增益关系"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "图示VGGT中计算复用：前缀输出h0进入循环窗口，窗口保持成对帧注意力与全局注意力，经K次阻尼更新得hK，再进入后缀与预测头；窗口内含DPT缓存层时并行更新辅助frame与global缓存，使稠密读出一致",
+  "diagram_caption": "图中展示循环窗口、双流缓存等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.38227/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.38227/assets/pipeline.svg"
+}

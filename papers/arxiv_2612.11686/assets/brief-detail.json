@@ -1,0 +1,23 @@
+{
+  "domain": "4D视频合成",
+  "task_intro": "将图像和视频主体放入共享场景，控制运动与相机",
+  "core_idea": "把世界坐标变成颜色贴到画面上，让参考图与运动视频同一位置颜色相同，模型就能对上号。",
+  "inputs": "文本指令、图像/视频参考素材、期望的运动与相机路径",
+  "outputs": "遵循指定外观、动作和相机运动的视频",
+  "motivation": "现有方法分模型处理，常错配指导区域与参考外观",
+  "baseline_paradigm": "对照基线：多个独立模型分别处理相机、运动等任务。",
+  "core_paradigm": "RGB提供外观、XYZ提供世界坐标身份，用跨时间重投影训练，条件注入预训练模型，先定布局运动再细化外观。",
+  "core_work": "用RGB-XYZ对应和跨时间重投影训练单一模型，完成六类4D组合任务",
+  "contributions": [
+    "统一RGB/XYZ身份运动表示",
+    "跨时间重投影自监督训练",
+    "LLM辅助Blender场景编排",
+    "单模型完成六类4D任务"
+  ],
+  "original_figure_index": -1,
+  "original_caption": "从源视频重建包含相机和运动轨迹的四维场景，并联合处理参考图与坐标图，训练模型恢复完整视频。",
+  "diagram_caption": "指令与素材经LLM场景编排和Blender MCP编辑为可编辑4D场景；成对渲染出RGB/XYZ参考对与指导视频；条件生成经H3前段去噪得到布局与运动中间态，再经预训练模型后段外观细化产生最终视频。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.11686/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.11686/assets/pipeline.svg"
+}

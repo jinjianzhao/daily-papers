@@ -1,0 +1,23 @@
+{
+  "domain": "物理视频生成",
+  "task_intro": "按用户指定的事件顺序生成符合物理的视频",
+  "core_idea": "先用代码算出物体怎么动，再让视频模型照着结果生成",
+  "inputs": "用户请求，指定对象、物理事件及事件间的时序和因果约束",
+  "outputs": "符合用户指定物理事件和因果约束的视频",
+  "motivation": "现有方法难建模复杂物理交互和因果依赖，需显式规划验证",
+  "baseline_paradigm": "对照为冻结生成器只凭提示词直接生成，不经过代码工具计算",
+  "core_paradigm": "规划器选工具并定事件规格，PhyHarness执行验证后把控制信号给冻结生成器",
+  "core_work": "构建训练数据集并用监督学习和强化学习训练规划器，验证多阶段因果链",
+  "contributions": [
+    "构造可验证工具轨迹数据集",
+    "提出DominoChainBench基准",
+    "训练规划器组合代码工具",
+    "提升生成视频物理一致性"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "给定请求，规划器输出决策，PhyHarness执行并验证证据，失败则修订或回退；通过后为冻结生成器准备图注和视觉控制。",
+  "diagram_caption": "图中展示代码执行、物理验证、控制路由等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.02403/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.02403/assets/pipeline.svg"
+}

@@ -1,0 +1,23 @@
+{
+  "domain": "三维网格生成",
+  "task_intro": "以表面为条件生成、局部编辑和细化艺术家风格三角/四边形网格",
+  "core_idea": "把网格拆成空间锚点上的小片段，重新生成时只改选中区域、其余原样保留",
+  "inputs": "表面网格（或先由图像转换的表面）、顶点数预算、可选的局部区域",
+  "outputs": "稀疏结构化、适合动画和游戏的三角或四边形艺术家风格网格",
+  "motivation": "现有方法常出现碎片表面和孔洞，难局部修改，顶点数也难以精确控制",
+  "baseline_paradigm": "连续网格表示上的全局扩散生成，作为原有技术起点",
+  "core_paradigm": "表面编码器提取形状条件，空间锚点绑定顶点潜变量，由冻结网格VAE解码，异步流匹配只演化选中锚点并合并保留区域",
+  "core_work": "作者构建空间锚点网格VAE和锚点级异步流匹配模型并验证生成与编辑",
+  "contributions": [
+    "空间可寻址网格VAE",
+    "锚点级异步流匹配",
+    "显式顶点数控制",
+    "局部编辑与拓扑细化"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "Kiln流程：形状条件引导下在空间锚点处合成网格潜变量，编辑和细化时只重生成选中锚点，受保护锚点保持干净作为上下文，解码后与保留网格自然衔接。",
+  "diagram_caption": "图中展示平滑代理等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.37349/assets/brief-original.jpg",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.37349/assets/pipeline.svg"
+}

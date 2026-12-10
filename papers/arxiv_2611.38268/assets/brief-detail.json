@@ -1,0 +1,23 @@
+{
+  "domain": "世界模拟",
+  "task_intro": "输入当前观测和动作，预测下一段视频和结构化状态",
+  "core_idea": "把动作后果先用文字说清楚，再用它画出画面，让每步预测能对照检查",
+  "inputs": "当前图像或视频帧（可附文字描述）和动作指令（文字+模拟时长）",
+  "outputs": "下一段可观看视频、结构化文本状态，可串联成多步模拟结果",
+  "motivation": "已有方法要么只生成好看视频，要么只做抽象预测，缺少可对照观察的物理模拟",
+  "baseline_paradigm": "现有资料未明确说明主要对照流程。",
+  "core_paradigm": "观测编码为语义与生成两路；语言模型预测下一状态文本，生成模型据此生成视频潜在，解码输出，并循环作为下一步输入。",
+  "core_work": "构建开源世界模型，把文本状态预测与视频生成结合，并建立六维评测和多步测试",
+  "contributions": [
+    "开源世界模型 PAN 2",
+    "概念+感知联合预测",
+    "6D-PI六维评测",
+    "多步计划模拟评测"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "Extended Data Fig. 2：用结构化文本状态标注视频。a，完整流程。初始 VLM 遍历提出按时间顺序的事件和动作槽；VGGT-Ω 在每个事件内计算带时间戳的相机计划；第二次 VLM 遍历写出最终结构化图注，相机计划直接复用。b，相机标注细节。对样本帧计算相机朝向、位置和焦距。通过阈值化这些参数在帧间的变化率，将其转换为纯文本标签（pan、tilt、roll、track、dolly 和 zoom）。更多细节见补充信息 4。",
+  "diagram_caption": "输入当前画面和动作，编码器提取语义与生成特征；语言模型生成下一步文字状态；生成模型按文字状态生成视频潜在；解码后输出下一段画面，并作为下一步输入循环。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.38268/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.38268/assets/pipeline.svg"
+}

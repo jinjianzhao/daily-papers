@@ -1,0 +1,23 @@
+{
+  "domain": "视频世界模型",
+  "task_intro": "输入Minecraft历史画面和键鼠动作，生成后续画面。",
+  "core_idea": "先用历史画面和动作猜出下一帧大概，再只补画面里猜不准的细节。",
+  "inputs": "Minecraft历史观测帧、键盘点击鼠标动作；输出为自回归生成的未来像素帧。",
+  "outputs": "给定动作序列后逐帧生成的未来画面。",
+  "motivation": "现有视频扩散世界模型训练成本极高，开放研究难从零训练。",
+  "baseline_paradigm": "原有技术起点为重型扩散Transformer从零训练视频世界模型，成本极高。",
+  "core_paradigm": "潜编码器压缩画面，因果预测器给出下一潜帧条件预测，潜空间扩散器去噪补全，像素扩散解码器还原画面。",
+  "core_work": "设计高压缩自编码器与可分离预测-扩散世界模型，不到50 GPU小时从零训练。",
+  "contributions": [
+    "高压缩潜空间自编码器",
+    "条件预测加空间扩散结构",
+    "扩散解码器还原像素",
+    "低成本从零训练配方"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "编码器把连续四帧压成一个潜帧，解码器以潜帧和前一干净帧为条件，用像素扩散逐帧重建。",
+  "diagram_caption": "当前画面经潜编码器压缩并维护历史，动作嵌入提供条件，因果预测器输出下一潜帧预测，扩散器据此去噪，解码器结合前帧生成像素帧并写回上下文。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.06312/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.06312/assets/pipeline.svg"
+}

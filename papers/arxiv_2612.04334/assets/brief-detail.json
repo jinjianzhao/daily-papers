@@ -1,0 +1,23 @@
+{
+  "domain": "视频生成",
+  "task_intro": "按时间顺序逐块生成后续视频帧，支持图像到视频与文本到视频",
+  "core_idea": "不靠先看完整视频训练，直接按时间先后学；把长视频拆成许多小段，每段用已看过部分预测下一段",
+  "inputs": "UCF-101的类别标签与首帧，或VBench文本提示",
+  "outputs": "按时间顺序生成的视频帧序列",
+  "motivation": "先训练双向模型再改成因果生成器流程繁琐、损失性能，且少步化依赖双向教师",
+  "baseline_paradigm": "基线流程为：从双向预训练模型出发，经teacher forcing、ODE初始化和双向教师DMD蒸馏改造为少步生成器",
+  "core_paradigm": "先原生多步自回归预训练，再用因果教师蒸馏成少步生成器，全程不需双向模型",
+  "core_work": "提出解耦历史写入与去噪的预训练配方和因果分数蒸馏，构建完整原生流程",
+  "contributions": [
+    "解耦干净历史写入与去噪梯度",
+    "因果分数蒸馏少步化",
+    "完整原生自回归少步流程",
+    "扩展到2B文本到视频模型"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "自回归与双向建模对比：未见起始视角插值中自回归更好保留场景结构和相机运动；长时外推中双向模型退化而自回归保持几何与运动；文本到视频评测中更小规模达到相当或更优表现。",
+  "diagram_caption": "先前流程共享权重，干净历史写入与噪声去噪梯度冲突；本文阶段一用独立KV写入器分离二者并平衡梯度；阶段二用因果教师和干净真实历史把预训练模型蒸馏成少步生成器。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.04334/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.04334/assets/pipeline.svg"
+}

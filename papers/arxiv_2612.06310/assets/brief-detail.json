@@ -1,0 +1,23 @@
+{
+  "domain": "视频编辑加速",
+  "task_intro": "在不改动现成视频编辑器的前提下，按给定计算预算加速编辑推理。",
+  "core_idea": "待编辑的内容变化小，能省着反复算；新生成的目标要多花力气仔细算。",
+  "inputs": "源视频、编辑指令、目标计算预算档位",
+  "outputs": "编辑后的目标视频",
+  "motivation": "编辑要额外处理已给定的源视频，计算重复浪费，现有加速对所有内容一视同仁。",
+  "baseline_paradigm": "原有特征缓存与令牌削减方法对所有令牌统一决定复用或削减，作为对照。",
+  "core_paradigm": "对源流和目标流分别独立决定何时复用缓存特征、何时重算并削减时序令牌，再按预算搜索配置并接入编辑器推理。",
+  "core_work": "观察源和目标特征冗余差异，设计分离加速机制并搜索各预算档配置。",
+  "contributions": [
+    "揭示源比目标更冗余",
+    "源目标分开控制加速",
+    "按预算搜索配置",
+    "不改参数即插即用"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "我们的 role-aware 加速框架概览。在每个去噪步骤 t 中，源流和目标流分别独立检查各自的缓存决策，以复用缓存特征或通过时序 token 削减重新计算特征。对于每个给定计算预算，流特定的缓存控制和 token 削减设置均由我们的 budget-aware 策略搜索确定。",
+  "diagram_caption": "先按预算挑选源和目标各自的缓存与削减配置；生成时两流独立判断复用或重算，重算时按帧间变化移除部分令牌，只对保留令牌做注意力，再还原输出。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.06310/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.06310/assets/pipeline.svg"
+}

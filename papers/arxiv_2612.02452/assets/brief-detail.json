@@ -1,0 +1,23 @@
+{
+  "domain": "交互视频生成",
+  "task_intro": "根据初始图像和相机动作，逐段生成可交互探索的未来视频",
+  "core_idea": "让模型在不同操作下看到同一场景，绕一圈回来时还能认出原来的地方",
+  "inputs": "初始图像、文本描述、相机动作序列及历史观测",
+  "outputs": "按相机轨迹生成的连续可交互探索视频",
+  "motivation": "现有方法在视角变化和长时探索时场景会漂移，需要让重访和不同操作下场景保持一致",
+  "baseline_paradigm": "原有技术起点：用更高质量数据、记忆或3D先验缓解漂移，但成本高或改架构。",
+  "core_paradigm": "分阶段强化学习后训练：先用动作和质量奖励，再跨动作，最后闭环；推理沿用原自回归流程。",
+  "core_work": "提出一致性奖励和分阶段训练，构建基准与数据并实验验证",
+  "contributions": [
+    "跨动作分支一致性奖励",
+    "长时程闭环一致性奖励",
+    "CohereBench基准与数据",
+    "分阶段强化学习后训练"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "跨动作分支共享历史并锚定最后观测，循环轨迹闭合；三级奖励结合动作质量与两种一致性，分阶段从预热到跨动作再到循环训练。",
+  "diagram_caption": "图中展示候选采样、阶段调度、动作质量奖励、跨动作一致性等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.02452/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.02452/assets/pipeline.svg"
+}

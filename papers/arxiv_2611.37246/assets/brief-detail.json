@@ -1,0 +1,23 @@
+{
+  "domain": "CAD逆向重建",
+  "task_intro": "从三角网格恢复可编辑CAD程序，重建构造历史",
+  "core_idea": "像拼积木：先从网格找出可能的形状块，再搜索拼法并微调尺寸，还原成CAD程序。",
+  "inputs": "三角网格（需先修复为封闭实体）",
+  "outputs": "可执行的CAD构造历史（CadQuery代码）",
+  "motivation": "现有方法直接预测程序精度有限，搜索准确但太慢，需要既准又快的网格转CAD方法。",
+  "baseline_paradigm": "基线为单遍网络直接预测程序或传统搜索法，现有方法精度或速度不足。",
+  "core_paradigm": "网格→基元检测→组合CSG候选→遗传算法搜结构+梯度下降修参数→后处理导出CadQuery。",
+  "core_work": "提出多阶段搜索框架，结合基元检测、遗传算法与梯度优化，输出CadQuery程序。",
+  "contributions": [
+    "可微CSG/SDF内核",
+    "基元检测与假设组合",
+    "遗传+梯度程序优化",
+    "后处理简化并导出CadQuery"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "多个基元检测器从目标网格提取基元入池，组合器生成CSG候选作为遗传算法初始种群，每代做梯度下降精修和评估，停止后对最优候选后处理并导出CAD程序。",
+  "diagram_caption": "图中展示图元检测、假设组合、遗传搜索、参数优化等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.37246/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.37246/assets/pipeline.svg"
+}

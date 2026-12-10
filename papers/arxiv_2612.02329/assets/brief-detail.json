@@ -1,0 +1,23 @@
+{
+  "domain": "视频生成",
+  "task_intro": "按文本描述和物理条件生成手与物体交互的视频",
+  "core_idea": "先在仿真里算清物体该怎么动，再把手部动作配上去，最后照这套逐帧状态生成画面",
+  "inputs": "手物交互文本描述、一个物理条件、可选首帧",
+  "outputs": "与物理条件一致的手物交互视频",
+  "motivation": "现有生成视频看着自然，但手和物体的运动常不符合物理，彼此也不协调",
+  "baseline_paradigm": "原有视频生成模型让手部由输入控制、物体响应靠模型隐式生成，缺少显式物理推理",
+  "core_paradigm": "先用仿真算物体响应、检索拟合并拟合手部动作组成逐帧状态PhysState，再以其渲染的代理视频和编译提示条件化预训练视频模型，并用物理奖励优化适配器",
+  "core_work": "把交互生成拆成物理推理、手部推理与视觉合成三段",
+  "contributions": [
+    "显式仿真生成物体物理响应",
+    "检索并拟合手部动作协调物体",
+    "以PhysState统一条件化视频生成",
+    "三百种物理配置与物理奖励优化"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "输入文本、物理条件和首帧后，物理智能体推理物理并写物理程序，手部智能体检索手部动作，执行得到PhysState，再渲染代理视频与提示，交给视频模型合成最终视频。",
+  "diagram_caption": "文本与物理条件及首帧进入物理推理和手部检索，模拟执行得到PhysState，再生成代理视频与提示，送入冻结基模加轻量适配器的视频生成模型，输出物理一致的交互视频。",
+  "source_version": "v2",
+  "original_image": "/daily-papers/papers/arxiv_2612.02329/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.02329/assets/pipeline.svg"
+}

@@ -1,0 +1,22 @@
+{
+  "domain": "室内场景生成",
+  "task_intro": "根据任务规范生成可批量产出多种室内3D场景的可复用程序。",
+  "core_idea": "让AI编写能随机生成多种室内场景的可复用程序，一次编写反复使用，不用逐个摆家具。",
+  "inputs": "任务规格（含参考统计、硬约束、场景类别、3D资产目录），可附期望/不期望示例。",
+  "outputs": "一个可复用概率程序G-program，运行它可按不同随机种子生成大量结构化3D室内场景。",
+  "motivation": "逐场景生成慢且成本高，传统程序化依赖手工，需要快速且高质量生成方法。",
+  "baseline_paradigm": "主要对照为 Infinigen Indoors：混合优化逐场景生成，慢但质量好。",
+  "core_paradigm": "生成器代理编写概率程序，判别器代理编写检查代码，编排器协调修订；推理时只执行程序随机采样生成场景。",
+  "core_work": "提出APM框架，用三个AI代理迭代编写可复用概率程序，实现室内场景快速生成。",
+  "contributions": [
+    "提出APM对抗式程序化建模",
+    "生成器与判别器代理协作框架",
+    "输出可复用概率程序而非单场景"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "从失败的检查到可供修订的代码：(a)炉灶与台面重叠，(b)元素记录识别放置命令，(c)命令定位到源代码行与函数，颜色跟踪两个对象。",
+  "diagram_caption": "图中展示D-program等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.40922/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.40922/assets/pipeline.svg"
+}

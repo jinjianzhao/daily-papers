@@ -1,0 +1,23 @@
+{
+  "domain": "视觉机器人控制",
+  "task_intro": "根据多视角图像历史和语言指令生成动作块，闭环控制机器人。",
+  "core_idea": "把每个时刻的画面压成一个紧凑状态，同一套预测同时学着预判画面变化和决定动作。",
+  "inputs": "语言指令与多视角RGB观测历史。",
+  "outputs": "未来动作块及对应的场景状态变化预测。",
+  "motivation": "原有方法在固定视觉空间预测或靠采样规划，难以直接语言引导控制。",
+  "baseline_paradigm": "基线为视频世界动作模型：在预训练VAE固定视觉潜空间预测未来，并依赖采样规划选动作。",
+  "core_paradigm": "多视角观测先融合为单场景token，共享因果预测器以动作为条件预测状态转移、以语言为条件生成动作块，两分支端到端联合训练，部署时单次前向闭环出动作。",
+  "core_work": "端到端训练共享因果预测器，统一状态编码、动力学预测和语言引导动作生成。",
+  "contributions": [
+    "单场景token作共同接口",
+    "共享预测器兼作世界模型与策略",
+    "联合训练加分布正则与运动对齐",
+    "无需本体感觉的快速闭环控制"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "共享因果预测器同时支持以示范动作为条件的世界模型和以语言为条件的控制策略，两者都预测区间潜速度，策略另输出动作块，并配有分布正则与运动对齐。",
+  "diagram_caption": "多视角RGB历史和语言指令分别经视觉编码器、文本编码器得到场景token历史与指令token，送入共享因果预测器；策略分支输出上下文特征，动作头并行解码动作块交机器人执行，新观测再刷新历史闭环。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.10944/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.10944/assets/pipeline.svg"
+}

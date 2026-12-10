@@ -1,0 +1,23 @@
+{
+  "domain": "驾驶场景重建",
+  "task_intro": "从多视角视频和LiDAR重建完整可分解的户外驾驶3D场景。",
+  "core_idea": "每个物体用少量可测参数描述并生成完整网格，所以没看到的部分也能补出来。",
+  "inputs": "标定多视角RGB视频、LiDAR扫描、设备日志（自车位姿与相机标定）。",
+  "outputs": "完整可分解的3D场景：各对象独立网格与规格，附渲染视频与场景文件。",
+  "motivation": "现有方法只重建可见表面，未观测区域留空，输出融合网格难检查，故需要完整可分解重建。",
+  "baseline_paradigm": "对照：神经渲染、Gaussian Splatting等方法拟合可见表面，输出单一融合网格。",
+  "core_paradigm": "LLM智能体识别并测量对象写入参数规格，确定性构建器生成独立网格，经构建-审计-修复循环直至通过后交付。",
+  "core_work": "提出ARC3D：LLM智能体在构建-审计-修复循环中测量对象并写规格，生成完整可分解场景。",
+  "contributions": [
+    "提出构建-审计-修复循环",
+    "参数化规格补全未观测几何",
+    "构建建筑布局参考数据集",
+    "完整可分解实例级场景输出"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "工具包支持智能体测量对象并写规格，经构建-审计-修复循环后交付最终场景。",
+  "diagram_caption": "输入多视角视频、LiDAR与日志；场景感知列出对象并写初始规格；构建-审计-修复循环修订规格；最终交付完整可分解实例级3D场景。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.02599/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.02599/assets/pipeline.svg"
+}

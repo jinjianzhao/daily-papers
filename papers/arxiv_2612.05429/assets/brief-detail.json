@@ -1,0 +1,23 @@
+{
+  "domain": "实时视频生成",
+  "task_intro": "按语音、指令或游戏描述实时生成可交互1080p视频",
+  "core_idea": "不等整段视频生成完，边生成边播放，用户中途还能改动作、换装、换背景",
+  "inputs": "语音、文本指令、首帧与视觉参考；编辑时的源视频流；游戏描述与玩家操作",
+  "outputs": "可实时交互的1080p视频块，可选同步左右眼立体帧",
+  "motivation": "现有模型离线整段生成，期间无法交互或修改，不适合直播、对话和游戏",
+  "baseline_paradigm": "原有离线整段去噪视频生成模型（如Sora、Veo等）作为对照起点",
+  "core_paradigm": "按时间块用块因果注意力流式生成，保留历史缓存，精炼模块逐块升到1080p并支持立体输出",
+  "core_work": "构建角色交互、视频编辑、代码游戏三个流式模型并实时输出",
+  "contributions": [
+    "实时流式1080p生成",
+    "流中可改动作换装背景",
+    "统一多种视频编辑任务",
+    "代码智能体驱动可玩游戏"
+  ],
+  "original_figure_index": 4,
+  "original_caption": "编码智能体创建并更新游戏逻辑，引擎渲染低保真RGB帧，与风格参考图一起送入流式渲染器生成画面。",
+  "diagram_caption": "用户语音或文本经规划器与状态机生成动作和参考条件，流式DiT按块去噪低分辨率视频，再单步超分为1080p实时播放，并形成交互反馈。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.05429/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.05429/assets/pipeline.svg"
+}

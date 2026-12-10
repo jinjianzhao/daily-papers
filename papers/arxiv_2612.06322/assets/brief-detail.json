@@ -1,0 +1,23 @@
+{
+  "domain": "三维几何感知",
+  "task_intro": "从图像或视频恢复三维结构、运动与新视角",
+  "core_idea": "让AI按每个样本自己写代码调用现成方法，并检查结果，不行就换办法重试",
+  "inputs": "图像或视频，以及说明目标、格式、坐标约定、指标、工具和时间预算的自然语言任务描述",
+  "outputs": "相机或物体位姿、点轨迹、深度、视差或光流、新视角图像等结果文件",
+  "motivation": "现有方法推理流程预先固定，难处理少见输入且无法自查纠错",
+  "baseline_paradigm": "前馈预测和测试时优化等现有方法按预设计流程对每个输入执行；智能体逐样本编写的程序作为新方法",
+  "core_paradigm": "编码智能体在隔离容器中按任务描述反复写程序调用现有几何工具，可视化检查中间结果，不可靠就换工具或证据重试，最终校验输出",
+  "core_work": "把现有几何方法当工具，让编码智能体为每个样本编写并执行程序",
+  "contributions": [
+    "把推理流程本身作为搜索对象",
+    "16个设置中15个超最强基线",
+    "多数设置超逐个选优的上限",
+    "分析程序揭示可用组合方式"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "固定推理流程与搜索式推理流程。(a) 前馈模型（Feed-forward models）在单次网络评估中由输入 x 预测输出 y。(b) 测试时优化（Test-time optimization）通过最小化预定义目标 ℒ 将变量 θ 拟合到每个输入，并通过 g 从拟合变量读取输出。两种情况下，推理流程均预先设计，并对每个输入以相同方式应用。(c) 智能体几何感知（Agentic geometric perception）则利用测试时计算搜索推理流程本身：智能体 π 为每个输入编写并执行定制程序 p_x，并将现有方法作为工具 𝒯。所示程序仅为一例。",
+  "diagram_caption": "图像或视频与任务描述进入系统，智能体查看输入和工具文档，编写程序调用几何工具，检查中间输出，修改重试，最后按格式写出并校验几何结果文件。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.06322/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.06322/assets/pipeline.svg"
+}

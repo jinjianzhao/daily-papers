@@ -1,0 +1,23 @@
+{
+  "domain": "文生视频",
+  "task_intro": "根据文本提示生成视频，并确保提示中的所有物体都被渲染出来。",
+  "core_idea": "训练一个小模型从内部注意力预判物体是否会被渲染，再用这个判断引导视频生成，把漏掉的物体补上。",
+  "inputs": "文本提示，可含多个物体及物体出现时间段",
+  "outputs": "包含提示中所有物体的视频",
+  "motivation": "现有方法用手写注意力统计，不能直接反映物体是否出现，导致漏渲染。",
+  "baseline_paradigm": "基线如Attend-and-Excite用手写交叉注意力目标，在采样中引导潜变量。",
+  "core_paradigm": "训练小预测器从交叉注意力预测渲染分数，推理时对潜变量求梯度迭代更新，多对象用冲突感知梯度聚合。",
+  "core_work": "提出AttnSteer，37k参数预测器，用检测器标签自监督训练，推理时引导物体出现。",
+  "contributions": [
+    "学习式注意力引导目标",
+    "自生成监督训练数据",
+    "冲突感知多对象聚合",
+    "帧级时间控制扩展"
+  ],
+  "original_figure_index": 3,
+  "original_caption": "LTX-2 结果。(a) 多对象存在性：随着请求对象数量 k 增加，全对象准确率；我们的方法始终更优。(b) 用户研究：人类标注者也更偏好我们的方法而非 Attend-and-Excite 基线。(c) 定量质量：各维度的 VBench 质量显示引导几乎未造成质量权衡——除动态程度外，我们的方法在每个维度上都与基线相当。四种方法在各面板中颜色一致；带状区域和误差条表示 ±1 标准误。Wan 2.1 和 CogVideoX 见附录 E。",
+  "diagram_caption": "图中展示渲染损失、冲突感知聚合、潜变量更新等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.40949/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.40949/assets/pipeline.svg"
+}

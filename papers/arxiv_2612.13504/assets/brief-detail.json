@@ -1,0 +1,23 @@
+{
+  "domain": "视频世界模型",
+  "task_intro": "交互式生成后续视频帧，重访时保持场景外观与布局",
+  "core_idea": "让每个注意力头自己选：记长期摘要、记原始细节，还是两者都留",
+  "inputs": "首帧图像、文本描述、相机/交互动作、已生成的历史信息",
+  "outputs": "后续视频帧",
+  "motivation": "保留全部历史太贵；压缩丢细节，选择丢未来需回访的信息",
+  "baseline_paradigm": "以完整历史KV为质量参照基线，并对照记忆缩减基线；完整历史KV为原有技术起点",
+  "core_paradigm": "冻结14B视频生成骨干，用摘要编解码器与示例选择器构造两种历史记忆，按头校准分配E/S/ES后逐块读取生成",
+  "core_work": "提出AptMem，按注意力头在摘要、原始细节或两者间分配历史记忆",
+  "contributions": [
+    "按注意力头分配记忆形式",
+    "摘要编解码器学长程KV摘要",
+    "示例选择器保留原始细节",
+    "响应误差指导头分配"
+  ],
+  "original_figure_index": 3,
+  "original_caption": "展示生成与摘要更新、各头历史表示与未压缩上下文，以及摘要训练匹配全历史头与模型输出；冻结骨干，梯度只经摘要编解码器。",
+  "diagram_caption": "首帧、文本与相机动作经VAE编码为潜变量并初始化记忆；冻结DiT逐块去噪，各头按分配的摘要、示例或两者读取历史，近期精确窗口保留clean KV；输出块潜变量经VAE解码为视频帧，并更新记忆。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.13504/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.13504/assets/pipeline.svg"
+}

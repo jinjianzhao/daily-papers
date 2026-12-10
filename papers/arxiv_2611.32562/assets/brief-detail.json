@@ -1,0 +1,23 @@
+{
+  "domain": "视频生成加速",
+  "task_intro": "在视频扩散模型推理时加速自注意力，保持生成质量",
+  "core_idea": "先粗看哪些区块值得精算，再从难算的区块里挑出少数关键点精算，其余用便宜近似",
+  "inputs": "用户条件（文本、图像、音频、相机轨迹等）及当前层注意力的Q/K/V",
+  "outputs": "保持质量的生成视频、音视频或世界模拟序列",
+  "motivation": "整块精算会算大量低响应点，整块近似又会漏掉块内少数关键点",
+  "baseline_paradigm": "原有方法Sol-Attn以块为单位统一决定整块精算或整块近似",
+  "core_paradigm": "按块到点三级路由：选整块精算、按近似难度选混合块、再跨块统一挑关键点精算，其余用代表项近似后合并归一化",
+  "core_work": "设计分层稀疏路由和难近似程度统计，实现免训练即插即用注意力加速",
+  "contributions": [
+    "块到点三级分层路由",
+    "区分精算与近似的难度统计",
+    "跨混合块统一挑关键点",
+    "免训练86%稀疏度与3倍加速"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "上半部分展示难近似程度统计的构成：块中心相关、查询方向Key方差与Value离散度；下半部分展示三级路由依次选整块精算、选混合块、再选关键点精算，其余近似",
+  "diagram_caption": "条件输入经基模编码和分块统计后，先按块中心相关选整块精算，再按近似难度选混合块，跨混合块统一挑关键点精算，其余近似并与精算项合并，输出交回基模逐层去噪，最后解码为视频、音视频或序列",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.32562/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.32562/assets/pipeline.svg"
+}

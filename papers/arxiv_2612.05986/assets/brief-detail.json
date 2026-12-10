@@ -1,0 +1,23 @@
+{
+  "domain": "交互世界模型",
+  "task_intro": "按动作与事件提示生成可连续交互的预测视频，含同步音频",
+  "core_idea": "动作做了什么、随后发生什么都能如实接上，让人能预判下一步",
+  "inputs": "初始帧或历史音视频、逐帧控制、全局场景描述、带时间区间的局部事件提示、参考图",
+  "outputs": "可连续交互的视频；Halo另输出同步音频",
+  "motivation": "现有系统出现穿模、接触后运动不合理、音画不同步，后果不可靠",
+  "baseline_paradigm": "以Iris-5B作为动作条件视频生成起点，Halo-30B在其基础上扩展",
+  "core_paradigm": "双向音视频教师用事件对齐条件训练，经渐进蒸馏成少步因果学生，流式解码输出媒体块并回流历史",
+  "core_work": "提出Iris-5B与Halo-30B双模型，配数据筛选、事件对齐与自改进训练",
+  "contributions": [
+    "数据从15万扩到120万样本",
+    "音视频事件区间对齐条件",
+    "自改进循环补针对性数据",
+    "实时流式音视频生成"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "Halo 的双向音视频教师模型。在示例序列中，跳跃、施法和骑马事件分别与提示 P1–P3 及对应的潜在组关联。该教师模型联合处理带噪视频和音频 token、全局与局部提示以及视觉条件。Action AdaLN 调制视频 token，而独立的 flow heads 预测视频和音频更新。EventAlign 掩码限制对局部事件提示的直接访问，同时保留对全局描述、视觉条件和双向媒体上下文的访问。",
+  "diagram_caption": "图中展示事件对齐等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.05986/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.05986/assets/pipeline.svg"
+}

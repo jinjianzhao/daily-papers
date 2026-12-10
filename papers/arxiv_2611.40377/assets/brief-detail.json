@@ -1,0 +1,23 @@
+{
+  "domain": "语言模型推理",
+  "task_intro": "输入问题与可选初始状态，不写思维链直接推进推理并输出答案。",
+  "core_idea": "把推理按逻辑步骤在内部状态中推进，需要几步就走几步，而不是每次写一个字。",
+  "inputs": "问题文本；状态跟踪任务可选的初始状态。",
+  "outputs": "最终答案；按需把中间每个推理步骤还原成文本解释。",
+  "motivation": "写出全部分步推理太啰嗦，固定次数的内部思考在更难问题上又不够用。",
+  "baseline_paradigm": "显式思维链逐词元生成推理过程，另有固定预算的潜空间推理方法作为对照。",
+  "core_paradigm": "共享单个因果Transformer同时承担步骤编码、下一步状态预测、停止判断、答案读出与步骤解码，用预测下一步表示作训练信号，并借助多步自滚动与防坍缩正则稳定训练。",
+  "core_work": "提出以逻辑步为单位的潜空间推理框架，并配套统一训练目标与自适应停止。",
+  "contributions": [
+    "以逻辑步为推理单位",
+    "预测下一步表示学习推理",
+    "自适应停止按需多想",
+    "步骤可解码为文本解释"
+  ],
+  "original_figure_index": 4,
+  "original_caption": "共享因果Transformer同时学习三件事：编码器把每个逻辑步骤压成少量连续向量；预测器预测下一潜步骤并给出停止概率；读出器在单独一遍中输出最终答案，可选问题dropout阻断捷径。",
+  "diagram_caption": "图中展示自适应停止等环节，箭头表示数据传递方向。",
+  "source_version": "v2",
+  "original_image": "/daily-papers/papers/arxiv_2611.40377/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.40377/assets/pipeline.svg"
+}

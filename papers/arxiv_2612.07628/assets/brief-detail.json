@@ -1,0 +1,23 @@
+{
+  "domain": "游戏视频生成",
+  "task_intro": "按键生成《宝可梦绿宝石》下一屏并保持长历史一致",
+  "core_idea": "让模型在连续游玩中真正记住过去的选择，并据此决定剧情该不该触发",
+  "inputs": "起点前录制的画面与按键、闭环中每步新按键",
+  "outputs": "起点到终点的生成画面序列",
+  "motivation": "现有方法记忆只有秒到一分钟，久远选择决定当前画面时出错",
+  "baseline_paradigm": "标准训练：短片段从空状态开始训练同一骨干网络，作为对照",
+  "core_paradigm": "同一循环世界模型分三阶段训练：短片段预训练、跨完整游玩传递状态训练、在自生成帧上成对练习历史事件",
+  "core_work": "构建带程序状态标注的基准，提出并验证三阶段训练配方",
+  "contributions": [
+    "构建带状态标注的长历史基准",
+    "提出三阶段长上下文训练配方",
+    "伙伴回忆率31%升至91%",
+    "定位状态中的历史事实"
+  ],
+  "original_figure_index": -1,
+  "original_caption": "对比普通片段训练、跨片段保留状态的训练，以及同一位置在不同历史下生成不同结果的配对训练。",
+  "diagram_caption": "历史帧与按键输入循环世界模型建立初始记忆状态；每步结合当前按键与记忆状态生成下一潜帧，解码为屏幕画面；该画面回作下一步观测形成闭环，最终按测试规则判分。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.07628/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.07628/assets/pipeline.svg"
+}

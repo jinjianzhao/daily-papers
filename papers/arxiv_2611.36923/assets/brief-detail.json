@@ -1,0 +1,22 @@
+{
+  "domain": "三维场景重建",
+  "task_intro": "杂乱场景中主动探索，通过换视角和推动物体重建被遮挡区域",
+  "core_idea": "把看不清的区域分为换视角可看清和推动后可看清，先选方式再选动作",
+  "inputs": "当前部分观测（RGB-D）、已有场景信念、历史可见性图、候选视角/推动集合",
+  "outputs": "逐步选择的视角或推动动作，最终体素占据与语义场景重建",
+  "motivation": "现有方法只知哪里未知，不知靠看还是靠推解决，收益估计昂贵",
+  "baseline_paradigm": "现有方法维护共享信念图，通过前瞻模拟或人工规则间接估算看与推的收益",
+  "core_paradigm": "部分观测→视角/推动可解图→统一增益选模式→模式内选动作→信念更新",
+  "core_work": "提出分解可见性模型，预测视角可解与推动可解图，统一增益后分层选动作",
+  "contributions": [
+    "分解可见性表示",
+    "层次决策先选模式再选动作",
+    "仿真和真机验证遮挡恢复"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "DiVE从当前部分观测预测视角可解与推动可解图，折算为统一增益选择模式，再由对应策略选视角或推动，同时信念图估计器融合新观测和扫掠区更新场景信念。",
+  "diagram_caption": "部分观测经DiVE产生视角/推动可解图，折算增益选择模式，再分别用视角或推动策略排序候选动作，执行后融合新观测更新场景信念。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.36923/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.36923/assets/pipeline.svg"
+}

@@ -1,0 +1,22 @@
+{
+  "domain": "可控视频生成",
+  "task_intro": "从少量场景视图和可选指令，生成可按指定相机轨迹或物理条件控制的视频。",
+  "core_idea": "把场景的位置和物理属性写成可改的程序，外观用原图来保持，改程序就能控制视频里的运动。",
+  "inputs": "少量场景视图、目标相机轨迹、可选的文本指令/动作/物理参数",
+  "outputs": "可编辑场景程序、3D代理世界、沿目标轨迹生成的可控视频",
+  "motivation": "现有视频世界模型把场景状态藏在内部，用户无法指定力、摩擦等物理属性，生成结果不可控。",
+  "baseline_paradigm": "现有资料未明确说明主要对照流程。",
+  "core_paradigm": "场景视图先经视觉语言智能体恢复为可编辑场景程序，物理引擎执行程序得到状态序列，视频扩散模型以代理帧和原图外观为条件渲染最终视频。",
+  "core_work": "构建可编辑场景程序，用物理引擎仿真，并由视频模型渲染可控视频。",
+  "contributions": [
+    "可编辑场景程序表示物理属性",
+    "代理帧引导视频渲染保留外观",
+    "实现物理参数与相机轨迹可控生成"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "从场景多视图出发，组合候选物体框形成场景程序，经检查修正后，按指令设定动作与物理参数，物理引擎模拟出运动状态，最后以代理帧和原图外观为条件生成视频。",
+  "diagram_caption": "图中展示物理引擎等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.37932/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.37932/assets/pipeline.svg"
+}

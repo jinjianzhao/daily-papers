@@ -1,0 +1,23 @@
+{
+  "domain": "城市网格生成",
+  "task_intro": "从稀疏航拍图生成城市网格并补全遮挡区域",
+  "core_idea": "把城市切成固定大小的方块，根据看过的部分猜出被挡住的楼，再拼成完整城市",
+  "inputs": "稀疏航拍图像、相机内外参、公制深度估计",
+  "outputs": "带纹理的城市三维网格",
+  "motivation": "现有方法依赖密集观测和逐场景优化，稀疏视图下遮挡区域难补全",
+  "baseline_paradigm": "以NeRF/3DGS等逐场景优化方法为对照，需密集观测并逐城市优化",
+  "core_paradigm": "分块联合去噪，体素补全后生成网格和纹理，再拼装成城市",
+  "core_work": "提出MetroMesh，用掩码体素补全和几何锚定从稀疏视图生成城市网格",
+  "contributions": [
+    "提出掩码体素补全",
+    "几何-语义条件注入",
+    "构建分块拼接城市网格系统",
+    "三城验证Chamfer降26-66%"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "体素模型训练时，部分体素被掩蔽，编码器只处理可见部分，解码器借助几何信息恢复被掩蔽部分，实现遮挡区域补全。",
+  "diagram_caption": "输入稀疏航拍图与深度，反投影成点云后按固定尺寸分块；每块生成体素占用，经掩码补全得到城市占用，再生成几何网格与纹理，最后联合拼装。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.13005/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.13005/assets/pipeline.svg"
+}

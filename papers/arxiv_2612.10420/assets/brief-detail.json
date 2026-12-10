@@ -1,0 +1,23 @@
+{
+  "domain": "机械零件三维重建",
+  "task_intro": "从照片补全被挡住的机械零件，得到能与另一个零件装在一起的三维模型。",
+  "core_idea": "用配套零件的形状帮助补全，让照片里看不见的连接处也能与它装在一起。",
+  "inputs": "一张机械零件局部被遮挡的照片，以及与它配合安装的另一零件的完整三维模型。",
+  "outputs": "补全后的目标零件三维模型，以及两个零件装配时的相对位置与朝向。",
+  "motivation": "遮挡接口容易补错，零件外观合理也可能装不上，因此需要借助已知配合件，约束隐藏接口的形状、尺寸与位置。",
+  "baseline_paradigm": "主要对照为串联流程：先补全照片，再用TRELLIS.2生成三维模型，最后用RPF或CMNet估计装配位置与朝向。",
+  "core_paradigm": "预训练模型生成候选，多智能体调用几何程序，再用试装反馈迭代修复。",
+  "core_work": "提出AmodalMate智能体框架，利用配合件诊断接口、执行几何修复与试装验证，并建立可复用技能库。",
+  "contributions": [
+    "提出面向装配的遮挡零件补全任务",
+    "通过配合件诊断与几何程序修复接口",
+    "复用验证通过的接口修复程序",
+    "构建100对零件的接口遮挡评测集"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "先生成零件的三维候选，再根据另一零件修复连接部位并试装；技能库为各阶段提供可复用程序。",
+  "diagram_caption": "候选生成、接口诊断、局部修复与试装验证形成闭环，成功修复程序进入技能库供后续任务复用。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.10420/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.10420/assets/pipeline.svg"
+}

@@ -1,0 +1,23 @@
+{
+  "domain": "语音驱动动作生成",
+  "task_intro": "仅根据已听到的语音，实时生成说话者的手势动作",
+  "core_idea": "让看得到未来语音的老师教只看过去的学生学会预判，并发现现有方法偷用未来信息",
+  "inputs": "说话者流式语音（仅当前及过去），可选初始朝向",
+  "outputs": "30fps的SMPL-X姿态序列（根、身体、手）",
+  "motivation": "现有方法常偷看未来音频，无法真正在线；需零前瞻生成和可测量的评测",
+  "baseline_paradigm": "对照基线EMAGE等现有方法：用全窗口双向语音编码和对称动作解码器生成动作，实际依赖未来信息。",
+  "core_paradigm": "学生只看过去语音，教师看完整语音；学生自采样rollout用KL对齐教师分布，推理时因果解码输出姿态",
+  "core_work": "提出前瞻审计、零前瞻模型UpBeat和在线基准E3D-Online",
+  "contributions": [
+    "端到端前瞻审计",
+    "零前瞻流式动作生成模型",
+    "在线对话基准E3D-Online",
+    "特权蒸馏消除动作滞后"
+  ],
+  "original_figure_index": 3,
+  "original_caption": "推理时只读取已听语音和已生成动作，用因果生成器预测下一动作码并解码为姿态流；训练时由能看到完整语音的教师对学生的自采样输出打分，学生以KL散度对齐，学会预判。",
+  "diagram_caption": "流式语音逐槽仅取已听部分经编码器得到语音表示；与动作历史一起输入因果生成器，熵自适应混合有/无语音预测下一槽残差码；因果解码器输出两帧姿态，经单侧平滑得到连续SMPL-X姿态流；窗口滚动时已输出帧重编码为前缀token保持连续。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.12298/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.12298/assets/pipeline.svg"
+}

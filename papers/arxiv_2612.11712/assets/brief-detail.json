@@ -1,0 +1,23 @@
+{
+  "domain": "三维程序生成",
+  "task_intro": "从单张渲染图一次生成可编辑的3D程序",
+  "core_idea": "看一眼物体图，直接写出能重建它的步骤，不用反复试错",
+  "inputs": "单物体无纹理渲染图像",
+  "outputs": "可执行GeoFunc程序，执行后得到3D网格/部件",
+  "motivation": "现有方法要么只能处理CAD，要么反复试错渲染比较，成本高",
+  "baseline_paradigm": "原有方法：渲染-比较智能体，反复渲染候选程序与图像比较并修改",
+  "core_paradigm": "用大规模图像-程序数据微调视觉语言模型，再以执行结果作为奖励强化，推理时单次生成程序并执行",
+  "core_work": "构建几何语言与61.7万三元组数据集，训练单次前向生成3D程序的模型",
+  "contributions": [
+    "提出GeoFunc统一几何语言",
+    "构建CAS-600K数据集与基准",
+    "训练Code-Any-Shape模型",
+    "分层执行奖励强化学习"
+  ],
+  "original_figure_index": 4,
+  "original_caption": "在 CAS-Bench 的 20 个测试项（每个域四项）上的准确率与成本：F@0.02 对每个对象的边际推理成本。形状表示方法，括号表示推理强度，未标记的运行使用默认设置。蓝线为先前方法的 Pareto 前沿，虚线为 Code-Any-Shape 的水平。成本：官方 API 列表价格或每 GPU 小时 1.09 美元。",
+  "diagram_caption": "单张无纹理渲染图输入视觉语言模型，单次前向自回归生成GeoFunc程序；GeoFunc执行器沙箱查错并执行，输出3D网格及可编辑部件结构。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.11712/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.11712/assets/pipeline.svg"
+}

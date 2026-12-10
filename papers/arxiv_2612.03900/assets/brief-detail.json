@@ -1,0 +1,23 @@
+{
+  "domain": "扩散生图生视频",
+  "task_intro": "用黑盒奖励在线强化少步扩散生成器，少量采样直接出图、视频或音视频。",
+  "core_idea": "给生成结果打分，多学高分样子、少学低分样子。",
+  "inputs": "文本提示，可带参考图、音频、时长、分辨率等条件；随机初始噪声。",
+  "outputs": "少步前向生成后解码得到的图像、视频或联合音视频文件。",
+  "motivation": "多步强化采样贵，先强化再蒸馏会掉奖励；原有少步法依赖教师或奖励梯度。",
+  "baseline_paradigm": "原有多步强化后再蒸馏到少步生成器的流程，作为对照起点；以及依赖预训练教师或奖励梯度的少步强化方法。",
+  "core_paradigm": "用演化策略生成多条样本，由黑盒奖励排序成正负分布，再训练打分器把在线与负分布的混合拉向正分布来更新少步生成器。",
+  "core_work": "仅用黑盒奖励和样本分布匹配，在线强化少步扩散生成器。",
+  "contributions": [
+    "无教师在线强化",
+    "正负分布匹配",
+    "吸引对比机制",
+    "跨模态大模型验证"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "黑盒奖励为演化策略的多条样本打分，分成正、负分布；两个打分器分别估计正分布与在线负混合分布的分数，再据此更新生成器。",
+  "diagram_caption": "图中展示奖励排序、分布匹配更新等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.03900/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.03900/assets/pipeline.svg"
+}

@@ -1,0 +1,23 @@
+{
+  "domain": "视频生成",
+  "task_intro": "初始文本提示加播放中用户断续文本指令，生成视频",
+  "core_idea": "先让语言模型规划后续剧情，再按规划生成视频，保持事件连贯",
+  "inputs": "初始文本提示和播放中用户断续给出的文本指令",
+  "outputs": "随指令演化、按视频块持续生成的连续视频流",
+  "motivation": "现有方法逐块生成时缺乏语义规划，跨事件易突变、事件内易重复",
+  "baseline_paradigm": "现有因果视频扩散模型：逐块生成，收到新指令时更新历史上下文，无显式语义规划",
+  "core_paradigm": "语言模型规划器预测时空语义token，因果扩散渲染器据此检索历史记忆并逐块生成视频",
+  "core_work": "提出Semantic Forcing，耦合LM规划器与因果视频DiT，构建EventVid数据集",
+  "contributions": [
+    "语义强制流式框架",
+    "上下文感知链式推理",
+    "语义引导记忆检索",
+    "EventVid数据集"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "EventVid 数据整理流程与数据集统计概览。(a) 我们首先收集并筛选高质量、无剪辑视频，整理为单事件和多事件片段。随后将多事件视频划分为连续事件段并配以简洁指令，接着进行链式标注以生成自包含的结构化图注和依赖上下文的事件变化描述，并通过全局自动校验与人工修订确保最终质量。(b) 事件数量、视频时长和事件时长的数据集统计。",
+  "diagram_caption": "图中展示提示重写器、记忆检索与上下文组装等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.41909/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.41909/assets/pipeline.svg"
+}

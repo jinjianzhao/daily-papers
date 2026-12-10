@@ -1,0 +1,23 @@
+{
+  "domain": "机器人世界模型",
+  "task_intro": "为世界-动作模型选择视觉状态表征，并据此预测场景演变和动作",
+  "core_idea": "比较多种看图方式，发现关注物体和动作、少记背景细节，能让机器人更适应新场景。",
+  "inputs": "机器人当前图像、语言指令和本体状态；训练时另需动作与未来帧数据。",
+  "outputs": "未来状态表示与动作块，机器人执行动作",
+  "motivation": "像素重建潜变量保留背景、光照和噪声等无关细节，场景稍变策略就失效",
+  "baseline_paradigm": "以视频生成器重建潜变量作为状态的原有世界-动作模型",
+  "core_paradigm": "冻结主视觉编码器把当前帧变成状态，世界Transformer预测未来世界特征并由第二空间预测作条件，动作专家据此去噪生成动作块",
+  "core_work": "受控训练百余个同架构模型比视觉空间，提出特征强制对齐第二空间并大规模预训练",
+  "contributions": [
+    "构建百余模型受控比较六种视觉空间",
+    "发现表示潜变量域外泛化更好",
+    "第二空间作训练目标优于作输入",
+    "提出特征强制方法并大规模预训练验证"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "每种表示潜变量都比两个重建潜变量更常成功，域外尤甚。左：AgiBot 预训练动作损失随训练计算量的变化（不含冻结编码器）；空心圆标记某一空间在 40k 步达到 Wan VAE 损失的位置（×）。右：RoboTwin 在干净（C2C）与随机化（C2R）场景中的成功率（%），以及 LIBERO-Plus 成功率（%）。",
+  "diagram_caption": "相机帧、指令与本体合成统一输入，经冻结主编码器得到当前状态；世界Transformer预测未来世界特征，并结合第二空间预测作条件；动作专家去噪生成动作块，机器人执行后把新图像与本体状态送回循环。",
+  "source_version": "v2",
+  "original_image": "/daily-papers/papers/arxiv_2612.12528/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.12528/assets/pipeline.svg"
+}

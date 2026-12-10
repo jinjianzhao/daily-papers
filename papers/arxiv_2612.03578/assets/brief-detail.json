@@ -1,0 +1,23 @@
+{
+  "domain": "三维场景重建",
+  "task_intro": "从不完整点云重建并补全室内三维场景",
+  "core_idea": "先分清已看到、已知为空和没看到的地方，已看到处保持原样，没看到处参考经验补全",
+  "inputs": "部分点云（传感器或图像预测），可选带位姿图像与布局框",
+  "outputs": "完整带纹理材质的室内场景网格，可导入仿真器",
+  "motivation": "重建能恢复已见表面但补全有限，补全可能改动已见几何，需统一二者",
+  "baseline_paradigm": "对照基线为GenRecon，其场景生成路线继承TRELLIS.2，用于重建场景网格并与Complete3D比较。",
+  "core_paradigm": "多模态证据区分观测表面、自由空间与未知区域，条件化生成补全未知区；训练时在观测支持区加保持约束，未知区自由生成。",
+  "core_work": "提出Complete3D，融合多模态证据、保持学习和教师-学生适配，统一重建与补全",
+  "contributions": [
+    "统一重建与补全框架",
+    "区分观测/自由/未知空间证据",
+    "观测保持学习",
+    "特权教师-学生适配"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "部分点云、带位姿图像和布局框编码为空间对齐特征并融合以条件化场景生成；训练时冻结解码器在观测支持区施加保持监督，未知区域自由补全；推理时从噪声生成带纹理场景块。",
+  "diagram_caption": "部分点云（扫描或图像预测）与可选位姿图像、布局框 → 空间证据（占用/自由/未知）与条件融合 → 结构生成 → 几何材质生成 → 冻结解码器输出带纹理网格块 → 融合拼接为完整场景 → 供仿真导航评估。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.03578/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.03578/assets/pipeline.svg"
+}

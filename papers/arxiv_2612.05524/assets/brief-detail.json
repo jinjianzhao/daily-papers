@@ -1,0 +1,23 @@
+{
+  "domain": "视频扩散加速",
+  "task_intro": "让扩散模型少采样几步也能生成图像、视频和音频",
+  "core_idea": "让两条都作用在学生实际走到的同一状态上的教学信号互相配合，既守住多样性又稳住质量",
+  "inputs": "已训练的扩散/流匹配教师模型，以及文本、参考图/视频、首帧、相机轨迹等任务条件",
+  "outputs": "约4次主干评估即可采样的少步学生生成器及其生成的图像、视频、音频或流媒体",
+  "motivation": "少步学生模拟教师轨迹时易偏离分布，纯分布对齐又会丢失多样性",
+  "baseline_paradigm": "原有做法是联合轨迹与分布蒸馏的AnyFlow，两类监督作用在不同状态",
+  "core_paradigm": "单次主干评估经曲率头把每步展开为可连续查询的轨迹，在同一学生中间状态上同时回归教师速度并对齐教师分布，另用参数化伪分数提供分布监督",
+  "core_work": "提出单阶段少步蒸馏框架，把轨迹监督与分布监督统一到同一学生状态上",
+  "contributions": [
+    "步内连续查询的曲率头",
+    "分布轨迹回归训练目标",
+    "参数化伪分数与局部重加噪",
+    "用于自回归视频轨迹初始化"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "AnyFlow 2.0 范式概览。与 (a) 中的 on-policy velocity regression 基线相比，(b) 中的 curvature head 将每个 student step 参数化为连续轨迹，使得可从单次 backbone evaluation 中解码中间状态和速度。在 student step 内的每个 query 处，(c) DTR 联合匹配 student 状态分布与 teacher 分布，并将预测速度回归到在相同状态上评估的 teacher 速度。",
+  "diagram_caption": "任务条件与初始噪声进入学生主干，在单次评估中经曲率头得到可连续查询的轨迹和中间状态；少步推进后得到媒体表示，再解码封装为图像、视频或音频并交付",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.05524/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.05524/assets/pipeline.svg"
+}

@@ -1,0 +1,23 @@
+{
+  "domain": "视频世界模型",
+  "task_intro": "根据动作或相机轨迹，逐块生成连续视频，并在相机回访时保持场景一致。",
+  "core_idea": "让生成视频的同一个模型顺便把去过地方的样子压缩记下来，之后回到原处能还原。",
+  "inputs": "相机或动作轨迹、已生成视频历史形成的固定容量记忆库、当前块初始噪声",
+  "outputs": "后续视频块及更新后的记忆库",
+  "motivation": "保留历史帧的规则会漏信息，独立编码器需对齐且增加参数。",
+  "baseline_paradigm": "基线为保留历史帧按规则检索，或用独立编码器压缩历史再交给生成器。",
+  "core_paradigm": "同一视频扩散模型共享参数，先在最终去噪调用中把当前块写成紧凑记忆，再读取记忆库条件化后续块生成。",
+  "core_work": "提出共享DiT的记忆写入与条件生成框架，并设计两遍并行训练。",
+  "contributions": [
+    "生成器兼任记忆器共享参数",
+    "推理末步同步写记忆",
+    "两遍训练并行监督读写",
+    "固定容量滑动窗口记忆库"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "每个去噪步骤中视频DiT读取记忆库并在动作控制下生成当前块；最终调用中用可学习token把当前块聚成紧凑记忆并追加，两种操作共享DiT参数。",
+  "diagram_caption": "记忆库和相机控制进入共享视频DiT，从初始噪声逐步去噪生成当前视频块；末次调用同时产生新记忆块并更新记忆库，满容量时淘汰最旧块，循环生成后续块。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.13205/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.13205/assets/pipeline.svg"
+}

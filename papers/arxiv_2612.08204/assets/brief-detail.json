@@ -1,0 +1,23 @@
+{
+  "domain": "可控内容生成",
+  "task_intro": "按一组数值和类别属性精确生成图像、视频或3D医学图像",
+  "core_idea": "把数值和类别属性直接当作控制信号，而不是转成文字，让生成结果精确符合要求",
+  "inputs": "领域属性记录（数值测量和类别标签，可缺失）、可选文本提示、目标域选择",
+  "outputs": "符合属性的3D胸部CT体积、卫星图像或角色视频",
+  "motivation": "自然语言控制难以精确表达数值和类别属性，导致生成内容不遵循指定属性。",
+  "baseline_paradigm": "主要对照流程：仅用文本提示控制预训练生成器，不使用结构化属性条件。",
+  "core_paradigm": "属性记录经统一编码器变为条件表示，通过全局调制和属性交叉注意力注入冻结生成主干，只训练轻量模块。",
+  "core_work": "提出轻量条件框架：统一属性编码器+全局调制+属性交叉注意力控制预训练生成器。",
+  "contributions": [
+    "统一属性编码器，保留字段身份与依赖",
+    "可插拔接口，不改变已有生成主干权重",
+    "在三个领域验证，生成质量与属性遵循提升",
+    "合成CT增强下游胸部异常筛查性能"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "数值和类别属性经各自编码器转为token，与摘要token联合处理；摘要token调制生成器特征，属性token引导属性交叉注意力；生成器将噪声潜变量转换为干净潜变量并解码。",
+  "diagram_caption": "属性记录中数值与类别字段独立编码后联合为摘要token和字段token；摘要token调制生成主干特征，字段token作键值参与属性交叉注意力；可选文本和噪声输入冻结生成主干，去噪后解码输出内容。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.08204/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.08204/assets/pipeline.svg"
+}

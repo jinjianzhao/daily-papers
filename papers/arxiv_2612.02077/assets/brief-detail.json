@@ -1,0 +1,23 @@
+{
+  "domain": "机器人操作",
+  "task_intro": "用未来视觉预测辅助机器人动作生成",
+  "core_idea": "让未来帧只粗略参与网络，靠当前画面推断",
+  "inputs": "当前视觉观测、本体状态、语言指令",
+  "outputs": "动作块，部分范式含未来视觉预测",
+  "motivation": "现有方法每层都算未来帧，训练开销大",
+  "baseline_paradigm": "原有全深度WAM让未来token经过所有骨干层并每层读取观测",
+  "core_paradigm": "观测和动作token走全层，未来token只在前两层和最后几层更新并读取细化观测；训练推理路由一致",
+  "core_work": "设计边界锚定稀疏深度路由，在三种WAM范式验证",
+  "contributions": [
+    "提出稀疏深度路由",
+    "边界锚定层选择",
+    "跨范式一致路由",
+    "训练算力最多降2.04倍"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "对比全深度WAM与LeanWAM的token处理：全深度中观测、动作、未来token都经过所有层，未来token每层读取观测；LeanWAM中未来token只在少数层更新，其余层原样传递，重新汇入后读取细化后的观测表示。",
+  "diagram_caption": "图中展示编码为token、流匹配去噪等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.02077/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.02077/assets/pipeline.svg"
+}

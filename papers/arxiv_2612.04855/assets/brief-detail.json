@@ -1,0 +1,23 @@
+{
+  "domain": "三维资产生成",
+  "task_intro": "用文本、单张图像或无位姿多视图生成带PBR材质的3D网格资产。",
+  "core_idea": "用同一套三维生成流程处理文字和图片，文字管外观语义，图像管形状细节。",
+  "inputs": "文本、单张图像、任意数量无位姿多视图，或已有网格的贴图请求。",
+  "outputs": "带基础色、金属度、粗糙度材质的3D网格资产，或给已有网格贴图。",
+  "motivation": "现有三维生成器多只服务单一输入模态，统一后是否损失质量尚不清楚。",
+  "baseline_paradigm": "以TRELLIS系列单模态三维生成器为起点，用级联三流结构作对照。",
+  "core_paradigm": "冻结语言与视觉编码器出条件特征，三条级联整流流依次去噪结构、几何、材质潜变量，再经冻结VAE解成网格与贴图。",
+  "core_work": "建统一条件接口与三流生成器，开源两个数据集和权重代码。",
+  "contributions": [
+    "统一文本、单图、多视图生3D",
+    "发布真实与合成两套带标注数据",
+    "逐部件材质描述与PBR监督",
+    "系统分析表示、架构与数据选择"
+  ],
+  "original_figure_index": 4,
+  "original_caption": "同一条件接口可接收文本、单张图像或多视图，经冻结编码器转成条件特征后，由结构、几何、材质三条流依次去噪，冻结解码器输出带材质的网格资产。",
+  "diagram_caption": "文本、单图或多视图先经统一接口并标记视图来源，Qwen3-VL与DINOv3分别提供语义和密集视觉特征；结构流去噪出稀疏结构，几何流条件于结构出细节，材质流再生成材质，最后解码成网格与PBR贴图。",
+  "source_version": "v1",
+  "original_image": "https://arxiv.org/html/2612.04855v1/figures/blip3d_arch_stagewise.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.04855/assets/pipeline.svg"
+}

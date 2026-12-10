@@ -1,0 +1,23 @@
+{
+  "domain": "多视图三维重建",
+  "task_intro": "从未标定多张RGB图像重建稠密三维点图和相机位姿",
+  "core_idea": "用定位得到的部分准确三维点作参照，把稀疏可靠信息扩展到整张图，补出完整几何",
+  "inputs": "多张未标定RGB图像，以及由SfM得到的相机内参、位姿和部分三角化三维点",
+  "outputs": "统一全局坐标系下的稠密逐像素三维坐标点图/点云，并沿用SfM相机参数",
+  "motivation": "前馈预测密集但局部不准、跨视图不一致；SfM准确但只覆盖部分区域，二者互补",
+  "baseline_paradigm": "以现成两视图点图预测器为基模，接收图像对输出成对稠密点图；SfM与全局对齐作为外部工具",
+  "core_paradigm": "先用SfM构建部分几何支架，将支架点编码为与图像块对齐的点令牌注入两视图点图预测器，再以SfM相机和点作锚做全局对齐融合成对预测",
+  "core_work": "提出SfM条件化的成对点图预测器，并设计SfM锚定全局对齐融合多视图预测",
+  "contributions": [
+    "注入图像块对齐的SfM点令牌",
+    "SfM锚定全局对齐融合",
+    "低重叠区域增益明显",
+    "多来源支架条件化验证"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "流程展示：先运行SfM三角化出部分几何支架，再以图像令牌和点令牌为条件预测视图对的完整点图，最后经SfM锚定全局对齐融合成对点图；下半部分为预测器架构。",
+  "diagram_caption": "图中展示SfM支架、特征融合、SfM锚定对齐等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.41905/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.41905/assets/pipeline.svg"
+}

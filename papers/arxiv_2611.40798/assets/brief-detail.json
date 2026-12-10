@@ -1,0 +1,23 @@
+{
+  "domain": "三维模型装配",
+  "task_intro": "输入分离部件、参考图与URDF模板，装配成带关节模型并输出URDF",
+  "core_idea": "把装配流程本身作为可改的经验，让系统从自己试装的结果中学习改进，越装越准。",
+  "inputs": "分离部件网格、单张静止参考图、URDF模板（含结构与关节类型）",
+  "outputs": "完整URDF：含各部件位姿/缩放及关节枢轴与轴方向",
+  "motivation": "手工装配成本高；现有方法对没见过类别泛化差，固定流程会重复犯错",
+  "baseline_paradigm": "报告以USDCraft等现有方法（输入装配后网格）为主要对照，另以种子技能S0作为自改进初始流程。",
+  "core_paradigm": "内循环按当前技能装配并实时检查；外循环用真值诊断错误并改写技能，验证通过才更新技能库。",
+  "core_work": "提出双层自改进框架，构建300对象基准及配套仿真渲染引擎",
+  "contributions": [
+    "双层自改进装配框架",
+    "ArtiAssembly基准含300对象",
+    "轻量仿真渲染引擎",
+    "技能可迁移至其他执行器"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "AgentAssemble 概览。Runtime Assembly Loop（上）：Executor agent 读取当前 Skill，并在仿真与渲染引擎中装配部件；Runtime Validator 脚本在无 ground truth 的情况下检查其中间结果，直到 URDF 被接受。Self-Improvement Loop（下）：GT-based Evaluator 脚本将每个预测 URDF 与 ground truth 比较，输出通过决策、fitness 和逐关节诊断，Skill Evolver agent 据此重写 Skill S_t。仅当重写后的 Skill 通过 two-layer regression strategy 时，才以 S_{t+1} 进入 Skill Library。",
+  "diagram_caption": "图中展示运行时检查、GT评测器、回归筛选等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.40798/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.40798/assets/pipeline.svg"
+}

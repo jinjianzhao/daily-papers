@@ -1,0 +1,23 @@
+{
+  "domain": "高光谱三维重建",
+  "task_intro": "多视角高光谱图像的三维材质重建与解混",
+  "core_idea": "把每个位置的颜色拆成几种基础材料的混合，重建三维场景时同时得到各材料比例",
+  "inputs": "多视角RGB、HSI、相机位姿、用户查询",
+  "outputs": "新视角高光谱、丰度图、材质选择/检索结果",
+  "motivation": "多视角高光谱数据贵且缺材质标签，现有方法先重建再逐像素解混，慢且难查询。",
+  "baseline_paradigm": "对照流程：先用三维高斯泼溅重建光谱，再对每像素用VCA端元和NNLS解混。",
+  "core_paradigm": "RGB拟合高斯脚手架，交点解码共享端元丰度，同一可见性权重联合渲染光谱与丰度，外观聚类引导训练。",
+  "core_work": "提出统一三维高光谱重建与解混的表示，并构建带材质标签的SWR-Bench基准。",
+  "contributions": [
+    "统一三维光谱重建与解混",
+    "构建SWR-Bench基准数据",
+    "外观聚类引导材质区分",
+    "训练无需材质标签"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "SWR重建与解混流程：RGB脚手架先拟合几何与谐波特征，冻结几何后学习光谱混合；共享解码器预测场景级端元上的交点丰度与强度；共享可见性权重联合渲染光谱与丰度；外观聚类初始化字典并正则化丰度分配。",
+  "diagram_caption": "图中展示交点特征、局部混合、可见性合成等环节，箭头表示数据传递方向。",
+  "source_version": "v3",
+  "original_image": "/daily-papers/papers/arxiv_2610.19520/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2610.19520/assets/pipeline.svg"
+}

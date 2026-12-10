@@ -1,0 +1,23 @@
+{
+  "domain": "具身智能",
+  "task_intro": "按多粒度指令，用观测和状态输出机器人可执行动作。",
+  "core_idea": "让模型真正听懂当前指令，并能在不同身体上执行动作。",
+  "inputs": "当前指令及可选演示、机器人观测、历史视频和机器人状态",
+  "outputs": "可直接执行的动作块",
+  "motivation": "现有方法懂做什么却难可靠执行，也容易忽略指令。",
+  "baseline_paradigm": "原有基础world-action架构中Video DiT与Action DiT通过掩码注意力交互。",
+  "core_paradigm": "用分层指令树提供多粒度监督，联合去噪潜在动作与统一动作空间动作，并由世界模型评估候选动作后执行。",
+  "core_work": "构建20万小时预训练数据和以可操控性为中心的世界动作模型。",
+  "contributions": [
+    "分层指令树监督",
+    "32维潜在与256维真实动作",
+    "跨本体统一动作空间",
+    "世界模型辅助选动作"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "Kairos 3.2 数据管线概览：数据收集、视频质量筛选、指令树构建与标注、latent-action 提取、HandMesh 重建和机器人动作过滤。指令树面板展示一个演示在三个时间深度上的情况。指令树构建后，latent-action 提取和 HandMesh 重建并行运行；动作过滤检查机器人 episode。筛选分数、树高度、latent 值和关节轨迹均为示意。",
+  "diagram_caption": "指令与观测先经VLM和状态编码形成条件，Video DiT一次前向缓存未来特征；动作DiT联合去噪潜在与真实动作，输出动作块；可选世界模型预测候选视觉结果并择优，再将动作前缀映射到目标本体执行，新观测与状态回写。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.00978/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.00978/assets/pipeline.svg"
+}

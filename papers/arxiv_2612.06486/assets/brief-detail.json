@@ -1,0 +1,23 @@
+{
+  "domain": "视频世界模型",
+  "task_intro": "代码世界模型渲染连续视频，相机重访旧场景时恢复此前画过的外观。",
+  "core_idea": "用代码给出的深度和相机，把当前画面折算到过去帧上取回旧颜色，让模型记住去过地方的样子。",
+  "inputs": "代码世界状态（含相机轨迹、首帧、字幕）、相机动作与生成的历史帧",
+  "outputs": "因果生成的连续视频帧，重访处保留早先看到的外观",
+  "motivation": "渲染器只看最近几秒历史，相机离开再回来时旧外观丢失，已有方法要么占上下文要么估几何。",
+  "baseline_paradigm": "基线为无记忆的代码世界模型渲染器（LTX-CWM），只凭代理和有限历史帧渲染。",
+  "core_paradigm": "用代理深度把当前像素反投影到世界再投到已生成关键帧取色，经重访门控后写入渲染器原本读取的参考通道，由四步因果渲染器生成新帧，新帧再存入关键帧库。",
+  "core_work": "提出代理锚定外观记忆、能读记忆的因果四步渲染器和CARLA-Revisit重访评测。",
+  "contributions": [
+    "代理深度锚定的旧帧外观记忆",
+    "记忆经参考通道传给渲染器",
+    "因果四步渲染与记忆读写",
+    "带真值的重访评测数据"
+  ],
+  "original_figure_index": 3,
+  "original_caption": "流程概览。代码世界编译成固定结构的 proxy。生成的关键帧存入 memory bank；voxel map 检索曾看到当前表面的关键帧，proxy depth 将它们 warp 到当前视角。在 revisit gate 后，memory 合成到 proxy 上作为 reference：不使用 memory tokens。",
+  "diagram_caption": "代码世界编译出深度、语义类别代理与相机；已生成关键帧连同代理和相机存入记忆库，按当前深度投票检索关键帧；反投影把颜色投到当前视角，重访门控只留离开近期视野或旧视角更近的表面，合成参考图后由因果渲染器生成视频帧并写回关键帧库。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.06486/assets/brief-original.jpg",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.06486/assets/pipeline.svg"
+}

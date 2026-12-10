@@ -1,0 +1,23 @@
+{
+  "domain": "三维场景重建",
+  "task_intro": "从单张照片重建被遮挡物体的完整3D形状和背景，并保持物理稳定",
+  "core_idea": "用物体形状和场景布局互相校正，补全被挡住的物体且不穿帮",
+  "inputs": "一张RGB图像、实例掩码、逐物体移除补全得到的同视角图像层",
+  "outputs": "共享相机坐标下的背景表面与N个完整物体网格，可物理模拟",
+  "motivation": "独立生成物体再放入场景会穿插或悬空，单目估计遮挡物体也易出错，需相互校正",
+  "baseline_paradigm": "主要对照流程：独立生成物体并做位姿尺度对齐放入场景，以及把单目估计当固定约束。",
+  "core_paradigm": "冻结预训练模型，物体生成先验精炼场景几何，精炼后的场景再引导物体再生，跨层耦合和相机校正贯穿其中",
+  "core_work": "提出免训练ReGIC，用互惠几何引导、跨层token路由和单应性取景整合3D生成与单目先验",
+  "contributions": [
+    "提出互惠几何引导方法",
+    "设计跨层Token路由",
+    "提出单应性取景校正",
+    "免训练整合3D生成与单目先验"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "系统从输入图像和掩码开始，依次进行图像分层、跨层特征耦合、相机一致取景、物体先验生成与场景精炼，最终输出背景表面和完整物体网格。",
+  "diagram_caption": "单张RGB与物体掩码经图像分层补全得到同视角图像层；TRIC跨层耦合得到场景点图；H-Rect得到相机一致裁剪；Pixal3D生成物体先验；RGG精炼场景并引导物体再生；最后组装输出可物理模拟的3D场景。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.07983/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.07983/assets/pipeline.svg"
+}

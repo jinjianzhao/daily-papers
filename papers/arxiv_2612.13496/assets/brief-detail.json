@@ -1,0 +1,23 @@
+{
+  "domain": "新视角合成",
+  "task_intro": "用少量输入视图一次重建场景并增强目标视图渲染细节",
+  "core_idea": "沿目标射线看多个可能深度，到输入视图取色并学习挑可信颜色补回细节",
+  "inputs": "带相机参数的输入视图、目标相机、固定前馈3DGS基模渲染的初稿及其逐射线深度分布",
+  "outputs": "增强后的目标视图图像",
+  "motivation": "前馈3DGS渲染丢细节，生成先验易编造、单深度采样定位不可靠",
+  "baseline_paradigm": "现有的生成式或单深度输入视图增强器作用于同一初稿渲染结果",
+  "core_paradigm": "冻结前馈3DGS出初稿与深度分布，按分位深度在输入视图取候选色，学习逐像素凸融合并加有界校正",
+  "core_work": "提出按逐射线深度分布采样并学习融合输入视图颜色的单次前馈增强器",
+  "contributions": [
+    "按射线深度分布取多候选深度",
+    "逐像素学习候选与初稿融合权重",
+    "可跨基模与数据集零样本迁移",
+    "补充多深度候选融合误差分析"
+  ],
+  "original_figure_index": 3,
+  "original_caption": "结构依次为：候选与线索及初稿输入；逐候选编码器与U-Net生成上下文；logit头与联合softmax给出融合权重；校正头预测有界颜色修正并输出增强图。",
+  "diagram_caption": "输入视图与目标相机送入冻结前馈3DGS，得到高斯、初稿和深度分布；沿目标射线按分位取深度并投影到选取的输入视图采色；候选编码与U-Net预测逐像素融合权重，加权求和初稿后加限幅校正，无候选像素保留初稿。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.13496/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.13496/assets/pipeline.svg"
+}

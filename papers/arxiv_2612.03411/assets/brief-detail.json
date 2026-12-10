@@ -1,0 +1,22 @@
+{
+  "domain": "日常物体仿真建模",
+  "task_intro": "根据照片、文本或网格及使用说明，生成可仿真的日常物体模型。",
+  "core_idea": "给每个零件按日常行为定物理类型，一次修复可造福后续所有物体。",
+  "inputs": "照片、文本或网格，以及使用方式说明",
+  "outputs": "物理类型化部件程序、OpenUSD资产和动作验证结果",
+  "motivation": "现有方法不能给每个零件独立物理属性，修好一个对象对其他无效。",
+  "baseline_paradigm": "先前方法：逐个物体仿真并单独修复，修复不迁移到其他物体。",
+  "core_paradigm": "编码智能体写部件程序，harness编译并静态检查，仿真失败写回共享框架改进后续生成。",
+  "core_work": "构建自改进物理类型程序化建模流程和DailyAct基准，生成稳定可仿真物体。",
+  "contributions": [
+    "harness自我改进循环",
+    "稳定性规则与无仿真验证",
+    "DailyAct基准60个日常物体"
+  ],
+  "original_figure_index": 5,
+  "original_caption": "USDCraft v2 概览。一个编程智能体编写物理类型化部件程序，harness 系统依据稳定性规则进行编译，并通过无仿真的验证进行检查，而无需启动仿真器。自我改进循环在仿真中运行开发资产，并将每次失败的修复写回 harness。蓝色：生成；绿色：自我改进。",
+  "diagram_caption": "图中展示约束编译器、离线校验、仿真校验、harness更新等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.03411/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.03411/assets/pipeline.svg"
+}

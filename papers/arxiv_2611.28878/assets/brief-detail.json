@@ -1,0 +1,23 @@
+{
+  "domain": "视频生成",
+  "task_intro": "生成视频时，视角离开后再返回，要还原之前场景的外观。",
+  "core_idea": "把走过地方的样子记下来，回来时照着记忆画，且记忆与读取分开，避免越改越乱。",
+  "inputs": "可执行代码状态、开场图像、文本提示、相机轨迹和探索中生成的RGB帧。",
+  "outputs": "沿轨迹继续生成的视频帧；返回相机处尽量复现首次访问时的外观。",
+  "motivation": "现有方法只保持布局，视角离开后已访问地点的外观常被改变，需要长期记忆。",
+  "baseline_paradigm": "原有流程：用可执行代码渲染白盒结构，再用视频扩散模型生成画面。",
+  "core_paradigm": "代码代理渲染结构，3D高斯记忆存外观；读取时细化克隆并渲染条件，视频生成器生成下一窗口，新帧再增量更新记忆。",
+  "core_work": "将几何代理与3D高斯外观记忆耦合，构建外观保持基准。",
+  "contributions": [
+    "提出双世界外观记忆方法",
+    "构建Expedition-33基准",
+    "写入与读取分离",
+    "覆盖11场景5路线3时长"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "可执行几何世界与3D高斯记忆共享度量坐标系；reader副本经观测档案细化后渲染外观与覆盖度，与灰色代理一起作为生成条件；新帧经几何预测、对齐、拟合和置信度融合更新持久地图。",
+  "diagram_caption": "图中展示白盒代理渲染、副本优化、高斯渲染、记忆融合更新等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.28878/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.28878/assets/pipeline.svg"
+}

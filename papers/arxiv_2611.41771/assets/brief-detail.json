@@ -1,0 +1,23 @@
+{
+  "domain": "足式机器人运动控制",
+  "task_intro": "训练足式机器人靠感知在复杂地形上行走，如楼梯、沟、踏脚石、悬垂物",
+  "core_idea": "机器人不必学会预测地形，只学自己在地形上的运动反应；地形信息直接查已知地图，省掉大量模拟。",
+  "inputs": "机器人本体状态（关节、IMU、位姿）、目标指令、上一动作、地形查询特征",
+  "outputs": "关节目标位置（送给PD控制器生成关节力矩）",
+  "motivation": "现有方法要么仿真查询太多，要么让世界模型额外预测地形和感知，效率低；本工作利用地形已知来省掉这部分。",
+  "baseline_paradigm": "主要对照流程为PPO在仿真中直接训练策略，每一步查询模拟器。",
+  "core_paradigm": "世界模型只学机器人在已知地形上会怎样动，地形查询给观测、奖励和终止，策略在想象推演中训练。",
+  "core_work": "提出TGI，实现2.5D/3D地形查询、接触力预测和梯度截断，在G1和ANYmal-D上验证。",
+  "contributions": [
+    "提出地形接地想象训练范式",
+    "设计2.5D/3D地形查询",
+    "提出预测接触力的世界模型",
+    "在G1人形机器人上部署"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "左边从仿真收集转移数据，中间拟合世界模型，右边在想象推演中更新策略；下方列出三种地形查询方式，并在支撑不良触地处截断梯度。",
+  "diagram_caption": "图中展示可微地形查询、想象环境量等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.41771/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.41771/assets/pipeline.svg"
+}

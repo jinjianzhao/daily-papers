@@ -1,0 +1,23 @@
+{
+  "domain": "机器人仿真评测",
+  "task_intro": "评测编码智能体能否从真实观测构建机器人可交互的仿真资产。",
+  "core_idea": "把真实房间、物体和演示做成仿真世界，先查能否加载、站稳、调好物性清单，再看机器人能否真用。",
+  "inputs": "房间漫游视频、物体照片或操作视频、机器人演示记录、目标仿真引擎与输出规范。",
+  "outputs": "能直接被MuJoCo或Isaac Sim加载的仿真资产包；评估给出各赛道通过判定与分数。",
+  "motivation": "人工搭建高保真仿真耗资大；智能体产出的场景看着像却未必能被机器人使用。",
+  "baseline_paradigm": "现有Real2Sim系统与场景生成基准覆盖部分能力，但缺跨三类任务、两个引擎、经审计的就绪测试协议。",
+  "core_paradigm": "通用编码智能体读取观测与规范，在沙箱内编写仿真文件并借渲染和自检反复修正，最终资产包交外部评估器做就绪与机器人交互检查。",
+  "core_work": "作者搭建含三条赛道、两引擎的基准，并设计可执行就绪测试协议与故障对照资产。",
+  "contributions": [
+    "三条Real2Sim评测赛道",
+    "可执行仿真就绪测试协议",
+    "良好资产与故障对照检验",
+    "六智能体超14000次诊断"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "各智能体在房间、物体和演示回放上从就绪或接触检查走向机器人结果的通过占比流图，条带厚度表示会话比例。",
+  "diagram_caption": "真实观测与引擎规范交给编码智能体生成初版仿真资产，经沙箱自检和渲染反馈迭代修正后提交，先过就绪检查，再测机器人交互并给出指标与分数。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.00957/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.00957/assets/pipeline.svg"
+}

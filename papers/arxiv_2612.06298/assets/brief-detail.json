@@ -1,0 +1,23 @@
+{
+  "domain": "视频生成加速",
+  "task_intro": "把文本提示一次前向生成49帧320×512视频。",
+  "core_idea": "让学生只走一步，却能在老师逐级去噪的各个阶段上对齐分布，使一步生成的视频接近几十步的效果。",
+  "inputs": "文本提示；均匀随机类别源网格；离散视频token词表。",
+  "outputs": "49帧、320×512像素视频。",
+  "motivation": "离散扩散视频需多步迭代，延迟高，减少步数质量骤降。",
+  "baseline_paradigm": "以50步URSA-1.7B教师加条件/无条件引导共100次函数评估为对照。",
+  "core_paradigm": "学生一次前向生成全部token分布；训练时用学生样本沿教师破坏路径加噪，做类别分布匹配，并在FSQ嵌入空间加时空对抗约束；推理只保留学生和FSQ解码器。",
+  "core_work": "将离散扩散教师蒸馏为单步视频生成学生Mei。",
+  "contributions": [
+    "首套均匀离散扩散一步视频蒸馏框架",
+    "学生诱导状态的分布匹配",
+    "FSQ空间时空对抗正则",
+    "1次评估达82.25 VBench"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "教师50、16、8个采样步与学生1次评估在相同提示词和种子下的视频帧对比，教师步数减少时结构与时序一致性下降，一步学生仍接近完整50步参考。",
+  "diagram_caption": "文本提示经编码器得条件表示，与逐位置均匀采样的类别源一起输入一步学生；学生一次前向输出全部位置类别分布，采样得离散token网格，再由FSQ解码器还原为49帧320×512视频返回用户。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.06298/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.06298/assets/pipeline.svg"
+}

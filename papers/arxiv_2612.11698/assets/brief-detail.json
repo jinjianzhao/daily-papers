@@ -1,0 +1,23 @@
+{
+  "domain": "图像视频编辑",
+  "task_intro": "按文本指令局部修改图像或视频，其余内容保持原样",
+  "core_idea": "先定位该改哪几小块，只改动这些小块，没改的照抄原样，省算力不漂移",
+  "inputs": "图像或视频、文本编辑指令，可选用户编辑图与随机种子",
+  "outputs": "编辑后的图像或视频，以及稀疏编辑图",
+  "motivation": "现有方法每次都重生成全部token，未编辑内容漂移且计算开销大",
+  "baseline_paradigm": "基础编辑DiT对全部参考与输出token做完整去噪，是主要对照起点",
+  "core_paradigm": "基础编辑DiT改造出单步图预测器标出需改token，再由稀疏编辑器只去噪这些token，其余从输入复制，拼合后解码",
+  "core_work": "把编辑DiT改成预测编辑图并稀疏去噪，两模块用LoRA分开训练",
+  "contributions": [
+    "发现局部编辑只在少量token",
+    "单步预测稀疏编辑图",
+    "只去噪活动token并精确复制其余",
+    "计算量随编辑范围缩小"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "对比传统DiT全token处理与本方法：先一步预测编辑图标出应改token，再只更新活动token，未编辑token从参考复制，最后解码输出",
+  "diagram_caption": "图像或视频与指令经编码得到参考token和文本条件，图预测器用同源噪声单步预测稀疏编辑图；稀疏编辑器只对活动token去噪，非活动token取自参考，拼成完整latent后解码输出",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.11698/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.11698/assets/pipeline.svg"
+}

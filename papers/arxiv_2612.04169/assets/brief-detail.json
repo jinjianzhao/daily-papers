@@ -1,0 +1,23 @@
+{
+  "domain": "驾驶视频生成",
+  "task_intro": "以代码定义的积木世界为条件，生成可控驾驶视频",
+  "core_idea": "把场景拆成可编辑的积木块，每块带身份和位置，按块记住车辆长相，再次出现时不走样",
+  "inputs": "单图/视频或代码积木世界、编辑指令、实例与自车轨迹、文本提示、可选真实首帧",
+  "outputs": "照片级驾驶长视频",
+  "motivation": "现有方法只控交通参与者和道路布局，静态世界与自车运动约束不足，帧级记忆也分不清实例",
+  "baseline_paradigm": "现有驾驶生成器仅以交通参与者和道路布局为条件，并用帧级KV缓存做跨片段记忆",
+  "core_paradigm": "闭环智能体把观测转成积木世界并渲染为条件，扩散模型按片段自回归生成，同时按实例缓存并取回token",
+  "core_work": "提出积木世界条件扩散模型与实例级KV缓存，构建real-to-sim-to-real系统",
+  "contributions": [
+    "代码定义积木世界表示",
+    "积木世界条件视频扩散",
+    "实例级KV缓存记忆",
+    "真实到仿真再回真实系统"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "展示从驾驶视频或图像构建可编辑积木世界、用其渲染条件控制视频生成，以及按实例记忆让重现物体保持一致并大幅降低开销。",
+  "diagram_caption": "图中展示块世界构建、审计修复、视图渲染、视频扩散采样等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.04169/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.04169/assets/pipeline.svg"
+}

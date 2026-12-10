@@ -1,0 +1,23 @@
+{
+  "domain": "视频世界生成",
+  "task_intro": "按提示与实时相机控制逐段生成可交互视频世界",
+  "core_idea": "把过去看到的画面转到当前视角，只保留静态场景、让角色继续动，回到原处不漂移",
+  "inputs": "文本提示或参考图像、用户实时键盘/相机控制、当前相机位姿",
+  "outputs": "连续交互视频流，返回旧视角时静态场景保持一致",
+  "motivation": "流式世界模型返回旧视点时场景漂移，只有KV缓存无法对齐视差",
+  "baseline_paradigm": "原生Hy-Nomas流式视频DiT携带完整终身KV缓存，按其生成时视角顺序关注过去片段",
+  "core_paradigm": "以冻结DiT和KV缓存为基座，外挂轻量reader把过去视图重投影到当前相机并选择注入静态结构，仅在高噪声布局步生效",
+  "core_work": "作者设计了双时程投影记忆加Null槽reader，只在早期去噪步注入静态提示",
+  "contributions": [
+    "视角对齐双槽投影记忆",
+    "Null槽选择性注入reader",
+    "因果前缀训练与由粗到细条件",
+    "三人称游戏与CARLA重访套件"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "Nostos 在实时片段 s 上的概览。在预训练 Hy-Nomas DiT 和完整终身 KV 缓存 K_<s 保持固定的情况下，Nostos 通过 3D 视锥重叠检索短时程（Slot 0）和长滞后（Slot 1）视图，将其投影到像素空间中的实时位姿 P_s，并用几何可靠性线索 g 重新编码。轻量级 reader 使用静态表面先验 p^stat 和可学习 Null sink，在高噪声布局步骤（σ ≥ σ_r）注入持续场景结构，同时让运动主体自由演化。随后，无条件低噪声步骤在低频隐变量保持下细化清晰细节，之后片段 s 被追加到 M_<s+1。",
+  "diagram_caption": "图中展示双时域检索、像素投影编码等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.04759/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.04759/assets/pipeline.svg"
+}

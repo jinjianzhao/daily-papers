@@ -1,0 +1,23 @@
+{
+  "domain": "视觉导航",
+  "task_intro": "由少量第一视角图像和目标图生成连贯行进视频与轨迹",
+  "core_idea": "把“往哪走”和“看到什么”放在同一套位置坐标里一起生成，还让预测的路线和画面彼此对得上。",
+  "inputs": "稀疏历史第一视角图像、起点锚点图像、目标图像",
+  "outputs": "沿途RGB视频、相机轨迹、深度图、目标相对状态",
+  "motivation": "现有方法常把路线和画面分开生成，或生成后轨迹与视角变化对不上",
+  "baseline_paradigm": "原有技术起点是给定相机轨迹生成视频或先规划路径再生成，路径与视觉分开；本工作与其相对。",
+  "core_paradigm": "共享扩散Transformer联合生成视觉与相机射线两路表示，用共享时空位置编码按位置交互，辅以深度和目标监督训练。",
+  "core_work": "提出空间接地世界-动作框架，联合生成相机运动与视觉，并加深度、目标监督和一致性损失",
+  "contributions": [
+    "相机射线与视觉联合生成",
+    "共享时空位置编码对齐",
+    "目标相对监督与外观鲁棒",
+    "带深度位姿的CARLA数据集"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "展示联合生成视觉与相机射线、深度预测、目标/深度监督及跨视角残差一致性约束的整体架构",
+  "diagram_caption": "输入经条件整理后，由共享扩散Transformer联合生成视频与相机射线，再分别解码为RGB、深度、轨迹和目标相对状态。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.04359/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.04359/assets/pipeline.svg"
+}

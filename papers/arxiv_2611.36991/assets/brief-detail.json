@@ -1,0 +1,23 @@
+{
+  "domain": "三维网格生成",
+  "task_intro": "输入点云或单张图像，生成紧凑三角网格",
+  "core_idea": "像种树一样先长出顶点骨架，再连线成网，直接生成3D模型",
+  "inputs": "点云或单张图像",
+  "outputs": "紧凑三角网格（顶点、边、三角面）",
+  "motivation": "现有方法强加序列顺序或有损潜表示，本工作直接离散增长避免这些问题",
+  "baseline_paradigm": "基线：自回归将网格序列化，或潜在扩散经自编码器映射到连续空间再重建",
+  "core_paradigm": "连续时间马尔可夫链分两步：先扩展八叉树得顶点，再稀疏插边得连接，最后提取三角面",
+  "core_work": "提出增长流框架，用八叉树流和边流从零渐进生成网格",
+  "contributions": [
+    "提出统一CTMC的增长流框架",
+    "八叉树流生成变基数顶点",
+    "边流在顶点间稀疏插边",
+    "无需序列化或潜变量"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "展示Octree Flow扩展八叉树与Edge Flow插边的整体流程，以及条件编码与Transformer预测强度、分布的关系。",
+  "diagram_caption": "图中展示八叉树流、边流、面提取等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.36991/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.36991/assets/pipeline.svg"
+}

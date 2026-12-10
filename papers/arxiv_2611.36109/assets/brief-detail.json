@@ -1,0 +1,23 @@
+{
+  "domain": "3D医学图像分割",
+  "task_intro": "用文本提示在CT/MRI/PET三维图像中分割目标结构",
+  "core_idea": "不用训练模型，让通用AI像医生一样看片，先找到病灶再描几个轮廓，自动连成3D形状。",
+  "inputs": "CT/MRI/PET三维体积和自由文本提示",
+  "outputs": "与体积同尺寸的二值三维掩膜",
+  "motivation": "现有方法依赖稀缺的密集标注，遇到新结构就失效；需要免训练、用文本提示分割。",
+  "baseline_paradigm": "原有技术：将2D MLLM分割器逐切片堆叠成3D，或训练文本提示分割模型；两者均不理想。",
+  "core_paradigm": "推理时冻结MLLM从文本规划，由粗到细定位，在关键帧画轮廓，几何插值组装并吸附边界。",
+  "core_work": "提出免训练流程，用冻结MLLM规划、定位、画关键帧轮廓，几何组装3D掩膜并做边界吸附。",
+  "contributions": [
+    "免训练文本提示3D分割流程",
+    "由粗到细关键帧轮廓+几何组装",
+    "零样本17基准接近训练SOTA",
+    "25主干MLLM下流程不变"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "RadContour 的质量随其主干模型的质量而变化。未改动流程使用 25 个主干 MLLM 在同样的十个留出 PENGWIN 体积上的 Dice。须线为体积上的 95% bootstrap 区间。开放权重模型用细白色斜条纹绘制。",
+  "diagram_caption": "图中展示距离场装配、强度吸附等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.36109/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.36109/assets/pipeline.svg"
+}

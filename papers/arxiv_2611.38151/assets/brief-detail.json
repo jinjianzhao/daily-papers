@@ -1,0 +1,23 @@
+{
+  "domain": "三维视频生成",
+  "task_intro": "用户给出文字指令，生成对应三维场景动态视频",
+  "core_idea": "检查程序里的物体和相机运动是否真实合理，只挑合格案例继续训练和优化",
+  "inputs": "用户自然语言指令",
+  "outputs": "最终生成视频",
+  "motivation": "只看视频截图难发现空间碰撞等问题，而程序错误会直接进入最终视频",
+  "baseline_paradigm": "现有资料未明确说明主要对照流程。",
+  "core_paradigm": "程序执行得到4D状态，验证器检查通过后渲染视频，并用过滤出的合格轨迹微调模型和优化工作流",
+  "core_work": "构建程序级4D验证器，并用其筛选轨迹微调导演模型和演化工作流",
+  "contributions": [
+    "程序级4D验证方法",
+    "拒绝采样微调流程",
+    "验证器门控的harness演化",
+    "揭示VLM对4D错误盲区"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "执行程序产生统一4D状态后，四项检查给出分数与诊断，再经逐维门控和任务保真度排序，并分为微调权重与演化工作流两个阶段",
+  "diagram_caption": "图中展示程序执行、4D验证器、约束选择等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.38151/assets/brief-original.jpg",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.38151/assets/pipeline.svg"
+}

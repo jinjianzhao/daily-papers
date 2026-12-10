@@ -1,0 +1,23 @@
+{
+  "domain": "可控视频生成",
+  "task_intro": "按文字要求编写程序，生成可精确控制时空的视频。",
+  "core_idea": "把想要的运动写成简单程序，先看预览再动手改，最后按计划生成画面。",
+  "inputs": "自然语言请求、可选起始图或待编辑源视频；由用户或LLM智能体编写并修订DSL视觉程序。",
+  "outputs": "控制视频和编译器报告，最终生成或编辑后的视频。",
+  "motivation": "文字提示管不住位置、运动和时序，轨迹等控制又难写难改。",
+  "baseline_paradigm": "基线产品：以Wan2.2-Fun-Control等视频扩散Transformer直接按控制视频和文本生成，是主要对照起点。",
+  "core_paradigm": "文字经LLM写成视觉程序，编译器推导运动、物理和相机得到关键帧与报告，光栅化为可预览控制视频，再送冻结的视频扩散模型生成。",
+  "core_work": "作者设计视觉程序语言与编译器，并用动态图形数据微调视频模型。",
+  "contributions": [
+    "视觉程序统一控制词汇",
+    "DSL编译器与检查报告",
+    "动态图形精确配对数据",
+    "真实视频程序编辑"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "Program2Video 概览。推理（上）：LLM agent 根据文本 prompt 用我们的 DSL 编写视觉程序，编译器将其展开为关键帧，光栅化器将其绘制为控制视频。agent 根据该预览和编译器报告修订程序，用户也可手动编辑。视频扩散模型根据控制视频和以颜色命名各实体的 prompt 生成输出视频。训练（下）：从运动图形模板中精确提取的关键帧以相同方式光栅化，LoRA 学习将控制视频和 prompt 映射到渲染后的模板。",
+  "diagram_caption": "文字请求经LLM智能体写成视觉程序，编译器解算运动、物理与相机投影，输出关键帧和报告；光栅化器按身份色与深度画成控制视频，连同颜色绑定文本和可选起始图送入视频生成器，输出符合控制几何与时序的视频。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.13678/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.13678/assets/pipeline.svg"
+}

@@ -1,0 +1,23 @@
+{
+  "domain": "三维场景生成",
+  "task_intro": "从空场景或部分三维高斯场景出发，逐步续写并识别物体类别",
+  "core_idea": "边搭房间边给每个物体贴标签，把看不见的家具背面也补完整",
+  "inputs": "空场景、已有或部分3D高斯场景，及其位置与特征token前缀",
+  "outputs": "可渲染、可组合、带物体类别标签的3D高斯场景",
+  "motivation": "现有自回归方法生成的场景没有语义，且被遮挡表面会空洞化",
+  "baseline_paradigm": "原有自回归高斯生成器GaussianGPT是主要对照流程，只输出无语义、被遮挡处易空洞的可渲染高斯场景",
+  "core_paradigm": "因果Transformer逐个续写位置与特征token，每个特征token后由共享状态读出类别，tokenizer解码器还原为带类别高斯",
+  "core_work": "把类别读出放进生成状态，并用完整部件和三维属性监督训练tokenizer",
+  "contributions": [
+    "生成状态逐单元同步识别类别",
+    "无需额外标签token的语义读出",
+    "完整部件目标保留遮挡表面",
+    "场景可按类别拆分和编辑"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "因果Transformer对位置token和特征token建模，每个特征token之后的状态同时判断场景如何继续和该单元包含什么；完整资产与空房间提供场景目标，tokenizer用三维属性损失补充重建损失，以保留被遮挡内容。",
+  "diagram_caption": "空或部分高斯场景经场景tokenizer压缩为位置与特征token前缀，因果Transformer逐个续写新token，并在每个特征token后读出单元类别；完整token序列交给解码器还原高斯属性，每个高斯继承所在单元类别，得到可渲染带类别场景，再按类别与连通性分组做删除、旋转或复制。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.07585/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.07585/assets/pipeline.svg"
+}

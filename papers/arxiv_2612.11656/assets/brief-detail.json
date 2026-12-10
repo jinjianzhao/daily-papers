@@ -1,0 +1,23 @@
+{
+  "domain": "机器人操作",
+  "task_intro": "根据语言指令与多视角观测，生成双臂动作并闭环执行操作",
+  "core_idea": "把机械臂动作画成从固定方向看的平面小图，让视频模型像生成画面一样直接画出动作",
+  "inputs": "语言指令、头部与双腕RGB观测、机器人状态及少量历史观测",
+  "outputs": "动作块解码出的双末端位姿与夹爪命令，可选未来RGB与点图",
+  "motivation": "现有方法需额外模型把视频转成动作，且多视角生成延迟高，难用于闭环控制",
+  "baseline_paradigm": "原有世界动作模型依赖额外逆动力学模型或动作专家，把生成视频翻译成可执行动作",
+  "core_paradigm": "将RGB、动作和点图都编码为视频latent并交错送入共享视频扩散transformer联合去噪，动作视频再经几何与轻量解码器还原为动作块",
+  "core_work": "提出相机解耦的动作视频表示与仅视频统一框架，统一策略、世界建模和逆动力学",
+  "contributions": [
+    "机器人中心动作视频表示",
+    "统一视频框架支持三类任务",
+    "单帧打包双臂多步动作",
+    "真实与仿真双臂任务验证"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "图中展示动作视频表示与联合注意力建模：末端位姿投影到固定正交平面并打包双臂动作块，观测、动作和空间信息被统一为视频流，由共享视频扩散transformer联合建模。",
+  "diagram_caption": "语言指令与复合RGB观测、机器人状态和稀疏视觉记忆经冻结VAE编码为条件latent与记忆token，与未来模态噪声latent按时间交错成联合序列，由共享视频DiT联合去噪生成动作、RGB和点图latent；动作latent经VAE还原为投影补丁动作帧，再经几何与CNN解码得到双末端位姿与夹爪命令，执行动作块前部后重规划。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.11656/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.11656/assets/pipeline.svg"
+}

@@ -1,0 +1,23 @@
+{
+  "domain": "视频世界模型",
+  "task_intro": "由过去视频帧、显式状态与动作预测下一帧和下一状态",
+  "core_idea": "把游戏里可读的状态单独建模，再据此渲染画面，让模型更省、可查、可改",
+  "inputs": "过去视频帧、显式物理状态、玩家动作；仅短片段需状态",
+  "outputs": "未来视频帧序列、状态轨迹及隐藏状态不确定性",
+  "motivation": "隐空间难解释难控制，状态可测可编辑且能接先验与无状态视频",
+  "baseline_paradigm": "以VAE隐空间端到端预测未来帧的视频世界模型VWM作为基线",
+  "core_paradigm": "状态转移模型在显式状态空间预测未来，神经渲染器按状态轨迹渲染视频，双流模型可联合生成并从视频反推状态",
+  "core_work": "构建状态中心与双流两类模型，配规则引擎合成数据及状态指标",
+  "contributions": [
+    "状态转移与渲染解耦",
+    "状态视频双流联合生成",
+    "少量配对数据可训练",
+    "规则引擎合成状态轨迹"
+  ],
+  "original_figure_index": -1,
+  "original_caption": "对比直接生成视频、先预测状态再渲染视频，以及从视频反推状态的结构；图中标明空间、时间注意力和动作条件的连接。",
+  "diagram_caption": "初始视频经编码为过去帧latent，与初始状态提示和动作序列构成历史上下文；状态转移模型按流匹配预测状态差分得到后续状态轨迹，交神经渲染器按状态条件生成未来帧latent，解码为交互视频；状态轨迹也可交下游控制器。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.07837/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.07837/assets/pipeline.svg"
+}

@@ -1,0 +1,22 @@
+{
+  "domain": "三维重建",
+  "task_intro": "逐帧输入单目视频，只用当前及过去帧在线重建场景与相机轨迹。",
+  "core_idea": "让早期画面参照后期已看到的信息不断修正，且不再死盯第一帧，使重建更稳定。",
+  "inputs": "按时间到达的单目彩色图像序列，仅当前及过去帧可用。",
+  "outputs": "每帧相机位姿与逐像素三维点图，累积为场景重建和相机轨迹。",
+  "motivation": "现有方法早期信息少且死锚第一帧，导致偏差随序列放大，需稳定几何参考。",
+  "baseline_paradigm": "基线做法：用因果注意力与KV缓存逐帧重建，位姿锚定第一帧。",
+  "core_paradigm": "每帧先用新观测更新历史缓存，再预测当前帧位姿和点图；训练监督前缀内相对位姿。",
+  "core_work": "提出前瞻增强注意力更新历史缓存，并用前缀相对位姿监督稳定流式重建。",
+  "contributions": [
+    "前瞻增强注意力更新缓存",
+    "前缀相对位姿监督",
+    "严格因果流式重建验证"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "粉色表示历史帧，紫色表示当前帧，缓存因果状态(Kc,Vc)和前瞻状态(Qu,U)；新帧到达时更新累积前瞻表示U，再执行前瞻注意力计算。",
+  "diagram_caption": "图中展示前瞻更新等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.41722/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.41722/assets/pipeline.svg"
+}

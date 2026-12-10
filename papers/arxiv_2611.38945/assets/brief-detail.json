@@ -1,0 +1,23 @@
+{
+  "domain": "自动驾驶",
+  "task_intro": "给定场景条件和首帧观测，生成同步的未来视频与LiDAR序列",
+  "core_idea": "视频和激光雷达分别生成，但按传感器对应关系互相参考，让两者看到的物体和位置一致。",
+  "inputs": "场景条件（HD地图、3D框、传感器标定、文本/物体属性）和首帧六相机视频与LiDAR扫描",
+  "outputs": "后续16帧的六视角视频与LiDAR距离图，视觉和几何同步一致",
+  "motivation": "现有方法要么牺牲模态专用性，要么跨模态交互弱，导致视频与激光雷达几何不一致。",
+  "baseline_paradigm": "主要对照流程为共享骨干联合建模和中间表示生成；两者在模态专用性和跨模态交互上存在不足。",
+  "core_paradigm": "视频与LiDAR各自用专用生成流建模，中间用几何引导双向交叉注意力交换信息，并用自适应互对齐损失约束物体级一致性。",
+  "core_work": "提出非对称双流架构、LGR精化头、几何引导双向交叉注意力和ARA损失，构建统一基准。",
+  "contributions": [
+    "非对称双流架构",
+    "几何引导双向交叉注意力",
+    "自适应互对齐损失",
+    "LandV-Bench统一基准"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "LandV采用非对称双流架构：视频流在预训练VAE潜空间生成，LiDAR流用轻量DiT直接建模距离图，两流通过几何引导双向交叉注意力交互并受ARA损失约束；LGR头融合基础预测、骨干特征和局部特征精化LiDAR距离图。",
+  "diagram_caption": "图中展示联合去噪、双向交叉注意力、LGR细化等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.38945/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.38945/assets/pipeline.svg"
+}

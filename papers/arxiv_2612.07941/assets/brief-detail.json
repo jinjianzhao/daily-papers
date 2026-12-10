@@ -1,0 +1,23 @@
+{
+  "domain": "机器人世界模型",
+  "task_intro": "用历史视频、指令和可选动作预测环境未来演化并规划动作",
+  "core_idea": "让“过去能否猜准未来”决定怎么看画面，避免未来画面因变模糊而变得更易预测",
+  "inputs": "历史多视角图像、语言指令与本体感知、可选动作；WAM可加目标图像",
+  "outputs": "未来若干帧的潜表示样本；WAM版还输出动作块",
+  "motivation": "现有世界模型在像素或重建特征中预测，高层结构被感知细节掩盖，表示不随预测目标调整",
+  "baseline_paradigm": "以冻结的、面向重建的VAE特征作为预测空间，并在其上训练世界模型",
+  "core_paradigm": "编码器端到端可调，但梯度只经更早干净历史回传；含噪未来块断开自身梯度，去噪器按块滚动预测并规划",
+  "core_work": "提出仅上下文梯度的去噪预测编码，并训练1.5B参数的世界-动作模型",
+  "contributions": [
+    "仅用干净历史梯度训练编码器",
+    "统一预测、动作条件与WAM",
+    "4500小时数据从头训练DPC-WAM",
+    "在驾驶、导航和机器人任务验证"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "统一框架的三种情形。每种情形我们画出一个含噪块；更早的干净块（式 2）在存在干净 actions 时也包含它们。K 是我们评估设置的 chunk 长度，不是该情形定义的一部分。",
+  "diagram_caption": "多视角图像与指令经编码器得到历史干净latent，采样候选动作和初始噪声组成含噪未来块，MoT去噪器联合去噪出未来latent与动作块，按目标latent距离评分选动作，执行后回写新观测滚动重规划",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.07941/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.07941/assets/pipeline.svg"
+}

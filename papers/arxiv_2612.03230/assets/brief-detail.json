@@ -1,0 +1,23 @@
+{
+  "domain": "动态场景渲染",
+  "task_intro": "动态场景中，按指定视角、时刻和放大慢放设置渲染图像",
+  "core_idea": "平时只存一份紧凑场景，放大或慢放时临时补出更细的细节，用完不保存",
+  "inputs": "已训练好的场景基模、新视角、时间、空间/时间放大设置",
+  "outputs": "指定视角和时间下按需细化后的渲染图像",
+  "motivation": "现有方法细节固定于训练分辨率，放大慢放会糊；预存多级又费存储且不连续，故按需生成细节",
+  "baseline_paradigm": "原有对照分为两条：预存多级高斯渲染时选择层级；先渲染4DGS帧再用2D超分或插值增强。",
+  "core_paradigm": "固定混合基模；空间放大时拆静态高斯，时间慢放时重定位动态高斯，合并光栅化。",
+  "core_work": "构建隐式-显式混合表示，测试时拆静态高斯、重定位动态高斯",
+  "contributions": [
+    "首个4DGS时空LoD框架",
+    "测试时空间致密化",
+    "测试时时间重定位",
+    "低存储按需细节生成"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "不存储细节的时空细节层次（Level-of-Detail）。(a) Store-and-Select 方法预先存储不同分辨率的 Gaussians，并在渲染时选择一个层级，因此存储随层级增长，切换可能导致时间不一致。(b) Render-then-Enhance 方法用 2D 超分辨率或帧插值增强已渲染的 4DGS 帧，这缺乏几何一致性，且需要沿不可预测视角的未来帧，阻碍实时交互。(c) STLoD-GS 仅存储紧凑的混合隐式-显式 4DGS，并仅在视图于空间或时间上放大时在测试时致密化。轻量网络将静态隐式 Gaussians 拆分为更细的子节点，并将动态显式 Gaussians 重定位到未观测时间，而非提前存储它们。(d) 在 s:1/4→1，t:1/2→1 下，STLoD-GS 在动态（蓝色）和静态（橙色）区域用 TTD 忠实重建未观测的新视图。连续缩放和慢动作的额外结果见项目主页。",
+  "diagram_caption": "图中展示空间放大判断、高斯选择、单次光栅化等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.03230/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.03230/assets/pipeline.svg"
+}

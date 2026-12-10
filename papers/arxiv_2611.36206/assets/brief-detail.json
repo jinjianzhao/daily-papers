@@ -1,0 +1,22 @@
+{
+  "domain": "三维场景重建与编辑",
+  "task_intro": "让AI用代码重建和编辑真实3D场景并评测效果",
+  "core_idea": "把每个物体单独做成可复用部件，分清物体内部接触和物体间碰撞",
+  "inputs": "参考视图；或布局图、固定资产代码、建筑结构；或初始程序、渲染视图、编辑指令",
+  "outputs": "可执行的Blender Python程序，或拒绝",
+  "motivation": "已有基准多在简化设置中评估，缺少真值场景代码和物理交互检查，难以判断布局与物理合理性",
+  "baseline_paradigm": "现有前沿编码智能体作为基模，读取输入生成/修改Blender程序，迭代修正后提交评分",
+  "core_paradigm": "构建数据集→定义任务→智能体生成/修改程序→执行渲染→物理检查反馈→迭代至提交或拒绝→评分",
+  "core_work": "构建50场景2350资产数据集，定义三类任务与评测框架，评测8个编码智能体",
+  "contributions": [
+    "50场景2350资产数据集",
+    "定义三类任务200实例",
+    "建立任务特定评估框架"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "ReWorldBench 数据构建流程概览。参考图像被转换为具有可复用资产的可执行 3D 场景，随后进行物理与视觉验证以及多视图图像精修。",
+  "diagram_caption": "图中展示多智能体准备、三阶段生成、执行构建、物理视觉验证等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.36206/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.36206/assets/pipeline.svg"
+}

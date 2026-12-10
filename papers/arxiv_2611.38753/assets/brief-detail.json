@@ -1,0 +1,23 @@
+{
+  "domain": "三维头部重建",
+  "task_intro": "用一张人像重建可动画三维头部，并随驱动表情和相机渲染",
+  "core_idea": "把表情引起的外观变化提前存成几组可混合的样子，驱动时只调混合比例，不用重算网络",
+  "inputs": "一张源图像，可选驱动表情、头部姿态和相机姿态",
+  "outputs": "可在新表情与新视角下渲染的动态高斯头部",
+  "motivation": "现有前馈方法外观不随表情变、表情僵硬，注入表情的重网络又拖慢动画",
+  "baseline_paradigm": "前馈回归方法从单图直接预测规范高斯化身，再用FLAME网格变形位置驱动，是主要对照起点",
+  "core_paradigm": "一步扩散从源图生成规范高斯化身及动态外观基，驱动表情编码经轻量网络混合基得到颜色和不透明度，再按相机光栅化渲染",
+  "core_work": "提出动态高斯外观基并接入一步扩散流程，配合像素对齐正则与两阶段训练",
+  "contributions": [
+    "一步扩散生成规范高斯化身",
+    "动态高斯外观混合基",
+    "像素对齐高斯正则",
+    "两阶段训练策略"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "GauBlend 框架。给定源图像，(a) 规范化身扩散模型（Canonical Avatar Diffusion Model, CADM）将其作为图像条件，并将源图像的相机视角、头部姿态和表情图以及噪声图像的 3DMM 运动作为附加条件。它在每个时间步直接生成带有动态高斯混合基的 UV 空间规范高斯化身，随后在训练期间对其进行动画化并渲染以去噪图像。(b) 在动画化期间，动态高斯基混合（Dynamic Gaussian Basis Blending, DGBB）使用驱动表情编码将规范表示变换为具有表情相关外观的动画化身，随后可在给定相机姿态下渲染为输出图像。",
+  "diagram_caption": "源图与相机、头姿、表情条件图送入一步扩散模型，生成含尺度、旋转、位置偏移和动态外观基的规范高斯化身；驱动表情编码经轻量网络混合基并解码出颜色与不透明度图，合并属性后由三维高斯光栅化按目标相机输出图像和alpha图",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.38753/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.38753/assets/pipeline.svg"
+}

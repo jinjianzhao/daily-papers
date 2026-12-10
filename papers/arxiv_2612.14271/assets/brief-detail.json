@@ -1,0 +1,22 @@
+{
+  "domain": "三维空间定位",
+  "task_intro": "看多张照片，根据文字描述，在三维空间中定位物体、表面或空区域",
+  "core_idea": "把查询对应的三维位置表示成空间中的浓淡分布，而不是一个框，所以能表达空地、表面和多个可能位置",
+  "inputs": "多视图RGB图像、自然语言查询，以及可选的参考视角",
+  "outputs": "连续3D高斯混合密度；可读出文本、3D框/区域或2D点",
+  "motivation": "现有方法多只定位物体，少数定位空地的方法仅用单张图，无法处理遮挡。",
+  "baseline_paradigm": "基线流程：先检测物体再匹配查询，或从单张图预测可见点。",
+  "core_paradigm": "多视图图像与几何特征融合，语言模型理解查询输出定位标记，解码器以深度为锚生成3D高斯混合密度。",
+  "core_work": "提出用三维高斯混合密度统一定位物体/表面/自由空间，构建320万问答-密度数据集",
+  "contributions": [
+    "统一自由空间/表面/物体定位",
+    "构建320万问答-密度数据集",
+    "多视图融合推理遮挡与歧义"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "多视图图像和几何特征经门控融合进入语言模型，输出文本和定位标记，解码器以深度为锚生成高斯权重，形成场景密度。",
+  "diagram_caption": "多视图RGB经语义编码和几何基模提取特征，门控融合后由MLLM主干读取查询并生成grounding token，解码器以patch射线和深度分箱产生每视图带权高斯，经几何汇总得到统一坐标的高斯混合密度，再由密度读取输出框或点。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.14271/assets/brief-original.svg",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.14271/assets/pipeline.svg"
+}

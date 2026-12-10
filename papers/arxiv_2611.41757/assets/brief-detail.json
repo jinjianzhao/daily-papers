@@ -1,0 +1,23 @@
+{
+  "domain": "具身世界模型评测",
+  "task_intro": "给定指令、初始观测、目标和参考视频，评测模型生成的未来rollout。",
+  "core_idea": "让评测助手自己搭建并修好考试题目，再把视频里的动作还原成连续轨迹分别看路线和快慢。",
+  "inputs": "语言指令、初始观测、目标物体、参考视频、时间区间与待评模型原生接口",
+  "outputs": "三轨分数、路径保真度、速度向量保真度及失败诊断",
+  "motivation": "固定任务难以生成新题，离散动作指标分不清走错路和速度不对。",
+  "baseline_paradigm": "原有WorldOlympiad三轨固定任务与帧级视觉评判流程，是被扩展的技术起点。",
+  "core_paradigm": "评估助手先构建物理校验过的规范参考并适配到模型原生接口，模型生成rollout后由视觉评判与从RGB恢复的连续轨迹共同打分，发现基础设施故障则修复回归后重跑。",
+  "core_work": "搭建自演化评测框架，加入连续动作评估，并评测五个模型共2500次rollout。",
+  "contributions": [
+    "自演化评测框架",
+    "从RGB恢复连续动作轨迹",
+    "路径与速度分开评分",
+    "1100案例池统一评测"
+  ],
+  "original_figure_index": 3,
+  "original_caption": "Agentic 评估工作流。agent 循环调用可复用技能来构建规范参考、将其适配到原生模型协议并给 rollout 打分。当基础设施或验证检查失败时，agent 诊断 trace，更新工具、技能指令或跨轮记录，并在复用前通过回归测试验证修复。",
+  "diagram_caption": "图中展示参考构建、原生适配、CAE轨迹恢复、三轨评分等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.41757/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.41757/assets/pipeline.svg"
+}

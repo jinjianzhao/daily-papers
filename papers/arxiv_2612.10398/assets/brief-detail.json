@@ -1,0 +1,23 @@
+{
+  "domain": "三维表面重建",
+  "task_intro": "从无位姿多视图图像前馈重建连贯三维表面",
+  "core_idea": "把各视角的零散几何整理成按空间排好的记录，再逐块细化出完整表面",
+  "inputs": "无位姿的多视图RGB图像",
+  "outputs": "带位置、法线和颜色的有向点云，可转网格",
+  "motivation": "逐视图点图冗余不一致，全局状态又缺细节",
+  "baseline_paradigm": "冻结视觉几何Transformer前端逐视图输出点图和上下文特征，作为几何基模",
+  "core_paradigm": "冻结前端给出粗略点图与上下文，经收缩体素化编码、体素Transformer融合，剪枝成稀疏场景状态，再由稀疏卷积解码器上采样为有向点",
+  "core_work": "构建收缩体素化、体素Transformer与稀疏表面解码器整合多视图几何",
+  "contributions": [
+    "结构化稀疏场景状态",
+    "无参数三维位置嵌入",
+    "占用剪枝渐进上采样解码",
+    "可适配多个几何前端"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "系统流程：冻结几何前端从无位姿多视图图像提取点图与上下文，经收缩体素化、体素Transformer融合和占用剪枝得到结构化场景状态，再解码为表面对齐的有向点。",
+  "diagram_caption": "无位姿多视图图像先由冻结前端得到点图与上下文，收缩体素化与稀疏点编码生成体素特征；体素Transformer交替全局自注意力与到上下文的交叉注意力，交叉注意力用三维几何先验定位；占用剪枝筛除无表面体素得到结构化场景状态，表面解码器逐步上采样并预测偏移、法线和颜色，逆收缩回原坐标输出彩色点云。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.10398/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.10398/assets/pipeline.svg"
+}

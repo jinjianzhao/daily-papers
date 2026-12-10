@@ -1,0 +1,23 @@
+{
+  "domain": "机器人操作",
+  "task_intro": "机器人根据视觉和触觉预测未来并生成操作动作",
+  "core_idea": "同时想象画面、立体形状和手部触感，并一步算出下一步动作",
+  "inputs": "语言指令、当前RGB图、机器人状态，可选触觉图；另由RGB派生点图和语义特征",
+  "outputs": "未来视频、点图、语义特征、触觉图像（若有）及动作块（末端位姿+夹爪开度）",
+  "motivation": "现有模型只预测未来图像，缺少3D几何与触觉，接触丰富操作难以对齐和感知接触",
+  "baseline_paradigm": "对照流程：现有世界动作模型只预测未来相机图像，基线策略π0.5按任务单独训练。",
+  "core_paradigm": "各模态独立加噪做流匹配训练，非触觉流进共享Transformer、触觉流进触觉专家联合注意力，动作由ODE解码器单次前向生成。",
+  "core_work": "构建10.5B参数统一模型，整理视触觉数据，用ODE解码器降低动作生成延迟",
+  "contributions": [
+    "统一预测外观几何触觉与动作",
+    "整理1,354小时多本体训练数据",
+    "ODE单步解码提升动作速度",
+    "同一模型支持有/无触觉传感器"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "模型架构示意：输入经编码器或投影成各模态token，每个生成流按自身噪声水平加噪；非触觉流经共享Transformer，触觉流经触觉专家，两者通过Mixture of Transformers连接；注意力掩码让观测上下文只读观测token，未来与动作相互注意；动作经ODE解码器一次前向生成。",
+  "diagram_caption": "图中展示ODE解码器等环节，箭头表示数据传递方向。",
+  "source_version": "v2",
+  "original_image": "/daily-papers/papers/arxiv_2612.01086/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.01086/assets/pipeline.svg"
+}

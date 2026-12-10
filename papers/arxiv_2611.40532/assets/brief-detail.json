@@ -1,0 +1,23 @@
+{
+  "domain": "空间推理",
+  "task_intro": "输入普通视频和自然语言查询，输出空间推理答案或编辑后的3D场景。",
+  "core_idea": "把视频里的物体变成能调用的3D积木，模型挑积木写程序，几何计算交给程序执行。",
+  "inputs": "普通视频和自然语言查询",
+  "outputs": "空间推理答案或编辑后的3D场景",
+  "motivation": "现有方法空间推理缺显式几何或几何不准，需将3D场景变成可编程状态。",
+  "baseline_paradigm": "基线是现有显式几何方法：有的将目标定位与几何获取耦合，有的依赖固定工具集。",
+  "core_paradigm": "视频先被分割重建为带标签的3D点云变量，多模态大模型选择变量生成程序，外部执行器执行并反馈几何结果。",
+  "core_work": "提出WRAP框架，将视频物体绑定为3D点云变量，让大模型选变量并生成可执行3D程序。",
+  "contributions": [
+    "提出WRAP框架：视频转可编程3D场景",
+    "物体点云绑定符号变量",
+    "构建27K程序推理训练样本",
+    "两阶段训练获得编程选择能力"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "我们提出的 WRAP 框架的详细示意图。给定输入视频和查询，WRAP 执行 Visual-Geometric Entity Binding，将视觉对象实例与其对应的 3D 点云关联为 grounded variables（例如 OBJECT_1）。随后，WRAP 分三步执行 MLLM-Native Spatial Reasoning：➊ Adaptive 3D Activation 判断是否需要显式 3D 推理；➋ 3D Program Reasoning 在 grounded variables 上构建可执行的几何程序；➌ 执行该程序以获得几何结果，再将其反馈给同一 MLLM 以生成最终答案。",
+  "diagram_caption": "图中展示对象实例化、实体绑定、程序执行等环节，箭头表示数据传递方向。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2611.40532/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2611.40532/assets/pipeline.svg"
+}

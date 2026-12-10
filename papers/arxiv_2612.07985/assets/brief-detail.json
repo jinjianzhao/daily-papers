@@ -1,0 +1,23 @@
+{
+  "domain": "机器人操作",
+  "task_intro": "从双目图像预测视差与立体特征，为机器人抓取和动作策略提供信息。",
+  "core_idea": "省去传统代价体和多步细化，一次前向同时得到视差和可复用的立体特征，供机器人操作使用。",
+  "inputs": "已校正的左右RGB图像；下游另用相机内参、机器人本体状态和历史观测。",
+  "outputs": "左视图视差图、米制深度图和立体特征；下游可生成抓取位姿或动作块。",
+  "motivation": "现有立体方法依赖代价体和多步细化，特征难复用且慢，缺通用立体特征骨干。",
+  "baseline_paradigm": "原有主流立体模型以代价体和迭代细化为核心，逐步细化视差，中间特征不便直接复用。",
+  "core_paradigm": "共享ViT编码左右视图，跨视图注意力解码器单次前馈输出视差与立体特征，冻结特征供抓取和扩散策略。",
+  "core_work": "提出无代价体、无迭代细化的立体视觉模型，一次前馈输出视差与特征，验证抓取与策略两条路径。",
+  "contributions": [
+    "提出单次前馈立体Transformer",
+    "统一视差与可复用立体特征",
+    "在多个立体基准上领先",
+    "冻结特征提升机器人操作鲁棒性"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "共享ViT编码器分别编码左右视图，Transformer解码器通过窗口、移位窗口和全局注意力关联两个视图，单次前向生成特征F；轻量头从F读取视差，同一F为扩散策略提供条件。",
+  "diagram_caption": "校正后的左右RGB经共享ViT编码，跨视图解码输出立体特征F和全分辨率视差；视差换算为深度与点云，交给现成6-DoF抓取检测器；F经池化与轻量卷积适配成观测嵌入，与本体状态一起输入扩散策略生成动作块，由机器人执行。",
+  "source_version": "v1",
+  "original_image": "/daily-papers/papers/arxiv_2612.07985/assets/brief-original.png",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.07985/assets/pipeline.svg"
+}
