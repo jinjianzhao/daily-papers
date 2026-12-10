@@ -566,50 +566,22 @@ div.pswp__img--placeholder,
 
 <!-- personal-todos:start -->
 <style>
-.personal-todos{position:relative;margin:28px 0 32px;border:1px solid #dfe7ef;border-radius:8px;background:#fff}
-.personal-todos summary{padding:16px 90px 16px 20px;cursor:pointer;color:#24364a;font-weight:750}
+.personal-todos{margin:28px 0 32px}
+.personal-todos summary{padding:8px 0;cursor:pointer;color:#24364a;font-weight:750}
 .personal-todos summary:focus-visible{outline:2px solid #1769aa;outline-offset:2px}
-.personal-todos .todo-body{padding:0 20px 18px}
-.personal-todos .todo-edit{position:absolute;top:10px;right:15px}
-.personal-todos .todo-document{min-height:48px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.8}
-.personal-todos .todo-document:empty::before{content:attr(data-placeholder);color:#94a3b8}
-.personal-todos .todo-document[contenteditable=true]{min-height:120px;outline:none}
-.personal-todos .todo-document p,.personal-todos .todo-document div{margin:0 0 9px}
-.personal-todos .todo-document ul,.personal-todos .todo-document ol{margin:8px 0;padding-left:25px}
-.personal-todos .todo-document li{margin:3px 0}
-.personal-todos .todo-document img{display:inline-block;max-width:min(100%,240px);max-height:240px;
-width:auto;height:auto;margin:4px;vertical-align:middle;cursor:auto}
-.personal-todos .todo-toolbar{position:relative;display:flex;align-items:center;gap:6px;
-margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #eef2f6}
-.personal-todos .todo-emojis{position:absolute;top:40px;left:0;z-index:5;max-width:290px;
-padding:10px;border:1px solid #dfe7ef;border-radius:8px;background:#fff;box-shadow:0 5px 20px #17203315}
-.personal-todos .todo-emojis button{border:0;font-size:21px}
-.personal-todos .todo-emojis .todo-image{display:block;font-size:13px;margin-top:6px}
-.personal-todos button{padding:6px 11px;border:1px solid #b9c9d8;border-radius:6px;background:#fff;
-color:#37516a;font:inherit;font-size:13px;cursor:pointer}
-.personal-todos .todo-error{margin:10px 0 0;color:#a23b25;font-size:13px}
+.personal-todos .todo-body{padding-top:8px}
+.personal-todos textarea{display:block;box-sizing:border-box;width:100%;min-height:140px;
+resize:vertical;padding:14px 16px;border:1px solid #dfe7ef;border-radius:8px;
+background:#fff;color:#172033;font:inherit;line-height:1.8}
+.personal-todos textarea:focus{outline:2px solid #1769aa;outline-offset:1px}
+.personal-todos .todo-error{margin:8px 0 0;color:#a23b25;font-size:13px}
 .personal-todos [hidden]{display:none!important}
 </style>
 <details class="personal-todos" id="personal-todos" open>
 <summary>待办事项</summary>
 <div class="todo-body">
-<button type="button" class="todo-edit" hidden>编辑</button>
-<div class="todo-toolbar" role="toolbar" aria-label="文字格式" hidden>
-<button type="button" data-command="bold" aria-label="加粗"><strong>B</strong></button>
-<button type="button" data-command="insertUnorderedList">• 分点</button>
-<button type="button" class="todo-emoji-toggle" aria-label="插入表情" aria-expanded="false">🙂</button>
-<div class="todo-emojis" hidden>
-<button type="button" data-emoji="😀">😀</button><button type="button" data-emoji="😊">😊</button>
-<button type="button" data-emoji="👍">👍</button><button type="button" data-emoji="🎉">🎉</button>
-<button type="button" data-emoji="🔥">🔥</button><button type="button" data-emoji="💡">💡</button>
-<button type="button" data-emoji="✅">✅</button><button type="button" data-emoji="⭐">⭐</button>
-<button type="button" class="todo-image">插入表情包图片…</button>
-</div>
-<input type="file" class="todo-image-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
-</div>
-<div class="todo-document" id="personal-todos-content" contenteditable="false"
-role="textbox" aria-label="待办事项" aria-multiline="true" spellcheck="false"
-data-placeholder="点击「编辑」，自由记录待办…"></div>
+<textarea id="personal-todos-content" aria-label="待办事项" placeholder="写点待办…"
+spellcheck="false" autocomplete="off" disabled></textarea>
 <p class="todo-error" role="status" aria-live="polite" hidden></p>
 <noscript>请启用 JavaScript 以使用个人待办。</noscript>
 </div></details>
@@ -617,177 +589,61 @@ data-placeholder="点击「编辑」，自由记录待办…"></div>
 (() => {
   "use strict";
   const panel = document.getElementById("personal-todos");
-  const editor = panel.querySelector(".todo-document");
-  const toolbar = panel.querySelector(".todo-toolbar");
-  const editButton = panel.querySelector(".todo-edit");
-  const emojis = panel.querySelector(".todo-emojis");
-  const emojiToggle = panel.querySelector(".todo-emoji-toggle");
+  const editor = panel.querySelector("textarea");
   const error = panel.querySelector(".todo-error");
   const base = location.pathname.replace(/\/month(?:\/.*)?$/, "");
   const prefix = "paper-reading:" + base + ":personal-todos:v1:";
-  const contentKey = prefix + "document";
+  const contentKey = prefix + "text";
+  const documentKey = prefix + "document";
   const legacyKey = prefix + "content";
   const expandedKey = prefix + "expanded";
   let storage = null;
   let readFailed = false;
-  let editing = false;
-  let selection = null;
   function warn(text) { error.textContent = text; error.hidden = false; }
-  function clean(html) {
+  function documentText(html) {
+    // An inert template preserves old text without loading images or executing HTML.
     const template = document.createElement("template");
     template.innerHTML = html;
-    const allowed = new Set(["P","DIV","BR","STRONG","B","EM","I","U","S","UL","OL","LI","A","IMG"]);
-    function copy(source, target) {
-      for (const node of source.childNodes) {
-        if (node.nodeType === Node.TEXT_NODE) {
-          target.append(document.createTextNode(node.textContent));
-          continue;
-        }
-        if (node.nodeType !== Node.ELEMENT_NODE) continue;
-        if (["SCRIPT","STYLE","IFRAME","OBJECT","SVG","MATH"].includes(node.tagName)) continue;
-        if (!allowed.has(node.tagName)) { copy(node, target); continue; }
-        const element = document.createElement(node.tagName.toLowerCase());
-        if (node.tagName === "IMG") {
-          const src = node.getAttribute("src") || "";
-          if (!/^data:image\/(?:png|jpeg|gif|webp);base64,[A-Za-z0-9+/=\s]+$/i.test(src)) continue;
-          element.src = src;
-          element.alt = node.getAttribute("alt") || "表情";
-        }
-        if (node.tagName === "A") {
-          const href = node.getAttribute("href") || "";
-          if (/^(?:https?:\/\/|mailto:|#)/i.test(href)) {
-            element.setAttribute("href", href);
-            element.setAttribute("rel", "noopener noreferrer");
-          }
-        }
-        copy(node, element);
-        target.append(element);
-      }
+    function text(node) {
+      if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+      if (node.nodeType !== Node.ELEMENT_NODE) return "";
+      if (["SCRIPT","STYLE","IFRAME","OBJECT","SVG","MATH"].includes(node.tagName)) return "";
+      if (node.tagName === "BR") return "\n";
+      if (node.tagName === "IMG") return "[" + (node.getAttribute("alt") || "表情") + "]";
+      let result = Array.from(node.childNodes, text).join("");
+      if (node.tagName === "LI") result = "- " + result;
+      if (["P","DIV","LI","UL","OL"].includes(node.tagName) && !result.endsWith("\n")) result += "\n";
+      return result;
     }
-    const output = document.createElement("div");
-    copy(template.content, output);
-    return output.innerHTML;
+    return Array.from(template.content.childNodes, text).join("").replace(/\n$/, "");
   }
   function read() {
-    const raw = storage.getItem(contentKey);
+    const current = storage.getItem(contentKey);
+    if (current !== null) return current;
+    // Read earlier versions once; leave their data untouched as a backup.
+    const raw = storage.getItem(documentKey);
     if (raw !== null) {
       const value = JSON.parse(raw);
       if (value.version !== 2 || typeof value.html !== "string") throw new Error("invalid document");
-      return clean(value.html);
+      return documentText(value.html);
     }
-    const plain = document.createElement("div");
-    (storage.getItem(legacyKey) || "").split("\n").forEach(line => {
-      const p = document.createElement("p");
-      p.textContent = line;
-      if (!line) p.append(document.createElement("br"));
-      plain.append(p);
-    });
-    return plain.textContent ? plain.innerHTML : "";
+    return storage.getItem(legacyKey) || "";
   }
   try {
     storage = window.localStorage;
-    editor.innerHTML = read();
+    editor.value = read();
     panel.open = storage.getItem(expandedKey) !== "false";
   } catch (_) {
     readFailed = true;
     warn("无法读取浏览器存储，当前修改刷新后会丢失。");
   }
-  function save() {
-    if (readFailed) return false;
+  editor.disabled = false;
+  editor.addEventListener("input", () => {
+    if (readFailed) return;
     try {
-      let html = clean(editor.innerHTML);
-      if (!editor.textContent.trim() && !editor.querySelector("img")) html = "";
-      storage.setItem(contentKey, JSON.stringify({version:2, html}));
+      storage.setItem(contentKey, editor.value);
       error.hidden = true;
-      return true;
-    } catch (_) {
-      warn("保存失败，请先复制待办内容。");
-      return false;
-    }
-  }
-  function rememberSelection() {
-    const current = window.getSelection();
-    if (current.rangeCount && editor.contains(current.anchorNode) && editor.contains(current.focusNode)) {
-      selection = current.getRangeAt(0).cloneRange();
-    }
-  }
-  document.addEventListener("selectionchange", rememberSelection);
-  function command(name, value = null) {
-    if (!editing) return;
-    editor.focus();
-    const current = window.getSelection();
-    if (selection && editor.contains(selection.commonAncestorContainer)) {
-      current.removeAllRanges();
-      current.addRange(selection);
-    }
-    document.execCommand(name, false, value);
-    rememberSelection();
-    save();
-  }
-  function closeEmojis() { emojis.hidden = true; emojiToggle.setAttribute("aria-expanded", "false"); }
-  editButton.addEventListener("click", () => {
-    if (editing && !save()) return;
-    editing = !editing;
-    editor.contentEditable = String(editing);
-    toolbar.hidden = !editing;
-    editButton.textContent = editing ? "保存" : "编辑";
-    closeEmojis();
-    if (editing) editor.focus();
-    else editor.innerHTML = read();
-  });
-  toolbar.addEventListener("mousedown", event => {
-    if (event.target.closest("button")) event.preventDefault();
-  });
-  toolbar.querySelectorAll("[data-command]").forEach(button => {
-    button.addEventListener("click", () => command(button.dataset.command));
-  });
-  emojiToggle.addEventListener("click", () => {
-    emojis.hidden = !emojis.hidden;
-    emojiToggle.setAttribute("aria-expanded", String(!emojis.hidden));
-  });
-  emojis.querySelectorAll("[data-emoji]").forEach(button => {
-    button.addEventListener("click", () => { command("insertText", button.dataset.emoji); closeEmojis(); });
-  });
-  async function insertImage(file) {
-    if (!editing) return;
-    if (!/^image\/(?:png|jpeg|gif|webp)$/i.test(file.type)) return;
-    try {
-      const src = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-      command("insertImage", src);
-    } catch (_) { warn("图片读取失败，请重试。"); }
-  }
-  const imageFile = toolbar.querySelector(".todo-image-file");
-  emojis.querySelector(".todo-image").addEventListener("click", () => { closeEmojis(); imageFile.click(); });
-  imageFile.addEventListener("change", async () => {
-    for (const file of imageFile.files) await insertImage(file);
-    imageFile.value = "";
-  });
-  editor.addEventListener("input", save);
-  editor.addEventListener("paste", async event => {
-    if (!editing) return;
-    event.preventDefault();
-    rememberSelection();
-    const data = event.clipboardData;
-    if (data.files.length) {
-      for (const file of data.files) await insertImage(file);
-    } else if (data.getData("text/html")) command("insertHTML", clean(data.getData("text/html")));
-    else command("insertText", data.getData("text/plain"));
-  });
-  // Drop cannot insert unsanitized HTML or remote images.
-  editor.addEventListener("dragover", event => event.preventDefault());
-  editor.addEventListener("drop", async event => {
-    if (!editing) return;
-    event.preventDefault();
-    rememberSelection();
-    for (const file of event.dataTransfer.files) await insertImage(file);
-  });
-  document.addEventListener("click", event => {
-    if (!toolbar.contains(event.target)) closeEmojis();
+    } catch (_) { warn("保存失败，请先复制待办内容。"); }
   });
   panel.addEventListener("toggle", () => {
     if (!storage || readFailed) return;
@@ -796,13 +652,12 @@ data-placeholder="点击「编辑」，自由记录待办…"></div>
   });
   window.addEventListener("storage", (event) => {
     if (!storage || event.storageArea !== storage) return;
-    if (event.key === contentKey || event.key === legacyKey || event.key === null) {
-      try { editor.innerHTML = read(); selection = null; }
+    if ([contentKey, documentKey, legacyKey, null].includes(event.key)) {
+      try { editor.value = read(); }
       catch (_) { warn("无法读取浏览器中的待办。"); }
     }
     if (event.key === expandedKey || event.key === null) panel.open = event.newValue !== "false";
   });
-  editButton.hidden = false;
 })();
 </script>
 <!-- personal-todos:end -->
