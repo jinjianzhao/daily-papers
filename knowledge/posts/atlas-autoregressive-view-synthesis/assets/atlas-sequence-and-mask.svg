@@ -1,116 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="Atlas 的任务序列化与块因果注意力掩码">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450" role="img" aria-label="Atlas 的任务序列化与块因果注意力掩码">
   <style>
     .t { font-family: -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
-    .lbl { font-size: 15px; fill: #2b2b2b; }
+    .lbl { font-size: 15px; fill: #2b2b2b; font-weight: 600; }
     .small { font-size: 12px; fill: #6b6b6b; }
     .blk { font-size: 13px; fill: #1f1f1f; }
     .cell { font-size: 11px; fill: #5a5a5a; }
-    .yes { font-size: 12px; fill: #ffffff; font-weight: 600; }
+    .yes { font-size: 13px; fill: #ffffff; font-weight: 700; }
   </style>
 
-  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+  <rect x="0" y="0" width="880" height="450" fill="#ffffff"/>
 
-  <!-- Panel A: sequence -->
-  <text class="t lbl" x="30" y="34" font-weight="600">A · 序列 = 任务</text>
+  <!-- Panel A -->
+  <text class="t lbl" x="30" y="34">A · 序列 = 任务</text>
   <text class="t small" x="30" y="56">输入是前缀，输出是续写。同一套块组合出不同任务。</text>
 
-  <!-- blocks row -->
   <g class="t">
-    <rect x="30" y="78" width="104" height="54" rx="8" fill="#e8f4f4" stroke="#1f8f8f" stroke-width="1.4"/>
-    <text class="blk" x="82" y="110" text-anchor="middle">文本</text>
+    <rect x="30" y="76" width="104" height="50" rx="8" fill="#e8f4f4" stroke="#1f8f8f" stroke-width="1.4"/>
+    <text class="blk" x="82" y="106" text-anchor="middle">文本</text>
 
-    <rect x="150" y="78" width="104" height="54" rx="8" fill="#e8f4f4" stroke="#1f8f8f" stroke-width="1.4"/>
-    <text class="blk" x="202" y="110" text-anchor="middle">输入视图</text>
+    <rect x="146" y="76" width="104" height="50" rx="8" fill="#e8f4f4" stroke="#1f8f8f" stroke-width="1.4"/>
+    <text class="blk" x="198" y="106" text-anchor="middle">输入视图</text>
 
-    <rect x="270" y="78" width="104" height="54" rx="8" fill="#fdf0e6" stroke="#e07a2f" stroke-width="1.4"/>
-    <text class="blk" x="322" y="110" text-anchor="middle">生成块 1</text>
+    <rect x="262" y="76" width="104" height="50" rx="8" fill="#fdf0e6" stroke="#e07a2f" stroke-width="1.4"/>
+    <text class="blk" x="314" y="106" text-anchor="middle">生成块 1</text>
 
-    <rect x="390" y="78" width="104" height="54" rx="8" fill="#fdf0e6" stroke="#e07a2f" stroke-width="1.4"/>
-    <text class="blk" x="442" y="110" text-anchor="middle">生成块 2</text>
+    <rect x="378" y="76" width="104" height="50" rx="8" fill="#fdf0e6" stroke="#e07a2f" stroke-width="1.4"/>
+    <text class="blk" x="430" y="106" text-anchor="middle">生成块 2</text>
 
-    <rect x="510" y="78" width="104" height="54" rx="8" fill="#fdf0e6" stroke="#e07a2f" stroke-width="1.4"/>
-    <text class="blk" x="562" y="110" text-anchor="middle">生成块 3</text>
+    <rect x="494" y="76" width="104" height="50" rx="8" fill="#fdf0e6" stroke="#e07a2f" stroke-width="1.4"/>
+    <text class="blk" x="546" y="106" text-anchor="middle">生成块 3</text>
 
-    <rect x="630" y="78" width="104" height="54" rx="8" fill="#fdf0e6" stroke="#e07a2f" stroke-width="1.4" stroke-dasharray="5 3"/>
-    <text class="blk" x="682" y="110" text-anchor="middle">……</text>
+    <rect x="610" y="76" width="104" height="50" rx="8" fill="#fdf0e6" stroke="#e07a2f" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text class="blk" x="662" y="106" text-anchor="middle">……</text>
   </g>
-  <text class="t small" x="30" y="152">前缀（青色）= 已观测</text>
-  <text class="t small" x="250" y="152">续写（橙色）= 逐块去噪生成</text>
 
-  <!-- divider -->
-  <line x1="30" y1="176" x2="850" y2="176" stroke="#e2e2e2" stroke-width="1"/>
+  <g class="t small">
+    <rect x="30" y="140" width="12" height="12" rx="3" fill="#e8f4f4" stroke="#1f8f8f" stroke-width="1.2"/>
+    <text x="50" y="150">前缀：已观测（干净）</text>
+    <rect x="210" y="140" width="12" height="12" rx="3" fill="#fdf0e6" stroke="#e07a2f" stroke-width="1.2"/>
+    <text x="230" y="150">续写：逐块去噪生成</text>
+  </g>
 
-  <!-- Panel B: mask -->
-  <text class="t lbl" x="30" y="208" font-weight="600">B · 块因果掩码</text>
-  <text class="t small" x="30" y="230">行 = 正在生成的块（去噪中）；列 = 可见的块。本块内双向，跨块只向前看。</text>
+  <line x1="30" y1="178" x2="850" y2="178" stroke="#e2e2e2" stroke-width="1"/>
+
+  <!-- Panel B -->
+  <text class="t lbl" x="30" y="210">B · 块因果掩码</text>
+  <text class="t small" x="30" y="232">行 = 正在去噪的块；列 = 它可见的块。本块内双向，跨块只向前看。</text>
 
   <g class="t">
-    <!-- column headers -->
-    <text class="cell" x="300" y="258" text-anchor="middle">块1</text>
-    <text class="cell" x="352" y="258" text-anchor="middle">块2</text>
-    <text class="cell" x="404" y="258" text-anchor="middle">块3</text>
-    <text class="cell" x="456" y="258" text-anchor="middle">块4</text>
-    <text class="cell" x="508" y="258" text-anchor="middle">块5</text>
+    <text class="cell" x="308" y="262" text-anchor="middle">块1</text>
+    <text class="cell" x="368" y="262" text-anchor="middle">块2</text>
+    <text class="cell" x="428" y="262" text-anchor="middle">块3</text>
+    <text class="cell" x="488" y="262" text-anchor="middle">块4</text>
+    <text class="cell" x="548" y="262" text-anchor="middle">块5</text>
 
     <!-- row 1 -->
-    <text class="cell" x="268" y="281" text-anchor="end">块1</text>
-    <rect x="274" y="266" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="298" y="281" text-anchor="middle">✓</text>
-    <rect x="326" y="266" width="48" height="22" rx="4" fill="#f3f3f3"/>
-    <rect x="378" y="266" width="48" height="22" rx="4" fill="#f3f3f3"/>
-    <rect x="430" y="266" width="48" height="22" rx="4" fill="#f3f3f3"/>
-    <rect x="482" y="266" width="48" height="22" rx="4" fill="#f3f3f3"/>
+    <text class="cell" x="270" y="292" text-anchor="end">块1</text>
+    <rect x="278" y="278" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="308" y="292" text-anchor="middle">✓</text>
+    <rect x="338" y="278" width="60" height="20" rx="4" fill="#f4f4f4"/>
+    <rect x="398" y="278" width="60" height="20" rx="4" fill="#f4f4f4"/>
+    <rect x="458" y="278" width="60" height="20" rx="4" fill="#f4f4f4"/>
+    <rect x="518" y="278" width="60" height="20" rx="4" fill="#f4f4f4"/>
 
     <!-- row 2 -->
-    <text class="cell" x="268" y="307" text-anchor="end">块2</text>
-    <rect x="274" y="292" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="298" y="307" text-anchor="middle">✓</text>
-    <rect x="326" y="292" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="350" y="307" text-anchor="middle">✓</text>
-    <rect x="378" y="292" width="48" height="22" rx="4" fill="#f3f3f3"/>
-    <rect x="430" y="292" width="48" height="22" rx="4" fill="#f3f3f3"/>
-    <rect x="482" y="292" width="48" height="22" rx="4" fill="#f3f3f3"/>
+    <text class="cell" x="270" y="322" text-anchor="end">块2</text>
+    <rect x="278" y="308" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="308" y="322" text-anchor="middle">✓</text>
+    <rect x="338" y="308" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="368" y="322" text-anchor="middle">✓</text>
+    <rect x="398" y="308" width="60" height="20" rx="4" fill="#f4f4f4"/>
+    <rect x="458" y="308" width="60" height="20" rx="4" fill="#f4f4f4"/>
+    <rect x="518" y="308" width="60" height="20" rx="4" fill="#f4f4f4"/>
 
     <!-- row 3 -->
-    <text class="cell" x="268" y="333" text-anchor="end">块3</text>
-    <rect x="274" y="318" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="298" y="333" text-anchor="middle">✓</text>
-    <rect x="326" y="318" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="350" y="333" text-anchor="middle">✓</text>
-    <rect x="378" y="318" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="402" y="333" text-anchor="middle">✓</text>
-    <rect x="430" y="318" width="48" height="22" rx="4" fill="#f3f3f3"/>
-    <rect x="482" y="318" width="48" height="22" rx="4" fill="#f3f3f3"/>
+    <text class="cell" x="270" y="352" text-anchor="end">块3</text>
+    <rect x="278" y="338" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="308" y="352" text-anchor="middle">✓</text>
+    <rect x="338" y="338" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="368" y="352" text-anchor="middle">✓</text>
+    <rect x="398" y="338" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="428" y="352" text-anchor="middle">✓</text>
+    <rect x="458" y="338" width="60" height="20" rx="4" fill="#f4f4f4"/>
+    <rect x="518" y="338" width="60" height="20" rx="4" fill="#f4f4f4"/>
 
     <!-- row 4 -->
-    <text class="cell" x="268" y="359" text-anchor="end">块4</text>
-    <rect x="274" y="344" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="298" y="359" text-anchor="middle">✓</text>
-    <rect x="326" y="344" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="350" y="359" text-anchor="middle">✓</text>
-    <rect x="378" y="344" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="402" y="359" text-anchor="middle">✓</text>
-    <rect x="430" y="344" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="454" y="359" text-anchor="middle">✓</text>
-    <rect x="482" y="344" width="48" height="22" rx="4" fill="#f3f3f3"/>
+    <text class="cell" x="270" y="382" text-anchor="end">块4</text>
+    <rect x="278" y="368" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="308" y="382" text-anchor="middle">✓</text>
+    <rect x="338" y="368" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="368" y="382" text-anchor="middle">✓</text>
+    <rect x="398" y="368" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="428" y="382" text-anchor="middle">✓</text>
+    <rect x="458" y="368" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="488" y="382" text-anchor="middle">✓</text>
+    <rect x="518" y="368" width="60" height="20" rx="4" fill="#f4f4f4"/>
 
     <!-- row 5 -->
-    <text class="cell" x="268" y="385" text-anchor="end">块5</text>
-    <rect x="274" y="370" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="298" y="385" text-anchor="middle">✓</text>
-    <rect x="326" y="370" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="350" y="385" text-anchor="middle">✓</text>
-    <rect x="378" y="370" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="402" y="385" text-anchor="middle">✓</text>
-    <rect x="430" y="370" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="454" y="385" text-anchor="middle">✓</text>
-    <rect x="482" y="370" width="48" height="22" rx="4" fill="#1f8f8f"/>
-    <text class="yes" x="506" y="385" text-anchor="middle">✓</text>
+    <text class="cell" x="270" y="412" text-anchor="end">块5</text>
+    <rect x="278" y="398" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="308" y="412" text-anchor="middle">✓</text>
+    <rect x="338" y="398" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="368" y="412" text-anchor="middle">✓</text>
+    <rect x="398" y="398" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="428" y="412" text-anchor="middle">✓</text>
+    <rect x="458" y="398" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="488" y="412" text-anchor="middle">✓</text>
+    <rect x="518" y="398" width="60" height="20" rx="4" fill="#1f8f8f"/><text class="yes" x="548" y="412" text-anchor="middle">✓</text>
   </g>
 
-  <!-- note on right -->
-  <text class="t small" x="600" y="290">已生成块是干净的，</text>
-  <text class="t small" x="600" y="308">K/V 可缓存复用，</text>
-  <text class="t small" x="600" y="326">每生成新块不必重算前缀。</text>
-  <text class="t small" x="600" y="356">块5 生成时能看到全部前序 → 但看不到未来。</text>
+  <g class="t small">
+    <text x="620" y="290">已生成块是干净的，</text>
+    <text x="620" y="308">K/V 可缓存复用，</text>
+    <text x="620" y="326">每生成新块不必重算前缀。</text>
+    <text x="620" y="358">反过来：块 5 看不到任何</text>
+    <text x="620" y="376">未来块——这是它能流式</text>
+    <text x="620" y="394">生成的前提。</text>
+  </g>
 </svg>
