@@ -563,6 +563,143 @@ div.pswp__img--placeholder,
     <main class="academic-main"><article><div class="markdown-image-gallery"><p><a href="../../index.html">论文阅读首页</a> <a href="../../date/index.html">日报目录</a> <a href="../../week/index.html">周报目录</a> <a href="../index.html">月报目录</a></p>
 <h1 id="2026-06-论文月报">2026-06 · 论文月报</h1>
 <blockquote>收录 <strong>116 篇</strong>论文，重点解析 <strong>116 篇</strong>。正文按需展开，或可单独打开。</blockquote>
+
+<!-- personal-todos:start -->
+<style>
+.personal-todos{position:relative;margin:28px 0 32px;border:1px solid #dfe7ef;border-radius:8px;background:#fff}
+.personal-todos summary{padding:16px 90px 16px 20px;cursor:pointer;color:#24364a;font-weight:750}
+.personal-todos summary:focus-visible{outline:2px solid #1769aa;outline-offset:2px}
+.personal-todos .todo-body{padding:0 20px 18px}
+.personal-todos .todo-edit{position:absolute;top:10px;right:15px}
+.personal-todos .todo-items{list-style:none;margin:0;padding:0}
+.personal-todos .todo-items li{padding:9px 0;border-top:1px solid #eef2f6}
+.personal-todos .todo-items label{display:flex;align-items:baseline;gap:10px;cursor:pointer}
+.personal-todos .todo-items input{accent-color:#1769aa;flex:none}
+.personal-todos .todo-items span{white-space:pre-wrap;overflow-wrap:anywhere}
+.personal-todos .todo-items input:checked+span{color:#94a3b8;text-decoration:line-through}
+.personal-todos textarea{display:block;width:100%;min-height:150px;resize:vertical;padding:12px;
+border:1px solid #cbd5e1;border-radius:6px;background:#fbfcfe;color:#172033;font:inherit;line-height:1.7}
+.personal-todos textarea:focus{outline:2px solid #1769aa;outline-offset:2px}
+.personal-todos button{padding:6px 11px;border:1px solid #b9c9d8;border-radius:6px;background:#fff;
+color:#37516a;font:inherit;font-size:13px;cursor:pointer}
+.personal-todos .todo-save{margin-top:10px}
+.personal-todos .todo-error{margin:10px 0 0;color:#a23b25;font-size:13px}
+.personal-todos [hidden]{display:none!important}
+</style>
+<details class="personal-todos" id="personal-todos" open>
+<summary>待办事项</summary>
+<div class="todo-body">
+<button type="button" class="todo-edit" hidden>编辑</button>
+<ul class="todo-items"></ul>
+<button type="button" class="todo-add" hidden>＋ 添加待办</button>
+<div class="todo-editor" hidden>
+<textarea id="personal-todos-content" aria-label="编辑待办事项"
+placeholder="例如：阅读本月关注的论文&#10;整理实验计划&#10;&#10;每行一项，内容仅保存在此浏览器。"
+spellcheck="false" autocomplete="off"></textarea>
+<button type="button" class="todo-save">保存</button>
+</div>
+<p class="todo-error" role="status" aria-live="polite" hidden></p>
+<noscript>请启用 JavaScript 以使用个人待办。</noscript>
+</div></details>
+<script>
+(() => {
+  "use strict";
+  const panel = document.getElementById("personal-todos");
+  const editor = panel.querySelector("textarea");
+  const editArea = panel.querySelector(".todo-editor");
+  const editButton = panel.querySelector(".todo-edit");
+  const addButton = panel.querySelector(".todo-add");
+  const list = panel.querySelector(".todo-items");
+  const error = panel.querySelector(".todo-error");
+  // Keep the original key so notes entered in the former directory editor survive.
+  const base = location.pathname.replace(/\/month(?:\/.*)?$/, "");
+  const prefix = "paper-reading:" + base + ":personal-todos:v1:";
+  const contentKey = prefix + "content";
+  const expandedKey = prefix + "expanded";
+  let content = "";
+  let storage = null;
+  let readFailed = false;
+  function warn(text) { error.textContent = text; error.hidden = false; }
+  try {
+    storage = window.localStorage;
+    content = storage.getItem(contentKey) || "";
+    panel.open = storage.getItem(expandedKey) !== "false";
+  } catch (_) {
+    readFailed = true;
+    warn("无法读取浏览器存储，当前修改刷新后会丢失。");
+  }
+  function save() {
+    if (readFailed) return false;
+    try {
+      storage.setItem(contentKey, content);
+      error.hidden = true;
+      return true;
+    } catch (_) {
+      warn("保存失败，请先复制待办内容。");
+      return false;
+    }
+  }
+  function render() {
+    list.replaceChildren();
+    const lines = content.split("\n");
+    lines.forEach((line, index) => {
+      if (!line.trim()) return;
+      const item = document.createElement("li");
+      const label = document.createElement("label");
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.checked = /^\s*\[x\]\s/i.test(line);
+      const text = document.createElement("span");
+      text.textContent = line.replace(/^\s*(?:\[[ x]\]|[-*])\s+/i, "");
+      check.addEventListener("change", () => {
+        const current = content.split("\n");
+        const plain = current[index].replace(/^\s*(?:\[[ x]\]|[-*])\s+/i, "");
+        current[index] = (check.checked ? "[x] " : "") + plain;
+        content = current.join("\n");
+        editor.value = content;
+        save();
+      });
+      label.append(check, text);
+      item.append(label);
+      list.append(item);
+    });
+    editButton.hidden = !list.childElementCount || !editArea.hidden;
+    addButton.hidden = !!list.childElementCount || !editArea.hidden;
+  }
+  function edit() {
+    editor.value = content;
+    editArea.hidden = false;
+    list.hidden = true;
+    editButton.hidden = addButton.hidden = true;
+    editor.focus();
+  }
+  editButton.addEventListener("click", edit);
+  addButton.addEventListener("click", edit);
+  editor.addEventListener("input", () => { content = editor.value; save(); });
+  panel.querySelector(".todo-save").addEventListener("click", () => {
+    if (!save()) return;
+    editArea.hidden = true;
+    list.hidden = false;
+    render();
+  });
+  panel.addEventListener("toggle", () => {
+    if (!storage || readFailed) return;
+    try { storage.setItem(expandedKey, String(panel.open)); }
+    catch (_) { warn("无法保存展开状态。"); }
+  });
+  window.addEventListener("storage", (event) => {
+    if (!storage || event.storageArea !== storage) return;
+    if (event.key === contentKey || event.key === null) {
+      content = event.newValue || "";
+      editor.value = content;
+      render();
+    }
+    if (event.key === expandedKey || event.key === null) panel.open = event.newValue !== "false";
+  });
+  render();
+})();
+</script>
+<!-- personal-todos:end -->
 <h2 id="重点解析">重点解析</h2>
 <h3 id="3d">3D</h3>
 <h4 id="2026-06-30">2026-06-30</h4>
