@@ -1,6 +1,6 @@
 {
-  "domain": "机器人操作",
-  "task_intro": "从双目图像预测视差与立体特征，为机器人抓取和动作策略提供信息。",
+  "domain": "机器人视觉",
+  "task_intro": "让机器人从左右两张照片中判断物体的远近。",
   "core_idea": "省去传统代价体和多步细化，一次前向同时得到视差和可复用的立体特征，供机器人操作使用。",
   "inputs": "已校正的左右RGB图像；下游另用相机内参、机器人本体状态和历史观测。",
   "outputs": "左视图视差图、米制深度图和立体特征；下游可生成抓取位姿或动作块。",
@@ -22,16 +22,17 @@
   "diagram_image": "/daily-papers/papers/arxiv_2612.07985/assets/overview.svg",
   "keywords": {
     "domain": [
-      "机器人操作"
+      "机器人视觉"
     ],
     "task_intro": [
       "机器人",
-      "动作"
+      "物体"
     ],
     "core_idea": [
       "机器人",
       "特征"
     ]
   },
-  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
+  "task_style": "plain-sentence-v1"
 }

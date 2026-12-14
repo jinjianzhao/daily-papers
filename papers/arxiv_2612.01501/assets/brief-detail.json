@@ -1,6 +1,6 @@
 {
-  "domain": "双目立体匹配",
-  "task_intro": "输入校正后的左右RGB图像，输出左视图全分辨率视差图，可换算为深度与点云。",
+  "domain": "立体照片测距",
+  "task_intro": "根据左右两张照片，算出场景中各处的远近。",
   "core_idea": "先给每个像素一个初步左右偏移估计，再反复按当前偏移对齐两图并修正，让模型放大后训练更稳。",
   "inputs": "同一时刻、已校正水平对齐的左右彩色图像及相机标定参数",
   "outputs": "左视图全分辨率视差图，以及换算得到的度量深度图和点云",
@@ -22,15 +22,15 @@
   "diagram_image": "/daily-papers/papers/arxiv_2612.01501/assets/overview.svg",
   "keywords": {
     "domain": [
-      "双目立体匹配"
+      "立体照片测距"
     ],
     "task_intro": [
-      "点云",
-      "图像"
+      "场景"
     ],
     "core_idea": [
       "模型"
     ]
   },
-  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
+  "task_style": "plain-sentence-v1"
 }

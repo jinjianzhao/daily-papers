@@ -583,7 +583,7 @@ div.pswp__img--placeholder,
 <h4 id="freeground-unifying-3d-free-space-and-object-grounding-with-gaussian-mixture-models" data-title-in-image="true">FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14271/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14271/assets/overview.svg" alt="" loading="lazy" width="2614" height="1204"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-14271-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维空间定位</li><li><strong>介绍：</strong> 看多张照片，根据文字描述，在三维空间中定位物体、表面或空区域</li><li><strong>输入：</strong> 多视图RGB图像、自然语言查询，以及可选的参考视角</li><li><strong>输出：</strong> 连续3D高斯混合密度；可读出文本、3D框/区域或2D点</li></ul>
+<ul><li><strong>领域：</strong> 三维场景理解</li><li><strong>介绍：</strong> 根据照片和文字，找到物体或空位的三维位置。</li><li><strong>输入：</strong> 多视图RGB图像、自然语言查询，以及可选的参考视角</li><li><strong>输出：</strong> 连续3D高斯混合密度；可读出文本、3D框/区域或2D点</li></ul>
 <p><strong>核心idea：</strong> 把查询对应的三维位置表示成空间中的浓淡分布，而不是一个框，所以能表达空地、表面和多个可能位置</p>
 <p><strong>本文核心动机：</strong> 现有方法多只定位物体，少数定位空地的方法仅用单张图，无法处理遮挡。</p>
 <p><strong>本文baseline范式：</strong> 基线流程：先检测物体再匹配查询，或从单张图预测可见点。</p>
@@ -600,7 +600,7 @@ div.pswp__img--placeholder,
 <h4 id="exploring-visual-representations-for-world-action-models" data-title-in-image="true">Exploring Visual Representations for World-Action Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.12528/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.12528/assets/overview.svg" alt="" loading="lazy" width="2600" height="977"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-12528-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人世界模型</li><li><strong>介绍：</strong> 为世界-动作模型选择视觉状态表征，并据此预测场景演变和动作</li><li><strong>输入：</strong> 机器人当前图像、语言指令和本体状态；训练时另需动作与未来帧数据。</li><li><strong>输出：</strong> 未来状态表示与动作块，机器人执行动作</li></ul>
+<ul><li><strong>领域：</strong> 机器人控制</li><li><strong>介绍：</strong> 让机器人根据画面和指令，决定接下来怎么动。</li><li><strong>输入：</strong> 机器人当前图像、语言指令和本体状态；训练时另需动作与未来帧数据。</li><li><strong>输出：</strong> 未来状态表示与动作块，机器人执行动作</li></ul>
 <p><strong>核心idea：</strong> 比较多种看图方式，发现关注物体和动作、少记背景细节，能让机器人更适应新场景。</p>
 <p><strong>本文核心动机：</strong> 像素重建潜变量保留背景、光照和噪声等无关细节，场景稍变策略就失效</p>
 <p><strong>本文baseline范式：</strong> 以视频生成器重建潜变量作为状态的原有世界-动作模型</p>
@@ -616,7 +616,7 @@ div.pswp__img--placeholder,
 <h4 id="kairos3-2-steerability-centric-scaling-of-world-action-pretraining-for-reliable-embodied-agents" data-title-in-image="true">Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.00978/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.00978/assets/overview.svg" alt="" loading="lazy" width="2785" height="1080"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-00978-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 具身智能</li><li><strong>介绍：</strong> 按多粒度指令，用观测和状态输出机器人可执行动作。</li><li><strong>输入：</strong> 当前指令及可选演示、机器人观测、历史视频和机器人状态</li><li><strong>输出：</strong> 可直接执行的动作块</li></ul>
+<ul><li><strong>领域：</strong> 机器人控制</li><li><strong>介绍：</strong> 让机器人按照人的指令，完成相应的操作。</li><li><strong>输入：</strong> 当前指令及可选演示、机器人观测、历史视频和机器人状态</li><li><strong>输出：</strong> 可直接执行的动作块</li></ul>
 <p><strong>核心idea：</strong> 让模型真正听懂当前指令，并能在不同身体上执行动作。</p>
 <p><strong>本文核心动机：</strong> 现有方法懂做什么却难可靠执行，也容易忽略指令。</p>
 <p><strong>本文baseline范式：</strong> 原有基础world-action架构中Video DiT与Action DiT通过掩码注意力交互。</p>
@@ -632,7 +632,7 @@ div.pswp__img--placeholder,
 <h4 id="program2video-visual-programs-as-a-unified-vocabulary-for-controllable-video-generation" data-title-in-image="true">Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13678/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13678/assets/overview.svg" alt="" loading="lazy" width="2600" height="1106"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-13678-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 可控视频生成</li><li><strong>介绍：</strong> 按文字要求编写程序，生成可精确控制时空的视频。</li><li><strong>输入：</strong> 自然语言请求、可选起始图或待编辑源视频；由用户或LLM智能体编写并修订DSL视觉程序。</li><li><strong>输出：</strong> 控制视频和编译器报告，最终生成或编辑后的视频。</li></ul>
+<ul><li><strong>领域：</strong> 视频生成与编辑</li><li><strong>介绍：</strong> 按要求生成视频，并控制里面的物体怎么动。</li><li><strong>输入：</strong> 自然语言请求、可选起始图或待编辑源视频；由用户或LLM智能体编写并修订DSL视觉程序。</li><li><strong>输出：</strong> 控制视频和编译器报告，最终生成或编辑后的视频。</li></ul>
 <p><strong>核心idea：</strong> 把想要的运动写成简单程序，先看预览再动手改，最后按计划生成画面。</p>
 <p><strong>本文核心动机：</strong> 文字提示管不住位置、运动和时序，轨迹等控制又难写难改。</p>
 <p><strong>本文baseline范式：</strong> 基线产品：以Wan2.2-Fun-Control等视频扩散Transformer直接按控制视频和文本生成，是主要对照起点。</p>
@@ -648,7 +648,7 @@ div.pswp__img--placeholder,
 <h4 id="robotdlss-sim-to-real-rendering-from-reference-images" data-title-in-image="true">RobotDLSS: Sim-to-Real Rendering from Reference Images</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14021/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14021/assets/overview.svg" alt="" loading="lazy" width="2600" height="1217"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-14021-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人仿真到真实渲染</li><li><strong>介绍：</strong> 用少量真实参考图把仿真画面渲染成像素对齐的逼真视频</li><li><strong>输入：</strong> 任意数量相机的仿真帧，可选深度/法线/实例图与相机参数，目标场景和物体的少量真实参考图</li><li><strong>输出：</strong> 与仿真帧像素对齐、外观跟随参考图的逼真渲染帧或视频</li></ul>
+<ul><li><strong>领域：</strong> 机器人仿真</li><li><strong>介绍：</strong> 让仿真画面看起来更像真实拍摄的画面。</li><li><strong>输入：</strong> 任意数量相机的仿真帧，可选深度/法线/实例图与相机参数，目标场景和物体的少量真实参考图</li><li><strong>输出：</strong> 与仿真帧像素对齐、外观跟随参考图的逼真渲染帧或视频</li></ul>
 <p><strong>核心idea：</strong> 把目标场景的几张实拍照片当作外观样张，让模型照着样张给仿真画面换皮，位置和构图保持不变</p>
 <p><strong>本文核心动机：</strong> 仿真画面与真实照片外观差距大，现有方法跨场景泛化差且几何易漂移</p>
 <p><strong>本文baseline范式：</strong> 单域学习的原有起点：神经渲染器——在仿真图像对上学习，几何较准但画面仍像仿真；图像/视频生成方法——在真实数据上学习，真实感强但几何易漂移且速度慢；另有手工调纹理的视觉匹配流程</p>

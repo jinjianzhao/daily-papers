@@ -583,7 +583,7 @@ div.pswp__img--placeholder,
 <h4 id="amodalmate-amodal-3d-completion-for-assembly-via-mating-guided-interface-repair" data-title-in-image="true">AmodalMate: Amodal 3D Completion for Assembly via Mating-Guided Interface Repair</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.10420/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.10420/assets/overview.svg" alt="" loading="lazy" width="2600" height="1313"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-10420-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机械零件三维重建</li><li><strong>介绍：</strong> 从照片补全被挡住的机械零件，得到能与另一个零件装在一起的三维模型。</li><li><strong>输入：</strong> 一张机械零件局部被遮挡的照片，以及与它配合安装的另一零件的完整三维模型。</li><li><strong>输出：</strong> 补全后的目标零件三维模型，以及两个零件装配时的相对位置与朝向。</li></ul>
+<ul><li><strong>领域：</strong> 机械零件三维重建</li><li><strong>介绍：</strong> 补全照片里被挡住的零件，让它能与配套零件装上。</li><li><strong>输入：</strong> 一张机械零件局部被遮挡的照片，以及与它配合安装的另一零件的完整三维模型。</li><li><strong>输出：</strong> 补全后的目标零件三维模型，以及两个零件装配时的相对位置与朝向。</li></ul>
 <p><strong>核心idea：</strong> 用配套零件的形状帮助补全，让照片里看不见的连接处也能与它装在一起。</p>
 <p><strong>本文核心动机：</strong> 遮挡接口容易补错，零件外观合理也可能装不上，因此需要借助已知配合件，约束隐藏接口的形状、尺寸与位置。</p>
 <p><strong>本文baseline范式：</strong> 主要对照为串联流程：先补全照片，再用TRELLIS.2生成三维模型，最后用RPF或CMNet估计装配位置与朝向。</p>
@@ -599,7 +599,7 @@ div.pswp__img--placeholder,
 <h4 id="code-any-shape-feedforward-3d-program-generation-from-a-single-image" data-title-in-image="true">Code Any Shape: Feedforward 3D Program Generation from a Single Image</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11712/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11712/assets/overview.svg" alt="" loading="lazy" width="2600" height="1095"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11712-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维程序生成</li><li><strong>介绍：</strong> 从单张渲染图一次生成可编辑的3D程序</li><li><strong>输入：</strong> 单物体无纹理渲染图像</li><li><strong>输出：</strong> 可执行GeoFunc程序，执行后得到3D网格/部件</li></ul>
+<ul><li><strong>领域：</strong> 三维程序生成</li><li><strong>介绍：</strong> 根据一张图片，写出重建物体的三维程序。</li><li><strong>输入：</strong> 单物体无纹理渲染图像</li><li><strong>输出：</strong> 可执行GeoFunc程序，执行后得到3D网格/部件</li></ul>
 <p><strong>核心idea：</strong> 看一眼物体图，直接写出能重建它的步骤，不用反复试错</p>
 <p><strong>本文核心动机：</strong> 现有方法要么只能处理CAD，要么反复试错渲染比较，成本高</p>
 <p><strong>本文baseline范式：</strong> 原有方法：渲染-比较智能体，反复渲染候选程序与图像比较并修改</p>
@@ -615,7 +615,7 @@ div.pswp__img--placeholder,
 <h4 id="gaublend-dynamic-gaussian-blending-bases-via-one-step-diffusion-for-one-shot-animatable-head-avatars" data-title-in-image="true">GauBlend: Dynamic Gaussian Blending Bases via One-Step Diffusion for One-Shot Animatable Head Avatars</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.38753/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.38753/assets/overview.svg" alt="" loading="lazy" width="2697" height="1183"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-38753-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维头部重建</li><li><strong>介绍：</strong> 用一张人像重建可动画三维头部，并随驱动表情和相机渲染</li><li><strong>输入：</strong> 一张源图像，可选驱动表情、头部姿态和相机姿态</li><li><strong>输出：</strong> 可在新表情与新视角下渲染的动态高斯头部</li></ul>
+<ul><li><strong>领域：</strong> 三维头部重建</li><li><strong>介绍：</strong> 根据一张人像，生成能改变表情的三维头部。</li><li><strong>输入：</strong> 一张源图像，可选驱动表情、头部姿态和相机姿态</li><li><strong>输出：</strong> 可在新表情与新视角下渲染的动态高斯头部</li></ul>
 <p><strong>核心idea：</strong> 把表情引起的外观变化提前存成几组可混合的样子，驱动时只调混合比例，不用重算网络</p>
 <p><strong>本文核心动机：</strong> 现有前馈方法外观不随表情变、表情僵硬，注入表情的重网络又拖慢动画</p>
 <p><strong>本文baseline范式：</strong> 前馈回归方法从单图直接预测规范高斯化身，再用FLAME网格变形位置驱动，是主要对照起点</p>
@@ -631,7 +631,7 @@ div.pswp__img--placeholder,
 <h4 id="metromesh-city-mesh-generation-from-sparse-aerial-views-via-geometry-anchored-masked-voxel-completion" data-title-in-image="true">MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13005/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13005/assets/overview.svg" alt="" loading="lazy" width="2600" height="1129"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-13005-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 城市网格生成</li><li><strong>介绍：</strong> 从稀疏航拍图生成城市网格并补全遮挡区域</li><li><strong>输入：</strong> 稀疏航拍图像、相机内外参、公制深度估计</li><li><strong>输出：</strong> 带纹理的城市三维网格</li></ul>
+<ul><li><strong>领域：</strong> 城市三维重建</li><li><strong>介绍：</strong> 根据少量航拍照片，还原城市的三维模型。</li><li><strong>输入：</strong> 稀疏航拍图像、相机内外参、公制深度估计</li><li><strong>输出：</strong> 带纹理的城市三维网格</li></ul>
 <p><strong>核心idea：</strong> 把城市切成固定大小的方块，根据看过的部分猜出被挡住的楼，再拼成完整城市</p>
 <p><strong>本文核心动机：</strong> 现有方法依赖密集观测和逐场景优化，稀疏视图下遮挡区域难补全</p>
 <p><strong>本文baseline范式：</strong> 以NeRF/3DGS等逐场景优化方法为对照，需密集观测并逐城市优化</p>
@@ -647,7 +647,7 @@ div.pswp__img--placeholder,
 <h4 id="pointsplatv2-query-based-feed-forward-4d-gaussian-reconstruction" data-title-in-image="true">PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11717/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11717/assets/overview.svg" alt="" loading="lazy" width="2600" height="992"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11717-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 动态场景重建</li><li><strong>介绍：</strong> 从多视角视频重建动态场景的连续4D表示，支持自由视角渲染。</li><li><strong>输入：</strong> 已标定同步的稀疏多视角视频片段（多帧多视角图像、相机参数），内部使用前景掩码与深度先验。</li><li><strong>输出：</strong> 紧凑连续的4D Gaussian表示，可在任意目标时刻和自由视角下栅格化渲染。</li></ul>
+<ul><li><strong>领域：</strong> 动态场景重建</li><li><strong>介绍：</strong> 根据多个角度的视频，还原可以换视角观看的场景。</li><li><strong>输入：</strong> 已标定同步的稀疏多视角视频片段（多帧多视角图像、相机参数），内部使用前景掩码与深度先验。</li><li><strong>输出：</strong> 紧凑连续的4D Gaussian表示，可在任意目标时刻和自由视角下栅格化渲染。</li></ul>
 <p><strong>核心idea：</strong> 把多帧多视角信息汇总到一组共享时空点上，直接生成连续动态场景，避免逐帧重复预测。</p>
 <p><strong>本文核心动机：</strong> 现有前馈法逐帧/逐视角预测高斯，导致闪烁和冗余；优化法太慢，需低延迟连续4D重建。</p>
 <p><strong>本文baseline范式：</strong> 现有前馈4D方法（如L4GM）逐帧或逐视角预测独立3D高斯，缺乏共享连续4D基元。</p>
@@ -663,7 +663,7 @@ div.pswp__img--placeholder,
 <h4 id="sample-fuse-enhancing-feed-forward-3d-gaussian-splatting-renders-with-per-ray-depth-distributions" data-title-in-image="true">Sample&amp;Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13496/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13496/assets/overview.svg" alt="" loading="lazy" width="2600" height="1011"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-13496-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 新视角合成</li><li><strong>介绍：</strong> 用少量输入视图一次重建场景并增强目标视图渲染细节</li><li><strong>输入：</strong> 带相机参数的输入视图、目标相机、固定前馈3DGS基模渲染的初稿及其逐射线深度分布</li><li><strong>输出：</strong> 增强后的目标视图图像</li></ul>
+<ul><li><strong>领域：</strong> 新视角画面生成</li><li><strong>介绍：</strong> 根据少量照片，生成场景从其他角度看到的画面。</li><li><strong>输入：</strong> 带相机参数的输入视图、目标相机、固定前馈3DGS基模渲染的初稿及其逐射线深度分布</li><li><strong>输出：</strong> 增强后的目标视图图像</li></ul>
 <p><strong>核心idea：</strong> 沿目标射线看多个可能深度，到输入视图取色并学习挑可信颜色补回细节</p>
 <p><strong>本文核心动机：</strong> 前馈3DGS渲染丢细节，生成先验易编造、单深度采样定位不可靠</p>
 <p><strong>本文baseline范式：</strong> 现有的生成式或单深度输入视图增强器作用于同一初稿渲染结果</p>
@@ -679,7 +679,7 @@ div.pswp__img--placeholder,
 <h4 id="upbeat-learning-to-move-without-looking-ahead-for-streaming-co-speech-motion-generation" data-title-in-image="true">UpBeat: Learning to Move Without Looking Ahead for Streaming Co-Speech Motion Generation</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.12298/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.12298/assets/overview.svg" alt="" loading="lazy" width="2600" height="1465"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-12298-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 语音驱动动作生成</li><li><strong>介绍：</strong> 仅根据已听到的语音，实时生成说话者的手势动作</li><li><strong>输入：</strong> 说话者流式语音（仅当前及过去），可选初始朝向</li><li><strong>输出：</strong> 30fps的SMPL-X姿态序列（根、身体、手）</li></ul>
+<ul><li><strong>领域：</strong> 说话动作生成</li><li><strong>介绍：</strong> 随着语音播放，实时生成说话者的手势动作。</li><li><strong>输入：</strong> 说话者流式语音（仅当前及过去），可选初始朝向</li><li><strong>输出：</strong> 30fps的SMPL-X姿态序列（根、身体、手）</li></ul>
 <p><strong>核心idea：</strong> 让看得到未来语音的老师教只看过去的学生学会预判，并发现现有方法偷用未来信息</p>
 <p><strong>本文核心动机：</strong> 现有方法常偷看未来音频，无法真正在线；需零前瞻生成和可测量的评测</p>
 <p><strong>本文baseline范式：</strong> 对照基线EMAGE等现有方法：用全窗口双向语音编码和对称动作解码器生成动作，实际依赖未来信息。</p>
@@ -696,7 +696,7 @@ div.pswp__img--placeholder,
 <h4 id="edenlive-real-time-generative-rendering-from-any-visual-reference" data-title-in-image="true">EdenLive: Real-Time Generative Rendering from Any Visual Reference</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11880/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11880/assets/overview.svg" alt="" loading="lazy" width="2600" height="1489"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11880-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成渲染</li><li><strong>介绍：</strong> 用参考视频、首帧和文本提示实时生成风格化视频</li><li><strong>输入：</strong> 参考视频、目标首帧、文本提示（可含分事件描述）、用户交互输入</li><li><strong>输出：</strong> 与参考视频时间对齐的风格化显示视频，实时流式发送给用户</li></ul>
+<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 根据参考画面和文字，实时生成指定风格的视频。</li><li><strong>输入：</strong> 参考视频、目标首帧、文本提示（可含分事件描述）、用户交互输入</li><li><strong>输出：</strong> 与参考视频时间对齐的风格化显示视频，实时流式发送给用户</li></ul>
 <p><strong>核心idea：</strong> 让上游程序负责管游戏状态，模型只管把简化画面实时画成好看视频</p>
 <p><strong>本文核心动机：</strong> 让单个网络既管状态又管外观，难实时、状态难检查且外观控制受限</p>
 <p><strong>本文baseline范式：</strong> 以单个生成网络同时学习世界状态演化和视觉外观的交互式世界模型为原有技术起点</p>
@@ -712,7 +712,7 @@ div.pswp__img--placeholder,
 <h4 id="fantastic-tokens-and-where-to-edit-them-fast-faithful-editing-with-sparse-edit-maps" data-title-in-image="true">Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11698/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11698/assets/overview.svg" alt="" loading="lazy" width="2600" height="1077"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11698-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 图像视频编辑</li><li><strong>介绍：</strong> 按文本指令局部修改图像或视频，其余内容保持原样</li><li><strong>输入：</strong> 图像或视频、文本编辑指令，可选用户编辑图与随机种子</li><li><strong>输出：</strong> 编辑后的图像或视频，以及稀疏编辑图</li></ul>
+<ul><li><strong>领域：</strong> 图像与视频编辑</li><li><strong>介绍：</strong> 按文字要求修改图片或视频，让其他内容保持原样。</li><li><strong>输入：</strong> 图像或视频、文本编辑指令，可选用户编辑图与随机种子</li><li><strong>输出：</strong> 编辑后的图像或视频，以及稀疏编辑图</li></ul>
 <p><strong>核心idea：</strong> 先定位该改哪几小块，只改动这些小块，没改的照抄原样，省算力不漂移</p>
 <p><strong>本文核心动机：</strong> 现有方法每次都重生成全部token，未编辑内容漂移且计算开销大</p>
 <p><strong>本文baseline范式：</strong> 基础编辑DiT对全部参考与输出token做完整去噪，是主要对照起点</p>
@@ -728,7 +728,7 @@ div.pswp__img--placeholder,
 <h4 id="janusworld-your-world-generator-is-also-a-world-memorizer" data-title-in-image="true">JanusWorld: Your World Generator is Also a World Memorizer</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13205/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13205/assets/overview.svg" alt="" loading="lazy" width="2600" height="1483"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-13205-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频世界模型</li><li><strong>介绍：</strong> 根据动作或相机轨迹，逐块生成连续视频，并在相机回访时保持场景一致。</li><li><strong>输入：</strong> 相机或动作轨迹、已生成视频历史形成的固定容量记忆库、当前块初始噪声</li><li><strong>输出：</strong> 后续视频块及更新后的记忆库</li></ul>
+<ul><li><strong>领域：</strong> 交互视频生成</li><li><strong>介绍：</strong> 根据动作或观看路线生成视频，重访时保持场景。</li><li><strong>输入：</strong> 相机或动作轨迹、已生成视频历史形成的固定容量记忆库、当前块初始噪声</li><li><strong>输出：</strong> 后续视频块及更新后的记忆库</li></ul>
 <p><strong>核心idea：</strong> 让生成视频的同一个模型顺便把去过地方的样子压缩记下来，之后回到原处能还原。</p>
 <p><strong>本文核心动机：</strong> 保留历史帧的规则会漏信息，独立编码器需对齐且增加参数。</p>
 <p><strong>本文baseline范式：</strong> 基线为保留历史帧按规则检索，或用独立编码器压缩历史再交给生成器。</p>
@@ -744,7 +744,7 @@ div.pswp__img--placeholder,
 <h4 id="sparsity-for-streaming-towards-real-time-video-editing-on-minimax-h3" data-title-in-image="true">Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13358/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13358/assets/overview.svg" alt="" loading="lazy" width="2949" height="1184"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-13358-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频编辑</li><li><strong>介绍：</strong> 给定源视频流和自然语言指令，逐块实时输出编辑后视频流。</li><li><strong>输入：</strong> 源视频流、自然语言编辑指令（常改写为描述性提示）；流式时每块附首帧与上一块记忆</li><li><strong>输出：</strong> 与源视频分块对应的编辑后视频流</li></ul>
+<ul><li><strong>领域：</strong> 视频编辑</li><li><strong>介绍：</strong> 按文字要求实时修改视频，让画面边到边改。</li><li><strong>输入：</strong> 源视频流、自然语言编辑指令（常改写为描述性提示）；流式时每块附首帧与上一块记忆</li><li><strong>输出：</strong> 与源视频分块对应的编辑后视频流</li></ul>
 <p><strong>核心idea：</strong> 每帧只参考自己的原画面和前后一小段内容，不等后面画面也能边到边改。</p>
 <p><strong>本文核心动机：</strong> 全双向注意力要等整段视频且长度越长越慢，故无法实时流式编辑。</p>
 <p><strong>本文baseline范式：</strong> 对照的离线编辑器（如Kiwi-Edit）把源特征逐位置加到目标特征上，属离线逐位置融合流程。</p>
@@ -760,7 +760,7 @@ div.pswp__img--placeholder,
 <h4 id="what-memory-do-world-models-need" data-title-in-image="true">What Memory Do World Models Need?</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13504/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13504/assets/overview.svg" alt="" loading="lazy" width="2600" height="1270"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-13504-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频世界模型</li><li><strong>介绍：</strong> 交互式生成后续视频帧，重访时保持场景外观与布局</li><li><strong>输入：</strong> 首帧图像、文本描述、相机/交互动作、已生成的历史信息</li><li><strong>输出：</strong> 后续视频帧</li></ul>
+<ul><li><strong>领域：</strong> 交互视频生成</li><li><strong>介绍：</strong> 让视频中的场景在离开又返回后保持原样。</li><li><strong>输入：</strong> 首帧图像、文本描述、相机/交互动作、已生成的历史信息</li><li><strong>输出：</strong> 后续视频帧</li></ul>
 <p><strong>核心idea：</strong> 让每个注意力头自己选：记长期摘要、记原始细节，还是两者都留</p>
 <p><strong>本文核心动机：</strong> 保留全部历史太贵；压缩丢细节，选择丢未来需回访的信息</p>
 <p><strong>本文baseline范式：</strong> 以完整历史KV为质量参照基线，并对照记忆缩减基线；完整历史KV为原有技术起点</p>

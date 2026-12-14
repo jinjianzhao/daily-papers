@@ -583,7 +583,7 @@ div.pswp__img--placeholder,
 <h4 id="code2rsi-towards-recursive-self-improvement-for-real-to-sim-code-world-models" data-title-in-image="true">Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40749/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40749/assets/overview.svg" alt="" loading="lazy" width="2713" height="1058"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-40749-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 仿真世界建模</li><li><strong>介绍：</strong> 根据任务描述生成并改进可执行仿真世界程序，验证真实可靠性</li><li><strong>输入：</strong> 任务描述，含参考视频/帧、重建要求、目标/场景或文本/游戏任务</li><li><strong>输出：</strong> 可执行世界程序、运行观察、验证反馈及最终模拟结果与诊断</li></ul>
+<ul><li><strong>领域：</strong> 机器人仿真</li><li><strong>介绍：</strong> 根据任务描述，生成机器人能练习的仿真场景。</li><li><strong>输入：</strong> 任务描述，含参考视频/帧、重建要求、目标/场景或文本/游戏任务</li><li><strong>输出：</strong> 可执行世界程序、运行观察、验证反馈及最终模拟结果与诊断</li></ul>
 <p><strong>核心idea：</strong> 让AI构建模拟世界时，把失败经验存成可复用技能，下次构建更可靠</p>
 <p><strong>本文核心动机：</strong> 现有生成世界常视觉合理但物理交互不忠实，难以可靠用于真实到仿真</p>
 <p><strong>本文baseline范式：</strong> 对照流程为仅使用任务harness、不做递归自我改进的固定流程</p>
@@ -599,7 +599,7 @@ div.pswp__img--placeholder,
 <h4 id="coresplat-coverage-aware-scaffold-refinement-for-feed-forward-3d-gaussian-splatting" data-title-in-image="true">CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05662/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05662/assets/overview.svg" alt="" loading="lazy" width="3000" height="1114"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-05662-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 用少量照片重建3D场景，可渲染新视角</li><li><strong>输入：</strong> 少量多视图图像（有姿态时含相机内外参）</li><li><strong>输出：</strong> 固定预算的3D高斯场景，可渲染新视角图像</li></ul>
+<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 根据少量照片重建场景，生成其他角度的画面。</li><li><strong>输入：</strong> 少量多视图图像（有姿态时含相机内外参）</li><li><strong>输出：</strong> 固定预算的3D高斯场景，可渲染新视角图像</li></ul>
 <p><strong>核心idea：</strong> 挑重建点时照顾各个拍照角度，使各照片都覆盖到，再结合相机位置融合多图信息</p>
 <p><strong>本文核心动机：</strong> 现有方法分配重建点时覆盖不均，导致细节缺失，需按视角均匀布点来提升质量</p>
 <p><strong>本文baseline范式：</strong> 现有方法按欧氏间距或图像熵分配查询，再聚合图像特征生成高斯</p>
@@ -615,7 +615,7 @@ div.pswp__img--placeholder,
 <h4 id="loopvim-looped-visual-memory-transformer" data-title-in-image="true">LoopViM: Looped Visual Memory Transformer</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11715/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11715/assets/overview.svg" alt="" loading="lazy" width="2833" height="945"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11715-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 多视图三维重建</li><li><strong>介绍：</strong> 给定一组多视角RGB图像，重建场景的3D几何与相机位姿。</li><li><strong>输入：</strong> 一组多视图RGB图像</li><li><strong>输出：</strong> 每像素的射线方向和深度值，以及拟合的相机位姿；后处理生成点云与轨迹。</li></ul>
+<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 根据多张照片，还原场景形状和拍照位置。</li><li><strong>输入：</strong> 一组多视图RGB图像</li><li><strong>输出：</strong> 每像素的射线方向和深度值，以及拟合的相机位姿；后处理生成点云与轨迹。</li></ul>
 <p><strong>核心idea：</strong> 用一小块随迭代更新的工作记忆来汇总和分发各视角信息，细节仍保留在原有特征里，能省计算。</p>
 <p><strong>本文核心动机：</strong> 现有循环方法每步都要在所有图像细节间交换信息，计算量随细节量和步数快速增长，太贵。</p>
 <p><strong>本文baseline范式：</strong> 主要对照流程为DVLT：共享参数的循环Transformer，每轮在所有稠密特征上做全注意力，计算随特征数平方增长。</p>
@@ -631,7 +631,7 @@ div.pswp__img--placeholder,
 <h4 id="regic-reciprocal-geometry-guidance-with-image-layer-coupling-for-physically-stable-single-image-amodal-scene-reconstruction" data-title-in-image="true">ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07983/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07983/assets/overview.svg" alt="" loading="lazy" width="3000" height="926"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-07983-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 从单张照片重建被遮挡物体的完整3D形状和背景，并保持物理稳定</li><li><strong>输入：</strong> 一张RGB图像、实例掩码、逐物体移除补全得到的同视角图像层</li><li><strong>输出：</strong> 共享相机坐标下的背景表面与N个完整物体网格，可物理模拟</li></ul>
+<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 根据一张照片，还原场景并补出被挡住的物体。</li><li><strong>输入：</strong> 一张RGB图像、实例掩码、逐物体移除补全得到的同视角图像层</li><li><strong>输出：</strong> 共享相机坐标下的背景表面与N个完整物体网格，可物理模拟</li></ul>
 <p><strong>核心idea：</strong> 用物体形状和场景布局互相校正，补全被挡住的物体且不穿帮</p>
 <p><strong>本文核心动机：</strong> 独立生成物体再放入场景会穿插或悬空，单目估计遮挡物体也易出错，需相互校正</p>
 <p><strong>本文baseline范式：</strong> 主要对照流程：独立生成物体并做位姿尺度对齐放入场景，以及把单目估计当固定约束。</p>
@@ -647,7 +647,7 @@ div.pswp__img--placeholder,
 <h4 id="robosimready-can-coding-agents-construct-simulation-from-real-observation-for-robot-interaction" data-title-in-image="true">RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.00957/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.00957/assets/overview.svg" alt="" loading="lazy" width="2600" height="1059"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-00957-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人仿真评测</li><li><strong>介绍：</strong> 评测编码智能体能否从真实观测构建机器人可交互的仿真资产。</li><li><strong>输入：</strong> 房间漫游视频、物体照片或操作视频、机器人演示记录、目标仿真引擎与输出规范。</li><li><strong>输出：</strong> 能直接被MuJoCo或Isaac Sim加载的仿真资产包；评估给出各赛道通过判定与分数。</li></ul>
+<ul><li><strong>领域：</strong> 机器人仿真评测</li><li><strong>介绍：</strong> 评测模型能否把真实物体做成可用的仿真模型。</li><li><strong>输入：</strong> 房间漫游视频、物体照片或操作视频、机器人演示记录、目标仿真引擎与输出规范。</li><li><strong>输出：</strong> 能直接被MuJoCo或Isaac Sim加载的仿真资产包；评估给出各赛道通过判定与分数。</li></ul>
 <p><strong>核心idea：</strong> 把真实房间、物体和演示做成仿真世界，先查能否加载、站稳、调好物性清单，再看机器人能否真用。</p>
 <p><strong>本文核心动机：</strong> 人工搭建高保真仿真耗资大；智能体产出的场景看着像却未必能被机器人使用。</p>
 <p><strong>本文baseline范式：</strong> 现有Real2Sim系统与场景生成基准覆盖部分能力，但缺跨三类任务、两个引擎、经审计的就绪测试协议。</p>
@@ -663,7 +663,7 @@ div.pswp__img--placeholder,
 <h4 id="unigaussiangpt-unified-autoregressive-understanding-and-generation-of-composable-3d-gaussian-scenes" data-title-in-image="true">UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07585/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07585/assets/overview.svg" alt="" loading="lazy" width="2764" height="989"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-07585-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维场景生成</li><li><strong>介绍：</strong> 从空场景或部分三维高斯场景出发，逐步续写并识别物体类别</li><li><strong>输入：</strong> 空场景、已有或部分3D高斯场景，及其位置与特征token前缀</li><li><strong>输出：</strong> 可渲染、可组合、带物体类别标签的3D高斯场景</li></ul>
+<ul><li><strong>领域：</strong> 三维场景生成</li><li><strong>介绍：</strong> 逐步生成或补全三维场景，并识别里面的物体。</li><li><strong>输入：</strong> 空场景、已有或部分3D高斯场景，及其位置与特征token前缀</li><li><strong>输出：</strong> 可渲染、可组合、带物体类别标签的3D高斯场景</li></ul>
 <p><strong>核心idea：</strong> 边搭房间边给每个物体贴标签，把看不见的家具背面也补完整</p>
 <p><strong>本文核心动机：</strong> 现有自回归方法生成的场景没有语义，且被遮挡表面会空洞化</p>
 <p><strong>本文baseline范式：</strong> 原有自回归高斯生成器GaussianGPT是主要对照流程，只输出无语义、被遮挡处易空洞的可渲染高斯场景</p>
@@ -679,7 +679,7 @@ div.pswp__img--placeholder,
 <h4 id="vibeshaping-visual-physical-3d-scene-reconstruction-from-a-single-image" data-title-in-image="true">VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11034/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11034/assets/overview.svg" alt="" loading="lazy" width="3000" height="832"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11034-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 单图三维重建</li><li><strong>介绍：</strong> 从单张图片重建可分解、无穿透、受重力支撑的3D场景。</li><li><strong>输入：</strong> 单张RGB图像</li><li><strong>输出：</strong> 对象可分解的3D场景：背景、各对象网格/位姿，无穿透且可直接物理仿真。</li></ul>
+<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 根据一张照片，还原物体不穿插、不悬空的场景。</li><li><strong>输入：</strong> 单张RGB图像</li><li><strong>输出：</strong> 对象可分解的3D场景：背景、各对象网格/位姿，无穿透且可直接物理仿真。</li></ul>
 <p><strong>核心idea：</strong> 先把支撑物放好，再按画面和接触位置调整每个物体的形状，避免悬空和互相穿透。</p>
 <p><strong>本文核心动机：</strong> 现有方法偏视觉对齐会导致穿透，偏物理修正会扭曲外观。</p>
 <p><strong>本文baseline范式：</strong> 现有方法（对照）：先独立生成物体，再匹配2D观测或事后物理修正，常造成穿透或外观漂移。</p>
@@ -695,7 +695,7 @@ div.pswp__img--placeholder,
 <h4 id="vsurf-feed-forward-visual-surface-learning-with-structured-scene-states" data-title-in-image="true">VSurf: Feed-forward Visual Surface Learning with Structured Scene States</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.10398/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.10398/assets/overview.svg" alt="" loading="lazy" width="2616" height="963"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-10398-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维表面重建</li><li><strong>介绍：</strong> 从无位姿多视图图像前馈重建连贯三维表面</li><li><strong>输入：</strong> 无位姿的多视图RGB图像</li><li><strong>输出：</strong> 带位置、法线和颜色的有向点云，可转网格</li></ul>
+<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 根据多张照片，还原物体和场景的完整表面。</li><li><strong>输入：</strong> 无位姿的多视图RGB图像</li><li><strong>输出：</strong> 带位置、法线和颜色的有向点云，可转网格</li></ul>
 <p><strong>核心idea：</strong> 把各视角的零散几何整理成按空间排好的记录，再逐块细化出完整表面</p>
 <p><strong>本文核心动机：</strong> 逐视图点图冗余不一致，全局状态又缺细节</p>
 <p><strong>本文baseline范式：</strong> 冻结视觉几何Transformer前端逐视图输出点图和上下文特征，作为几何基模</p>
@@ -711,7 +711,7 @@ div.pswp__img--placeholder,
 <h4 id="worldbind-explicit-correspondence-makes-4d-composition-easy" data-title-in-image="true">WorldBind: Explicit Correspondence Makes 4D Composition Easy</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11686/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11686/assets/overview.svg" alt="" loading="lazy" width="2600" height="1070"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11686-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 4D视频合成</li><li><strong>介绍：</strong> 将图像和视频主体放入共享场景，控制运动与相机</li><li><strong>输入：</strong> 文本指令、图像/视频参考素材、期望的运动与相机路径</li><li><strong>输出：</strong> 遵循指定外观、动作和相机运动的视频</li></ul>
+<ul><li><strong>领域：</strong> 视频合成</li><li><strong>介绍：</strong> 把图片或视频中的主体放到同一场景中运动。</li><li><strong>输入：</strong> 文本指令、图像/视频参考素材、期望的运动与相机路径</li><li><strong>输出：</strong> 遵循指定外观、动作和相机运动的视频</li></ul>
 <p><strong>核心idea：</strong> 把世界坐标变成颜色贴到画面上，让参考图与运动视频同一位置颜色相同，模型就能对上号。</p>
 <p><strong>本文核心动机：</strong> 现有方法分模型处理，常错配指导区域与参考外观</p>
 <p><strong>本文baseline范式：</strong> 对照基线：多个独立模型分别处理相机、运动等任务。</p>
@@ -728,7 +728,7 @@ div.pswp__img--placeholder,
 <h4 id="aopsi-assisted-on-policy-self-improvement-for-world-action-models" data-title-in-image="true">AOPSI: Assisted On-Policy Self-Improvement for World Action Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07980/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07980/assets/overview.svg" alt="" loading="lazy" width="2600" height="1075"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-07980-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人策略学习</li><li><strong>介绍：</strong> 按复合任务指令，让机器人在仿真中闭环执行动作并预测未来画面。</li><li><strong>输入：</strong> 自然语言任务指令、机器人当前观测与状态；训练时还有仿真器真值状态。</li><li><strong>输出：</strong> 闭环执行的动作块、任务成功或失败结果，以及动作后的未来观测预测。</li></ul>
+<ul><li><strong>领域：</strong> 机器人控制</li><li><strong>介绍：</strong> 让机器人按指令完成多步骤操作，并预测后续画面。</li><li><strong>输入：</strong> 自然语言任务指令、机器人当前观测与状态；训练时还有仿真器真值状态。</li><li><strong>输出：</strong> 闭环执行的动作块、任务成功或失败结果，以及动作后的未来观测预测。</li></ul>
 <p><strong>核心idea：</strong> 机器人自己多试几遍，失败就查清原因、帮着过这一关，把成功的经历记下来再学。</p>
 <p><strong>本文核心动机：</strong> 只学专家示范时，执行一偏离就进入没见过的状态，错误累积导致失败。</p>
 <p><strong>本文baseline范式：</strong> 以在专家示范上训练的Cosmos Policy世界动作模型为基础，对照不借助辅助的自改进流程。</p>
@@ -744,7 +744,7 @@ div.pswp__img--placeholder,
 <h4 id="jam-a-joint-embedding-predictive-action-model-for-visual-robot-control" data-title-in-image="true">JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.10944/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.10944/assets/overview.svg" alt="" loading="lazy" width="2600" height="1184"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-10944-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视觉机器人控制</li><li><strong>介绍：</strong> 根据多视角图像历史和语言指令生成动作块，闭环控制机器人。</li><li><strong>输入：</strong> 语言指令与多视角RGB观测历史。</li><li><strong>输出：</strong> 未来动作块及对应的场景状态变化预测。</li></ul>
+<ul><li><strong>领域：</strong> 机器人控制</li><li><strong>介绍：</strong> 让机器人根据看到的画面，按指令连续完成操作。</li><li><strong>输入：</strong> 语言指令与多视角RGB观测历史。</li><li><strong>输出：</strong> 未来动作块及对应的场景状态变化预测。</li></ul>
 <p><strong>核心idea：</strong> 把每个时刻的画面压成一个紧凑状态，同一套预测同时学着预判画面变化和决定动作。</p>
 <p><strong>本文核心动机：</strong> 原有方法在固定视觉空间预测或靠采样规划，难以直接语言引导控制。</p>
 <p><strong>本文baseline范式：</strong> 基线为视频世界动作模型：在预训练VAE固定视觉潜空间预测未来，并依赖采样规划选动作。</p>
@@ -760,7 +760,7 @@ div.pswp__img--placeholder,
 <h4 id="lynnreal-omni-2-0-scaling-agentic-multimodal-video-models-with-a-director-llm-for-1080p-film-production-and-world-interaction" data-title-in-image="true">LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11071/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11071/assets/overview.svg" alt="" loading="lazy" width="3000" height="794"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11071-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 按剧本逐镜头制作1080p音视频长片，并支持交互与立体观看</li><li><strong>输入：</strong> 用户故事或剧本、参考图/视频/音频、人物与手部姿态、白盒3D场景、编辑或修复指令、单场景流式历史</li><li><strong>输出：</strong> 多镜头1080p音视频、编辑修复结果、交互流式视频、XR/VR立体视频</li></ul>
+<ul><li><strong>领域：</strong> 长视频制作</li><li><strong>介绍：</strong> 根据剧本逐个制作镜头，再生成带声音的长视频。</li><li><strong>输入：</strong> 用户故事或剧本、参考图/视频/音频、人物与手部姿态、白盒3D场景、编辑或修复指令、单场景流式历史</li><li><strong>输出：</strong> 多镜头1080p音视频、编辑修复结果、交互流式视频、XR/VR立体视频</li></ul>
 <p><strong>核心idea：</strong> 让大模型当导演拆镜头、备素材、审片，渲染模型只负责把每个镜头画出来再高清修复</p>
 <p><strong>本文核心动机：</strong> 语言模型不会画画、视频模型不懂叙事，长片需要规划与渲染各司其职并闭环检查</p>
 <p><strong>本文baseline范式：</strong> 以单个语言模型或单个扩散Transformer独立完成全部制作作为原有流程。</p>
@@ -776,7 +776,7 @@ div.pswp__img--placeholder,
 <h4 id="memcwm-memory-for-revisits-in-code-world-models" data-title-in-image="true">MemCWM: Memory for Revisits in Code World Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06486/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06486/assets/overview.svg" alt="" loading="lazy" width="3000" height="924"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-06486-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频世界模型</li><li><strong>介绍：</strong> 代码世界模型渲染连续视频，相机重访旧场景时恢复此前画过的外观。</li><li><strong>输入：</strong> 代码世界状态（含相机轨迹、首帧、字幕）、相机动作与生成的历史帧</li><li><strong>输出：</strong> 因果生成的连续视频帧，重访处保留早先看到的外观</li></ul>
+<ul><li><strong>领域：</strong> 交互视频生成</li><li><strong>介绍：</strong> 让视频场景在换视角又返回后，保持原来的样子。</li><li><strong>输入：</strong> 代码世界状态（含相机轨迹、首帧、字幕）、相机动作与生成的历史帧</li><li><strong>输出：</strong> 因果生成的连续视频帧，重访处保留早先看到的外观</li></ul>
 <p><strong>核心idea：</strong> 用代码给出的深度和相机，把当前画面折算到过去帧上取回旧颜色，让模型记住去过地方的样子。</p>
 <p><strong>本文核心动机：</strong> 渲染器只看最近几秒历史，相机离开再回来时旧外观丢失，已有方法要么占上下文要么估几何。</p>
 <p><strong>本文baseline范式：</strong> 基线为无记忆的代码世界模型渲染器（LTX-CWM），只凭代理和有限历史帧渲染。</p>
@@ -792,7 +792,7 @@ div.pswp__img--placeholder,
 <h4 id="seoul-drive-model-turning-real-world-streets-into-programmable-driving-worlds" data-title-in-image="true">Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11222/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11222/assets/overview.svg" alt="" loading="lazy" width="2600" height="1583"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11222-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 驾驶场景生成</li><li><strong>介绍：</strong> 把自然语言what-if请求变成首尔真实街道上的交通视频</li><li><strong>输入：</strong> 自然语言what-if请求、查询车辆、起始时刻、时长、可选起始街景及其车道地图、信号与交通数据</li><li><strong>输出：</strong> 从指定车辆和时刻开始、在真实街景上渲染的交通视频，附仿真世界状态与事件结果</li></ul>
+<ul><li><strong>领域：</strong> 驾驶场景生成</li><li><strong>介绍：</strong> 根据文字要求，模拟首尔真实街道中的交通变化。</li><li><strong>输入：</strong> 自然语言what-if请求、查询车辆、起始时刻、时长、可选起始街景及其车道地图、信号与交通数据</li><li><strong>输出：</strong> 从指定车辆和时刻开始、在真实街景上渲染的交通视频，附仿真世界状态与事件结果</li></ul>
 <p><strong>核心idea：</strong> 先用真实道路和真实交通规则把车流跑一遍，再按指定车辆视角把这段车流画成视频</p>
 <p><strong>本文核心动机：</strong> 只看街景只能学到城市的样子，学不到信号变化和车流反应</p>
 <p><strong>本文baseline范式：</strong> 原有做法仅以街景图像为条件生成视频，只能覆盖城市外观</p>
@@ -808,7 +808,7 @@ div.pswp__img--placeholder,
 <h4 id="stepjepa-step-level-joint-embedding-prediction-as-a-paradigm-for-adaptive-latent-reasoning-in-language-models" data-title-in-image="true">StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40377/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40377/assets/overview.svg" alt="" loading="lazy" width="2600" height="1103"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-40377-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 语言模型推理</li><li><strong>介绍：</strong> 输入问题与可选初始状态，不写思维链直接推进推理并输出答案。</li><li><strong>输入：</strong> 问题文本；状态跟踪任务可选的初始状态。</li><li><strong>输出：</strong> 最终答案；按需把中间每个推理步骤还原成文本解释。</li></ul>
+<ul><li><strong>领域：</strong> 语言模型推理</li><li><strong>介绍：</strong> 让模型在内部完成逐步推理，再给出问题的答案。</li><li><strong>输入：</strong> 问题文本；状态跟踪任务可选的初始状态。</li><li><strong>输出：</strong> 最终答案；按需把中间每个推理步骤还原成文本解释。</li></ul>
 <p><strong>核心idea：</strong> 把推理按逻辑步骤在内部状态中推进，需要几步就走几步，而不是每次写一个字。</p>
 <p><strong>本文核心动机：</strong> 写出全部分步推理太啰嗦，固定次数的内部思考在更难问题上又不够用。</p>
 <p><strong>本文baseline范式：</strong> 显式思维链逐词元生成推理过程，另有固定预算的潜空间推理方法作为对照。</p>
@@ -824,7 +824,7 @@ div.pswp__img--placeholder,
 <h4 id="uniwave-unifying-world-as-video-for-embodied-intelligence" data-title-in-image="true">UniWAVE: Unifying World as Video for Embodied Intelligence</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11656/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11656/assets/overview.svg" alt="" loading="lazy" width="2776" height="1293"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11656-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人操作</li><li><strong>介绍：</strong> 根据语言指令与多视角观测，生成双臂动作并闭环执行操作</li><li><strong>输入：</strong> 语言指令、头部与双腕RGB观测、机器人状态及少量历史观测</li><li><strong>输出：</strong> 动作块解码出的双末端位姿与夹爪命令，可选未来RGB与点图</li></ul>
+<ul><li><strong>领域：</strong> 机器人控制</li><li><strong>介绍：</strong> 让机器人根据画面和指令，控制双臂完成操作。</li><li><strong>输入：</strong> 语言指令、头部与双腕RGB观测、机器人状态及少量历史观测</li><li><strong>输出：</strong> 动作块解码出的双末端位姿与夹爪命令，可选未来RGB与点图</li></ul>
 <p><strong>核心idea：</strong> 把机械臂动作画成从固定方向看的平面小图，让视频模型像生成画面一样直接画出动作</p>
 <p><strong>本文核心动机：</strong> 现有方法需额外模型把视频转成动作，且多视角生成延迟高，难用于闭环控制</p>
 <p><strong>本文baseline范式：</strong> 原有世界动作模型依赖额外逆动力学模型或动作专家，把生成视频翻译成可执行动作</p>
@@ -840,7 +840,7 @@ div.pswp__img--placeholder,
 <h4 id="vidu-s3-real-time-interaction-editing-and-code-driven-gaming" data-title-in-image="true">Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05429/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05429/assets/overview.svg" alt="" loading="lazy" width="2600" height="1155"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-05429-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 实时视频生成</li><li><strong>介绍：</strong> 按语音、指令或游戏描述实时生成可交互1080p视频</li><li><strong>输入：</strong> 语音、文本指令、首帧与视觉参考；编辑时的源视频流；游戏描述与玩家操作</li><li><strong>输出：</strong> 可实时交互的1080p视频块，可选同步左右眼立体帧</li></ul>
+<ul><li><strong>领域：</strong> 交互视频生成</li><li><strong>介绍：</strong> 实时生成视频，让用户能用语音或指令改变内容。</li><li><strong>输入：</strong> 语音、文本指令、首帧与视觉参考；编辑时的源视频流；游戏描述与玩家操作</li><li><strong>输出：</strong> 可实时交互的1080p视频块，可选同步左右眼立体帧</li></ul>
 <p><strong>核心idea：</strong> 不等整段视频生成完，边生成边播放，用户中途还能改动作、换装、换背景</p>
 <p><strong>本文核心动机：</strong> 现有模型离线整段生成，期间无法交互或修改，不适合直播、对话和游戏</p>
 <p><strong>本文baseline范式：</strong> 原有离线整段去噪视频生成模型（如Sora、Veo等）作为对照起点</p>
@@ -856,7 +856,7 @@ div.pswp__img--placeholder,
 <h4 id="worldrender-a-multi-modal-and-multi-fidelity-dataset-for-proxy-conditioned-world-modeling" data-title-in-image="true">WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11702/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11702/assets/overview.svg" alt="" loading="lazy" width="2600" height="994"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-11702-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频世界模型</li><li><strong>介绍：</strong> 根据场景代理和相机轨迹生成连续视频，并在回到旧地点时保持外观一致。</li><li><strong>输入：</strong> 三档细节的彩色或白盒代理场景、相机轨迹或交互、首帧、结构化提示词、历史帧</li><li><strong>输出：</strong> 受代理控制的连续RGB视频，以及配套对齐的深度、法线、光流和材质缓冲</li></ul>
+<ul><li><strong>领域：</strong> 交互视频生成</li><li><strong>介绍：</strong> 按场景和观看路线生成视频，返回旧地点时不变样。</li><li><strong>输入：</strong> 三档细节的彩色或白盒代理场景、相机轨迹或交互、首帧、结构化提示词、历史帧</li><li><strong>输出：</strong> 受代理控制的连续RGB视频，以及配套对齐的深度、法线、光流和材质缓冲</li></ul>
 <p><strong>核心idea：</strong> 把以前生成过的画面存起来，回到旧地方时找出当时看到的画面作参考，重现原来的样子。</p>
 <p><strong>本文核心动机：</strong> 原有数据代理保真度和模态有限、轨迹短且缺少回访，模型长时间探索后回到旧位置会忘记外观。</p>
 <p><strong>本文baseline范式：</strong> 以MiniMax H3 Ref2VA类视频扩散模型作为视频生成基础模型，由负责从历史中选取参考视图的记忆追踪模块追加条件。</p>

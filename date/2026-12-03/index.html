@@ -583,7 +583,7 @@ div.pswp__img--placeholder,
 <h4 id="agentassemble-self-improving-agents-for-articulated-3d-asset-assembly" data-title-in-image="true">AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40798/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40798/assets/overview.svg" alt="" loading="lazy" width="2600" height="1293"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-40798-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维模型装配</li><li><strong>介绍：</strong> 输入分离部件、参考图与URDF模板，装配成带关节模型并输出URDF</li><li><strong>输入：</strong> 分离部件网格、单张静止参考图、URDF模板（含结构与关节类型）</li><li><strong>输出：</strong> 完整URDF：含各部件位姿/缩放及关节枢轴与轴方向</li></ul>
+<ul><li><strong>领域：</strong> 三维模型装配</li><li><strong>介绍：</strong> 把分开的零件装成可以活动的三维模型。</li><li><strong>输入：</strong> 分离部件网格、单张静止参考图、URDF模板（含结构与关节类型）</li><li><strong>输出：</strong> 完整URDF：含各部件位姿/缩放及关节枢轴与轴方向</li></ul>
 <p><strong>核心idea：</strong> 把装配流程本身作为可改的经验，让系统从自己试装的结果中学习改进，越装越准。</p>
 <p><strong>本文核心动机：</strong> 手工装配成本高；现有方法对没见过类别泛化差，固定流程会重复犯错</p>
 <p><strong>本文baseline范式：</strong> 报告以USDCraft等现有方法（输入装配后网格）为主要对照，另以种子技能S0作为自改进初始流程。</p>
@@ -599,7 +599,7 @@ div.pswp__img--placeholder,
 <h4 id="stlod-gs-spatio-temporal-level-of-detail-4d-gaussian-splatting-via-on-demand-test-time-densification" data-title-in-image="true">STLoD-GS: Spatio-Temporal Level-of-Detail 4D Gaussian Splatting via On-Demand Test-Time Densification</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03230/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03230/assets/overview.svg" alt="" loading="lazy" width="2600" height="1103"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-03230-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 动态场景渲染</li><li><strong>介绍：</strong> 动态场景中，按指定视角、时刻和放大慢放设置渲染图像</li><li><strong>输入：</strong> 已训练好的场景基模、新视角、时间、空间/时间放大设置</li><li><strong>输出：</strong> 指定视角和时间下按需细化后的渲染图像</li></ul>
+<ul><li><strong>领域：</strong> 动态场景显示</li><li><strong>介绍：</strong> 从不同角度和时刻观看场景，并支持放大与慢放。</li><li><strong>输入：</strong> 已训练好的场景基模、新视角、时间、空间/时间放大设置</li><li><strong>输出：</strong> 指定视角和时间下按需细化后的渲染图像</li></ul>
 <p><strong>核心idea：</strong> 平时只存一份紧凑场景，放大或慢放时临时补出更细的细节，用完不保存</p>
 <p><strong>本文核心动机：</strong> 现有方法细节固定于训练分辨率，放大慢放会糊；预存多级又费存储且不连续，故按需生成细节</p>
 <p><strong>本文baseline范式：</strong> 原有对照分为两条：预存多级高斯渲染时选择层级；先渲染4DGS帧再用2D超分或插值增强。</p>
@@ -615,7 +615,7 @@ div.pswp__img--placeholder,
 <h4 id="wamderer-spatially-grounded-world-action-model-for-coherent-traversals" data-title-in-image="true">WAMderer: Spatially Grounded World-Action Model for Coherent Traversals</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04359/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04359/assets/overview.svg" alt="" loading="lazy" width="2600" height="1253"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-04359-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视觉导航</li><li><strong>介绍：</strong> 由少量第一视角图像和目标图生成连贯行进视频与轨迹</li><li><strong>输入：</strong> 稀疏历史第一视角图像、起点锚点图像、目标图像</li><li><strong>输出：</strong> 沿途RGB视频、相机轨迹、深度图、目标相对状态</li></ul>
+<ul><li><strong>领域：</strong> 视觉导航</li><li><strong>介绍：</strong> 根据当前画面和目标照片，生成行进路线与视频。</li><li><strong>输入：</strong> 稀疏历史第一视角图像、起点锚点图像、目标图像</li><li><strong>输出：</strong> 沿途RGB视频、相机轨迹、深度图、目标相对状态</li></ul>
 <p><strong>核心idea：</strong> 把“往哪走”和“看到什么”放在同一套位置坐标里一起生成，还让预测的路线和画面彼此对得上。</p>
 <p><strong>本文核心动机：</strong> 现有方法常把路线和画面分开生成，或生成后轨迹与视角变化对不上</p>
 <p><strong>本文baseline范式：</strong> 原有技术起点是给定相机轨迹生成视频或先规划路径再生成，路径与视觉分开；本工作与其相对。</p>
@@ -632,7 +632,7 @@ div.pswp__img--placeholder,
 <h4 id="wamderer-spatially-grounded-world-action-model-for-coherent-traversals-2" data-title-in-image="true">WAMderer: Spatially Grounded World-Action Model for Coherent Traversals</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04359/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04359/assets/overview.svg" alt="" loading="lazy" width="2600" height="1253"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-04359------2"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视觉导航</li><li><strong>介绍：</strong> 由少量第一视角图像和目标图生成连贯行进视频与轨迹</li><li><strong>输入：</strong> 稀疏历史第一视角图像、起点锚点图像、目标图像</li><li><strong>输出：</strong> 沿途RGB视频、相机轨迹、深度图、目标相对状态</li></ul>
+<ul><li><strong>领域：</strong> 视觉导航</li><li><strong>介绍：</strong> 根据当前画面和目标照片，生成行进路线与视频。</li><li><strong>输入：</strong> 稀疏历史第一视角图像、起点锚点图像、目标图像</li><li><strong>输出：</strong> 沿途RGB视频、相机轨迹、深度图、目标相对状态</li></ul>
 <p><strong>核心idea：</strong> 把“往哪走”和“看到什么”放在同一套位置坐标里一起生成，还让预测的路线和画面彼此对得上。</p>
 <p><strong>本文核心动机：</strong> 现有方法常把路线和画面分开生成，或生成后轨迹与视角变化对不上</p>
 <p><strong>本文baseline范式：</strong> 原有技术起点是给定相机轨迹生成视频或先规划路径再生成，路径与视觉分开；本工作与其相对。</p>
@@ -648,7 +648,7 @@ div.pswp__img--placeholder,
 <h4 id="diffusionpond-scalable-and-online-reinforcement-learning-for-few-step-diffusion-models" data-title-in-image="true">DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03900/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03900/assets/overview.svg" alt="" loading="lazy" width="2600" height="1092"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-03900-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 扩散生图生视频</li><li><strong>介绍：</strong> 用黑盒奖励在线强化少步扩散生成器，少量采样直接出图、视频或音视频。</li><li><strong>输入：</strong> 文本提示，可带参考图、音频、时长、分辨率等条件；随机初始噪声。</li><li><strong>输出：</strong> 少步前向生成后解码得到的图像、视频或联合音视频文件。</li></ul>
+<ul><li><strong>领域：</strong> 图像与视频生成</li><li><strong>介绍：</strong> 让生成模型更快地产出评分更高的图像和视频。</li><li><strong>输入：</strong> 文本提示，可带参考图、音频、时长、分辨率等条件；随机初始噪声。</li><li><strong>输出：</strong> 少步前向生成后解码得到的图像、视频或联合音视频文件。</li></ul>
 <p><strong>核心idea：</strong> 给生成结果打分，多学高分样子、少学低分样子。</p>
 <p><strong>本文核心动机：</strong> 多步强化采样贵，先强化再蒸馏会掉奖励；原有少步法依赖教师或奖励梯度。</p>
 <p><strong>本文baseline范式：</strong> 原有多步强化后再蒸馏到少步生成器的流程，作为对照起点；以及依赖预训练教师或奖励梯度的少步强化方法。</p>
@@ -664,7 +664,7 @@ div.pswp__img--placeholder,
 <h4 id="driveblox-driving-video-generation-from-code-defined-blocks-world-with-instance-level-memory" data-title-in-image="true">DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04169/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04169/assets/overview.svg" alt="" loading="lazy" width="2600" height="1373"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-04169-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 驾驶视频生成</li><li><strong>介绍：</strong> 以代码定义的积木世界为条件，生成可控驾驶视频</li><li><strong>输入：</strong> 单图/视频或代码积木世界、编辑指令、实例与自车轨迹、文本提示、可选真实首帧</li><li><strong>输出：</strong> 照片级驾驶长视频</li></ul>
+<ul><li><strong>领域：</strong> 驾驶视频生成</li><li><strong>介绍：</strong> 根据设定的道路和车辆，生成对应的驾驶视频。</li><li><strong>输入：</strong> 单图/视频或代码积木世界、编辑指令、实例与自车轨迹、文本提示、可选真实首帧</li><li><strong>输出：</strong> 照片级驾驶长视频</li></ul>
 <p><strong>核心idea：</strong> 把场景拆成可编辑的积木块，每块带身份和位置，按块记住车辆长相，再次出现时不走样</p>
 <p><strong>本文核心动机：</strong> 现有方法只控交通参与者和道路布局，静态世界与自车运动约束不足，帧级记忆也分不清实例</p>
 <p><strong>本文baseline范式：</strong> 现有驾驶生成器仅以交通参与者和道路布局为条件，并用帧级KV缓存做跨片段记忆</p>
