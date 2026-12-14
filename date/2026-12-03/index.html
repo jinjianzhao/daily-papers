@@ -575,96 +575,96 @@ div.pswp__img--placeholder,
 <h2 id="重点汇报">重点汇报</h2>
 <h3 id="3d">3D</h3>
 <h4 id="agentassemble-self-improving-agents-for-articulated-3d-asset-assembly"><a href="/daily-papers/papers/arxiv_2611.40798/index.html">AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly</a></h4>
-<p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维模型装配</li><li><strong>介绍：</strong> 输入分离部件、参考图与URDF模板，装配成带关节模型并输出URDF</li></ul>
-<p><strong>核心idea：</strong> 把装配流程本身作为可改的经验，让系统从自己试装的结果中学习改进，越装越准。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40798/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40798/assets/pipeline.svg" alt="图中展示运行时检查、GT评测器、回归筛选等环节，箭头表示数据传递方向。" loading="lazy"></a><span class="image-caption">图中展示运行时检查、GT评测器、回归筛选等环节，箭头表示数据传递方向。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.40798v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.40798">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.40798">AlphaXiv</a></p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40798/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40798/assets/overview.svg" alt="" loading="lazy"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-40798-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>输入：</strong> 分离部件网格、单张静止参考图、URDF模板（含结构与关节类型）</li><li><strong>输出：</strong> 完整URDF：含各部件位姿/缩放及关节枢轴与轴方向</li></ul>
+<ul><li><strong>领域：</strong> 三维模型装配</li><li><strong>介绍：</strong> 输入分离部件、参考图与URDF模板，装配成带关节模型并输出URDF</li><li><strong>输入：</strong> 分离部件网格、单张静止参考图、URDF模板（含结构与关节类型）</li><li><strong>输出：</strong> 完整URDF：含各部件位姿/缩放及关节枢轴与轴方向</li></ul>
+<p><strong>核心idea：</strong> 把装配流程本身作为可改的经验，让系统从自己试装的结果中学习改进，越装越准。</p>
 <p><strong>本文核心动机：</strong> 手工装配成本高；现有方法对没见过类别泛化差，固定流程会重复犯错</p>
 <p><strong>本文baseline范式：</strong> 报告以USDCraft等现有方法（输入装配后网格）为主要对照，另以种子技能S0作为自改进初始流程。</p>
 <p><strong>本文核心范式：</strong> 内循环按当前技能装配并实时检查；外循环用真值诊断错误并改写技能，验证通过才更新技能库。</p>
 <p><strong>本文核心工作：</strong> 提出双层自改进框架，构建300对象基准及配套仿真渲染引擎</p>
 <p><strong>本文核心贡献：</strong></p>
 <ul><li>双层自改进装配框架</li><li>ArtiAssembly基准含300对象</li><li>轻量仿真渲染引擎</li><li>技能可迁移至其他执行器</li></ul>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40798/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40798/assets/brief-original.png" alt="AgentAssemble 概览。Runtime Assembly Loop（上）：Executor agent 读取当前 Skill，并在仿真与渲染引擎中装配部件；Runtime Validator 脚本在无 ground truth 的情况下检查其中间结果，直到 URDF 被接受。Self-Improvement Loop（下）：GT-based Evaluator 脚本将每个预测 URDF 与 ground truth 比较，输出通过决策、fitness 和逐关节诊断，Skill Evolver agent 据此重写 Skill S\_t。仅当重写后的 Skill 通过 two-layer regression strategy 时，才以 S\_{t+1} 进入 Skill Library。" loading="lazy"></a><span class="image-caption">AgentAssemble 概览。Runtime Assembly Loop（上）：Executor agent 读取当前 Skill，并在仿真与渲染引擎中装配部件；Runtime Validator 脚本在无 ground truth 的情况下检查其中间结果，直到 URDF 被接受。Self-Improvement Loop（下）：GT-based Evaluator 脚本将每个预测 URDF 与 ground truth 比较，输出通过决策、fitness 和逐关节诊断，Skill Evolver agent 据此重写 Skill S\_t。仅当重写后的 Skill 通过 two-layer regression strategy 时，才以 S\_{t+1} 进入 Skill Library。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<p><strong>图示说明：</strong> 图中展示运行时检查、GT评测器、回归筛选等环节，箭头表示数据传递方向。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40798/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40798/assets/brief-original.png" alt="AgentAssemble 概览。Runtime Assembly Loop（上）：Executor agent 读取当前 Skill，并在仿真与渲染引擎中装配部件；Runtime Validator 脚本在无 ground truth 的情况下检查其中间结果，直到 URDF 被接受。Self-Improvement Loop（下）：GT-based Evaluator 脚本将每个预测 URDF 与 ground truth 比较，输出通过决策、fitness 和逐关节诊断，Skill Evolver agent 据此重写 Skill S\_t。仅当重写后的 Skill 通过 two-layer regression strategy 时，才以 S\_{t+1} 进入 Skill Library。" loading="lazy"></a><span class="image-caption">AgentAssemble 概览。Runtime Assembly Loop（上）：Executor agent 读取当前 Skill，并在仿真与渲染引擎中装配部件；Runtime Validator 脚本在无 ground truth 的情况下检查其中间结果，直到 URDF 被接受。Self-Improvement Loop（下）：GT-based Evaluator 脚本将每个预测 URDF 与 ground truth 比较，输出通过决策、fitness 和逐关节诊断，Skill Evolver agent 据此重写 Skill S\_t。仅当重写后的 Skill 通过 two-layer regression strategy 时，才以 S\_{t+1} 进入 Skill Library。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.40798v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.40798">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.40798">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="stlod-gs-spatio-temporal-level-of-detail-4d-gaussian-splatting-via-on-demand-test-time-densification"><a href="/daily-papers/papers/arxiv_2612.03230/index.html">STLoD-GS: Spatio-Temporal Level-of-Detail 4D Gaussian Splatting via On-Demand Test-Time Densification</a></h4>
-<p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 动态场景渲染</li><li><strong>介绍：</strong> 动态场景中，按指定视角、时刻和放大慢放设置渲染图像</li></ul>
-<p><strong>核心idea：</strong> 平时只存一份紧凑场景，放大或慢放时临时补出更细的细节，用完不保存</p>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03230/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03230/assets/pipeline.svg" alt="图中展示空间放大判断、高斯选择、单次光栅化等环节，箭头表示数据传递方向。" loading="lazy"></a><span class="image-caption">图中展示空间放大判断、高斯选择、单次光栅化等环节，箭头表示数据传递方向。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03230v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.03230">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03230">AlphaXiv</a></p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03230/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03230/assets/overview.svg" alt="" loading="lazy"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-03230-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>输入：</strong> 已训练好的场景基模、新视角、时间、空间/时间放大设置</li><li><strong>输出：</strong> 指定视角和时间下按需细化后的渲染图像</li></ul>
+<ul><li><strong>领域：</strong> 动态场景渲染</li><li><strong>介绍：</strong> 动态场景中，按指定视角、时刻和放大慢放设置渲染图像</li><li><strong>输入：</strong> 已训练好的场景基模、新视角、时间、空间/时间放大设置</li><li><strong>输出：</strong> 指定视角和时间下按需细化后的渲染图像</li></ul>
+<p><strong>核心idea：</strong> 平时只存一份紧凑场景，放大或慢放时临时补出更细的细节，用完不保存</p>
 <p><strong>本文核心动机：</strong> 现有方法细节固定于训练分辨率，放大慢放会糊；预存多级又费存储且不连续，故按需生成细节</p>
 <p><strong>本文baseline范式：</strong> 原有对照分为两条：预存多级高斯渲染时选择层级；先渲染4DGS帧再用2D超分或插值增强。</p>
 <p><strong>本文核心范式：</strong> 固定混合基模；空间放大时拆静态高斯，时间慢放时重定位动态高斯，合并光栅化。</p>
 <p><strong>本文核心工作：</strong> 构建隐式-显式混合表示，测试时拆静态高斯、重定位动态高斯</p>
 <p><strong>本文核心贡献：</strong></p>
 <ul><li>首个4DGS时空LoD框架</li><li>测试时空间致密化</li><li>测试时时间重定位</li><li>低存储按需细节生成</li></ul>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03230/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03230/assets/brief-original.png" alt="不存储细节的时空细节层次（Level-of-Detail）。(a) Store-and-Select 方法预先存储不同分辨率的 Gaussians，并在渲染时选择一个层级，因此存储随层级增长，切换可能导致时间不一致。(b) Render-then-Enhance 方法用 2D 超分辨率或帧插值增强已渲染的 4DGS 帧，这缺乏几何一致性，且需要沿不可预测视角的未来帧，阻碍实时交互。(c) STLoD-GS 仅存储紧凑的混合隐式-显式 4DGS，并仅在视图于空间或时间上放大时在测试时致密化。轻量网络将静态隐式 Gaussians 拆分为更细的子节点，并将动态显式 Gaussians 重定位到未观测时间，而非提前存储它们。(d) 在 s:1/4→1，t:1/2→1 下，STLoD-GS 在动态（蓝色）和静态（橙色）区域用 TTD 忠实重建未观测的新视图。连续缩放和慢动作的额外结果见项目主页。" loading="lazy"></a><span class="image-caption">不存储细节的时空细节层次（Level-of-Detail）。(a) Store-and-Select 方法预先存储不同分辨率的 Gaussians，并在渲染时选择一个层级，因此存储随层级增长，切换可能导致时间不一致。(b) Render-then-Enhance 方法用 2D 超分辨率或帧插值增强已渲染的 4DGS 帧，这缺乏几何一致性，且需要沿不可预测视角的未来帧，阻碍实时交互。(c) STLoD-GS 仅存储紧凑的混合隐式-显式 4DGS，并仅在视图于空间或时间上放大时在测试时致密化。轻量网络将静态隐式 Gaussians 拆分为更细的子节点，并将动态显式 Gaussians 重定位到未观测时间，而非提前存储它们。(d) 在 s:1/4→1，t:1/2→1 下，STLoD-GS 在动态（蓝色）和静态（橙色）区域用 TTD 忠实重建未观测的新视图。连续缩放和慢动作的额外结果见项目主页。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<p><strong>图示说明：</strong> 图中展示空间放大判断、高斯选择、单次光栅化等环节，箭头表示数据传递方向。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03230/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03230/assets/brief-original.png" alt="不存储细节的时空细节层次（Level-of-Detail）。(a) Store-and-Select 方法预先存储不同分辨率的 Gaussians，并在渲染时选择一个层级，因此存储随层级增长，切换可能导致时间不一致。(b) Render-then-Enhance 方法用 2D 超分辨率或帧插值增强已渲染的 4DGS 帧，这缺乏几何一致性，且需要沿不可预测视角的未来帧，阻碍实时交互。(c) STLoD-GS 仅存储紧凑的混合隐式-显式 4DGS，并仅在视图于空间或时间上放大时在测试时致密化。轻量网络将静态隐式 Gaussians 拆分为更细的子节点，并将动态显式 Gaussians 重定位到未观测时间，而非提前存储它们。(d) 在 s:1/4→1，t:1/2→1 下，STLoD-GS 在动态（蓝色）和静态（橙色）区域用 TTD 忠实重建未观测的新视图。连续缩放和慢动作的额外结果见项目主页。" loading="lazy"></a><span class="image-caption">不存储细节的时空细节层次（Level-of-Detail）。(a) Store-and-Select 方法预先存储不同分辨率的 Gaussians，并在渲染时选择一个层级，因此存储随层级增长，切换可能导致时间不一致。(b) Render-then-Enhance 方法用 2D 超分辨率或帧插值增强已渲染的 4DGS 帧，这缺乏几何一致性，且需要沿不可预测视角的未来帧，阻碍实时交互。(c) STLoD-GS 仅存储紧凑的混合隐式-显式 4DGS，并仅在视图于空间或时间上放大时在测试时致密化。轻量网络将静态隐式 Gaussians 拆分为更细的子节点，并将动态显式 Gaussians 重定位到未观测时间，而非提前存储它们。(d) 在 s:1/4→1，t:1/2→1 下，STLoD-GS 在动态（蓝色）和静态（橙色）区域用 TTD 忠实重建未观测的新视图。连续缩放和慢动作的额外结果见项目主页。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03230v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.03230">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03230">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="wamderer-spatially-grounded-world-action-model-for-coherent-traversals"><a href="/daily-papers/papers/arxiv_2612.04359/index.html">WAMderer: Spatially Grounded World-Action Model for Coherent Traversals</a></h4>
-<p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视觉导航</li><li><strong>介绍：</strong> 由少量第一视角图像和目标图生成连贯行进视频与轨迹</li></ul>
-<p><strong>核心idea：</strong> 把“往哪走”和“看到什么”放在同一套位置坐标里一起生成，还让预测的路线和画面彼此对得上。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04359/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04359/assets/pipeline.svg" alt="输入经条件整理后，由共享扩散Transformer联合生成视频与相机射线，再分别解码为RGB、深度、轨迹和目标相对状态。" loading="lazy"></a><span class="image-caption">输入经条件整理后，由共享扩散Transformer联合生成视频与相机射线，再分别解码为RGB、深度、轨迹和目标相对状态。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04359v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04359">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04359">AlphaXiv</a></p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04359/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04359/assets/overview.svg" alt="" loading="lazy"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-04359-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>输入：</strong> 稀疏历史第一视角图像、起点锚点图像、目标图像</li><li><strong>输出：</strong> 沿途RGB视频、相机轨迹、深度图、目标相对状态</li></ul>
+<ul><li><strong>领域：</strong> 视觉导航</li><li><strong>介绍：</strong> 由少量第一视角图像和目标图生成连贯行进视频与轨迹</li><li><strong>输入：</strong> 稀疏历史第一视角图像、起点锚点图像、目标图像</li><li><strong>输出：</strong> 沿途RGB视频、相机轨迹、深度图、目标相对状态</li></ul>
+<p><strong>核心idea：</strong> 把“往哪走”和“看到什么”放在同一套位置坐标里一起生成，还让预测的路线和画面彼此对得上。</p>
 <p><strong>本文核心动机：</strong> 现有方法常把路线和画面分开生成，或生成后轨迹与视角变化对不上</p>
 <p><strong>本文baseline范式：</strong> 原有技术起点是给定相机轨迹生成视频或先规划路径再生成，路径与视觉分开；本工作与其相对。</p>
 <p><strong>本文核心范式：</strong> 共享扩散Transformer联合生成视觉与相机射线两路表示，用共享时空位置编码按位置交互，辅以深度和目标监督训练。</p>
 <p><strong>本文核心工作：</strong> 提出空间接地世界-动作框架，联合生成相机运动与视觉，并加深度、目标监督和一致性损失</p>
 <p><strong>本文核心贡献：</strong></p>
 <ul><li>相机射线与视觉联合生成</li><li>共享时空位置编码对齐</li><li>目标相对监督与外观鲁棒</li><li>带深度位姿的CARLA数据集</li></ul>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04359/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04359/assets/brief-original.png" alt="展示联合生成视觉与相机射线、深度预测、目标/深度监督及跨视角残差一致性约束的整体架构" loading="lazy"></a><span class="image-caption">展示联合生成视觉与相机射线、深度预测、目标/深度监督及跨视角残差一致性约束的整体架构</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<p><strong>图示说明：</strong> 输入经条件整理后，由共享扩散Transformer联合生成视频与相机射线，再分别解码为RGB、深度、轨迹和目标相对状态。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04359/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04359/assets/brief-original.png" alt="展示联合生成视觉与相机射线、深度预测、目标/深度监督及跨视角残差一致性约束的整体架构" loading="lazy"></a><span class="image-caption">展示联合生成视觉与相机射线、深度预测、目标/深度监督及跨视角残差一致性约束的整体架构</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04359v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04359">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04359">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h3 id="视频">视频</h3>
 <h4 id="wamderer-spatially-grounded-world-action-model-for-coherent-traversals-2"><a href="/daily-papers/papers/arxiv_2612.04359/index.html">WAMderer: Spatially Grounded World-Action Model for Coherent Traversals</a></h4>
-<p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视觉导航</li><li><strong>介绍：</strong> 由少量第一视角图像和目标图生成连贯行进视频与轨迹</li></ul>
-<p><strong>核心idea：</strong> 把“往哪走”和“看到什么”放在同一套位置坐标里一起生成，还让预测的路线和画面彼此对得上。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04359/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04359/assets/pipeline.svg" alt="输入经条件整理后，由共享扩散Transformer联合生成视频与相机射线，再分别解码为RGB、深度、轨迹和目标相对状态。" loading="lazy"></a><span class="image-caption">输入经条件整理后，由共享扩散Transformer联合生成视频与相机射线，再分别解码为RGB、深度、轨迹和目标相对状态。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04359v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04359">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04359">AlphaXiv</a></p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04359/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04359/assets/overview.svg" alt="" loading="lazy"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-04359------2"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>输入：</strong> 稀疏历史第一视角图像、起点锚点图像、目标图像</li><li><strong>输出：</strong> 沿途RGB视频、相机轨迹、深度图、目标相对状态</li></ul>
+<ul><li><strong>领域：</strong> 视觉导航</li><li><strong>介绍：</strong> 由少量第一视角图像和目标图生成连贯行进视频与轨迹</li><li><strong>输入：</strong> 稀疏历史第一视角图像、起点锚点图像、目标图像</li><li><strong>输出：</strong> 沿途RGB视频、相机轨迹、深度图、目标相对状态</li></ul>
+<p><strong>核心idea：</strong> 把“往哪走”和“看到什么”放在同一套位置坐标里一起生成，还让预测的路线和画面彼此对得上。</p>
 <p><strong>本文核心动机：</strong> 现有方法常把路线和画面分开生成，或生成后轨迹与视角变化对不上</p>
 <p><strong>本文baseline范式：</strong> 原有技术起点是给定相机轨迹生成视频或先规划路径再生成，路径与视觉分开；本工作与其相对。</p>
 <p><strong>本文核心范式：</strong> 共享扩散Transformer联合生成视觉与相机射线两路表示，用共享时空位置编码按位置交互，辅以深度和目标监督训练。</p>
 <p><strong>本文核心工作：</strong> 提出空间接地世界-动作框架，联合生成相机运动与视觉，并加深度、目标监督和一致性损失</p>
 <p><strong>本文核心贡献：</strong></p>
 <ul><li>相机射线与视觉联合生成</li><li>共享时空位置编码对齐</li><li>目标相对监督与外观鲁棒</li><li>带深度位姿的CARLA数据集</li></ul>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04359/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04359/assets/brief-original.png" alt="展示联合生成视觉与相机射线、深度预测、目标/深度监督及跨视角残差一致性约束的整体架构" loading="lazy"></a><span class="image-caption">展示联合生成视觉与相机射线、深度预测、目标/深度监督及跨视角残差一致性约束的整体架构</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<p><strong>图示说明：</strong> 输入经条件整理后，由共享扩散Transformer联合生成视频与相机射线，再分别解码为RGB、深度、轨迹和目标相对状态。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04359/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04359/assets/brief-original.png" alt="展示联合生成视觉与相机射线、深度预测、目标/深度监督及跨视角残差一致性约束的整体架构" loading="lazy"></a><span class="image-caption">展示联合生成视觉与相机射线、深度预测、目标/深度监督及跨视角残差一致性约束的整体架构</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04359v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04359">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04359">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="diffusionpond-scalable-and-online-reinforcement-learning-for-few-step-diffusion-models"><a href="/daily-papers/papers/arxiv_2612.03900/index.html">DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models</a></h4>
-<p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 扩散生图生视频</li><li><strong>介绍：</strong> 用黑盒奖励在线强化少步扩散生成器，少量采样直接出图、视频或音视频。</li></ul>
-<p><strong>核心idea：</strong> 给生成结果打分，多学高分样子、少学低分样子。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03900/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03900/assets/pipeline.svg" alt="图中展示奖励排序、分布匹配更新等环节，箭头表示数据传递方向。" loading="lazy"></a><span class="image-caption">图中展示奖励排序、分布匹配更新等环节，箭头表示数据传递方向。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03900v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.03900">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03900">AlphaXiv</a></p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03900/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03900/assets/overview.svg" alt="" loading="lazy"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-03900-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>输入：</strong> 文本提示，可带参考图、音频、时长、分辨率等条件；随机初始噪声。</li><li><strong>输出：</strong> 少步前向生成后解码得到的图像、视频或联合音视频文件。</li></ul>
+<ul><li><strong>领域：</strong> 扩散生图生视频</li><li><strong>介绍：</strong> 用黑盒奖励在线强化少步扩散生成器，少量采样直接出图、视频或音视频。</li><li><strong>输入：</strong> 文本提示，可带参考图、音频、时长、分辨率等条件；随机初始噪声。</li><li><strong>输出：</strong> 少步前向生成后解码得到的图像、视频或联合音视频文件。</li></ul>
+<p><strong>核心idea：</strong> 给生成结果打分，多学高分样子、少学低分样子。</p>
 <p><strong>本文核心动机：</strong> 多步强化采样贵，先强化再蒸馏会掉奖励；原有少步法依赖教师或奖励梯度。</p>
 <p><strong>本文baseline范式：</strong> 原有多步强化后再蒸馏到少步生成器的流程，作为对照起点；以及依赖预训练教师或奖励梯度的少步强化方法。</p>
 <p><strong>本文核心范式：</strong> 用演化策略生成多条样本，由黑盒奖励排序成正负分布，再训练打分器把在线与负分布的混合拉向正分布来更新少步生成器。</p>
 <p><strong>本文核心工作：</strong> 仅用黑盒奖励和样本分布匹配，在线强化少步扩散生成器。</p>
 <p><strong>本文核心贡献：</strong></p>
 <ul><li>无教师在线强化</li><li>正负分布匹配</li><li>吸引对比机制</li><li>跨模态大模型验证</li></ul>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03900/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03900/assets/brief-original.svg" alt="黑盒奖励为演化策略的多条样本打分，分成正、负分布；两个打分器分别估计正分布与在线负混合分布的分数，再据此更新生成器。" loading="lazy"></a><span class="image-caption">黑盒奖励为演化策略的多条样本打分，分成正、负分布；两个打分器分别估计正分布与在线负混合分布的分数，再据此更新生成器。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<p><strong>图示说明：</strong> 图中展示奖励排序、分布匹配更新等环节，箭头表示数据传递方向。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03900/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03900/assets/brief-original.svg" alt="黑盒奖励为演化策略的多条样本打分，分成正、负分布；两个打分器分别估计正分布与在线负混合分布的分数，再据此更新生成器。" loading="lazy"></a><span class="image-caption">黑盒奖励为演化策略的多条样本打分，分成正、负分布；两个打分器分别估计正分布与在线负混合分布的分数，再据此更新生成器。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03900v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.03900">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03900">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="driveblox-driving-video-generation-from-code-defined-blocks-world-with-instance-level-memory"><a href="/daily-papers/papers/arxiv_2612.04169/index.html">DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory</a></h4>
-<p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 驾驶视频生成</li><li><strong>介绍：</strong> 以代码定义的积木世界为条件，生成可控驾驶视频</li></ul>
-<p><strong>核心idea：</strong> 把场景拆成可编辑的积木块，每块带身份和位置，按块记住车辆长相，再次出现时不走样</p>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04169/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04169/assets/pipeline.svg" alt="图中展示块世界构建、审计修复、视图渲染、视频扩散采样等环节，箭头表示数据传递方向。" loading="lazy"></a><span class="image-caption">图中展示块世界构建、审计修复、视图渲染、视频扩散采样等环节，箭头表示数据传递方向。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04169v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04169">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04169">AlphaXiv</a></p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04169/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04169/assets/overview.svg" alt="" loading="lazy"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-04169-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>输入：</strong> 单图/视频或代码积木世界、编辑指令、实例与自车轨迹、文本提示、可选真实首帧</li><li><strong>输出：</strong> 照片级驾驶长视频</li></ul>
+<ul><li><strong>领域：</strong> 驾驶视频生成</li><li><strong>介绍：</strong> 以代码定义的积木世界为条件，生成可控驾驶视频</li><li><strong>输入：</strong> 单图/视频或代码积木世界、编辑指令、实例与自车轨迹、文本提示、可选真实首帧</li><li><strong>输出：</strong> 照片级驾驶长视频</li></ul>
+<p><strong>核心idea：</strong> 把场景拆成可编辑的积木块，每块带身份和位置，按块记住车辆长相，再次出现时不走样</p>
 <p><strong>本文核心动机：</strong> 现有方法只控交通参与者和道路布局，静态世界与自车运动约束不足，帧级记忆也分不清实例</p>
 <p><strong>本文baseline范式：</strong> 现有驾驶生成器仅以交通参与者和道路布局为条件，并用帧级KV缓存做跨片段记忆</p>
 <p><strong>本文核心范式：</strong> 闭环智能体把观测转成积木世界并渲染为条件，扩散模型按片段自回归生成，同时按实例缓存并取回token</p>
 <p><strong>本文核心工作：</strong> 提出积木世界条件扩散模型与实例级KV缓存，构建real-to-sim-to-real系统</p>
 <p><strong>本文核心贡献：</strong></p>
 <ul><li>代码定义积木世界表示</li><li>积木世界条件视频扩散</li><li>实例级KV缓存记忆</li><li>真实到仿真再回真实系统</li></ul>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04169/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04169/assets/brief-original.png" alt="展示从驾驶视频或图像构建可编辑积木世界、用其渲染条件控制视频生成，以及按实例记忆让重现物体保持一致并大幅降低开销。" loading="lazy"></a><span class="image-caption">展示从驾驶视频或图像构建可编辑积木世界、用其渲染条件控制视频生成，以及按实例记忆让重现物体保持一致并大幅降低开销。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
+<p><strong>图示说明：</strong> 图中展示块世界构建、审计修复、视图渲染、视频扩散采样等环节，箭头表示数据传递方向。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04169/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04169/assets/brief-original.png" alt="展示从驾驶视频或图像构建可编辑积木世界、用其渲染条件控制视频生成，以及按实例记忆让重现物体保持一致并大幅降低开销。" loading="lazy"></a><span class="image-caption">展示从驾驶视频或图像构建可编辑积木世界、用其渲染条件控制视频生成，以及按实例记忆让重现物体保持一致并大幅降低开销。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04169v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04169">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04169">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
   </div>
   <script>/*!
   * PhotoSwipe 5.4.4 - https://photoswipe.com
