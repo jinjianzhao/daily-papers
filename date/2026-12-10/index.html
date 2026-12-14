@@ -555,6 +555,12 @@ div.pswp__img--placeholder,
     .academic-main h4 + p + p,
     .academic-main h5 + p,
     .academic-main h5 + p + p { font-size: 16px; }
+    /* Keep heading text/anchors for navigation; the visible title is in the SVG. */
+    .academic-main [data-title-in-image] {
+      height: 0; overflow: hidden; margin: 0; padding: 0; border: 0;
+      line-height: 0; font-size: 0; scroll-margin-top: 24px;
+    }
+    .academic-main img[src$="/overview.svg"] { width: 100%; height: auto; }
 </style>
 </head>
 <body>
@@ -574,8 +580,8 @@ div.pswp__img--placeholder,
 <blockquote>重点汇报 <strong>5 篇</strong>。</blockquote>
 <h2 id="重点汇报">重点汇报</h2>
 <h3 id="3d">3D</h3>
-<h4 id="freeground-unifying-3d-free-space-and-object-grounding-with-gaussian-mixture-models"><a href="/daily-papers/papers/arxiv_2612.14271/index.html">FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14271/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14271/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<h4 id="freeground-unifying-3d-free-space-and-object-grounding-with-gaussian-mixture-models" data-title-in-image="true">FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14271/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14271/assets/overview.svg" alt="" loading="lazy" width="2614" height="1204"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-14271-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 三维空间定位</li><li><strong>介绍：</strong> 看多张照片，根据文字描述，在三维空间中定位物体、表面或空区域</li><li><strong>输入：</strong> 多视图RGB图像、自然语言查询，以及可选的参考视角</li><li><strong>输出：</strong> 连续3D高斯混合密度；可读出文本、3D框/区域或2D点</li></ul>
 <p><strong>核心idea：</strong> 把查询对应的三维位置表示成空间中的浓淡分布，而不是一个框，所以能表达空地、表面和多个可能位置</p>
@@ -588,10 +594,11 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 多视图RGB经语义编码和几何基模提取特征，门控融合后由MLLM主干读取查询并生成grounding token，解码器以patch射线和深度分箱产生每视图带权高斯，经几何汇总得到统一坐标的高斯混合密度，再由密度读取输出框或点。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14271/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14271/assets/brief-original.svg" alt="多视图图像和几何特征经门控融合进入语言模型，输出文本和定位标记，解码器以深度为锚生成高斯权重，形成场景密度。" loading="lazy"></a><span class="image-caption">多视图图像和几何特征经门控融合进入语言模型，输出文本和定位标记，解码器以深度为锚生成高斯权重，形成场景密度。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.14271v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.14271">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.14271">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.14271v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.14271">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.14271">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.14271/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h3 id="视频">视频</h3>
-<h4 id="exploring-visual-representations-for-world-action-models"><a href="/daily-papers/papers/arxiv_2612.12528/index.html">Exploring Visual Representations for World-Action Models</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.12528/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.12528/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<h4 id="exploring-visual-representations-for-world-action-models" data-title-in-image="true">Exploring Visual Representations for World-Action Models</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.12528/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.12528/assets/overview.svg" alt="" loading="lazy" width="2600" height="977"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-12528-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 机器人世界模型</li><li><strong>介绍：</strong> 为世界-动作模型选择视觉状态表征，并据此预测场景演变和动作</li><li><strong>输入：</strong> 机器人当前图像、语言指令和本体状态；训练时另需动作与未来帧数据。</li><li><strong>输出：</strong> 未来状态表示与动作块，机器人执行动作</li></ul>
 <p><strong>核心idea：</strong> 比较多种看图方式，发现关注物体和动作、少记背景细节，能让机器人更适应新场景。</p>
@@ -604,9 +611,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 相机帧、指令与本体合成统一输入，经冻结主编码器得到当前状态；世界Transformer预测未来世界特征，并结合第二空间预测作条件；动作专家去噪生成动作块，机器人执行后把新图像与本体状态送回循环。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.12528/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.12528/assets/brief-original.svg" alt="每种表示潜变量都比两个重建潜变量更常成功，域外尤甚。左：AgiBot 预训练动作损失随训练计算量的变化（不含冻结编码器）；空心圆标记某一空间在 40k 步达到 Wan VAE 损失的位置（×）。右：RoboTwin 在干净（C2C）与随机化（C2R）场景中的成功率（%），以及 LIBERO-Plus 成功率（%）。" loading="lazy"></a><span class="image-caption">每种表示潜变量都比两个重建潜变量更常成功，域外尤甚。左：AgiBot 预训练动作损失随训练计算量的变化（不含冻结编码器）；空心圆标记某一空间在 40k 步达到 Wan VAE 损失的位置（×）。右：RoboTwin 在干净（C2C）与随机化（C2R）场景中的成功率（%），以及 LIBERO-Plus 成功率（%）。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.12528v2">arXiv</a> · <a href="https://huggingface.co/papers/2612.12528">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.12528">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="kairos3-2-steerability-centric-scaling-of-world-action-pretraining-for-reliable-embodied-agents"><a href="/daily-papers/papers/arxiv_2612.00978/index.html">Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.00978/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.00978/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.12528v2">arXiv</a> · <a href="https://huggingface.co/papers/2612.12528">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.12528">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.12528/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="kairos3-2-steerability-centric-scaling-of-world-action-pretraining-for-reliable-embodied-agents" data-title-in-image="true">Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.00978/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.00978/assets/overview.svg" alt="" loading="lazy" width="2785" height="1080"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-00978-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 具身智能</li><li><strong>介绍：</strong> 按多粒度指令，用观测和状态输出机器人可执行动作。</li><li><strong>输入：</strong> 当前指令及可选演示、机器人观测、历史视频和机器人状态</li><li><strong>输出：</strong> 可直接执行的动作块</li></ul>
 <p><strong>核心idea：</strong> 让模型真正听懂当前指令，并能在不同身体上执行动作。</p>
@@ -619,9 +627,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 指令与观测先经VLM和状态编码形成条件，Video DiT一次前向缓存未来特征；动作DiT联合去噪潜在与真实动作，输出动作块；可选世界模型预测候选视觉结果并择优，再将动作前缀映射到目标本体执行，新观测与状态回写。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.00978/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.00978/assets/brief-original.png" alt="Kairos 3.2 数据管线概览：数据收集、视频质量筛选、指令树构建与标注、latent-action 提取、HandMesh 重建和机器人动作过滤。指令树面板展示一个演示在三个时间深度上的情况。指令树构建后，latent-action 提取和 HandMesh 重建并行运行；动作过滤检查机器人 episode。筛选分数、树高度、latent 值和关节轨迹均为示意。" loading="lazy"></a><span class="image-caption">Kairos 3.2 数据管线概览：数据收集、视频质量筛选、指令树构建与标注、latent-action 提取、HandMesh 重建和机器人动作过滤。指令树面板展示一个演示在三个时间深度上的情况。指令树构建后，latent-action 提取和 HandMesh 重建并行运行；动作过滤检查机器人 episode。筛选分数、树高度、latent 值和关节轨迹均为示意。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.00978v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.00978">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.00978">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="program2video-visual-programs-as-a-unified-vocabulary-for-controllable-video-generation"><a href="/daily-papers/papers/arxiv_2612.13678/index.html">Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13678/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13678/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.00978v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.00978">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.00978">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.00978/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="program2video-visual-programs-as-a-unified-vocabulary-for-controllable-video-generation" data-title-in-image="true">Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13678/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13678/assets/overview.svg" alt="" loading="lazy" width="2600" height="1106"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-13678-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 可控视频生成</li><li><strong>介绍：</strong> 按文字要求编写程序，生成可精确控制时空的视频。</li><li><strong>输入：</strong> 自然语言请求、可选起始图或待编辑源视频；由用户或LLM智能体编写并修订DSL视觉程序。</li><li><strong>输出：</strong> 控制视频和编译器报告，最终生成或编辑后的视频。</li></ul>
 <p><strong>核心idea：</strong> 把想要的运动写成简单程序，先看预览再动手改，最后按计划生成画面。</p>
@@ -634,9 +643,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 文字请求经LLM智能体写成视觉程序，编译器解算运动、物理与相机投影，输出关键帧和报告；光栅化器按身份色与深度画成控制视频，连同颜色绑定文本和可选起始图送入视频生成器，输出符合控制几何与时序的视频。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13678/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13678/assets/brief-original.png" alt="Program2Video 概览。推理（上）：LLM agent 根据文本 prompt 用我们的 DSL 编写视觉程序，编译器将其展开为关键帧，光栅化器将其绘制为控制视频。agent 根据该预览和编译器报告修订程序，用户也可手动编辑。视频扩散模型根据控制视频和以颜色命名各实体的 prompt 生成输出视频。训练（下）：从运动图形模板中精确提取的关键帧以相同方式光栅化，LoRA 学习将控制视频和 prompt 映射到渲染后的模板。" loading="lazy"></a><span class="image-caption">Program2Video 概览。推理（上）：LLM agent 根据文本 prompt 用我们的 DSL 编写视觉程序，编译器将其展开为关键帧，光栅化器将其绘制为控制视频。agent 根据该预览和编译器报告修订程序，用户也可手动编辑。视频扩散模型根据控制视频和以颜色命名各实体的 prompt 生成输出视频。训练（下）：从运动图形模板中精确提取的关键帧以相同方式光栅化，LoRA 学习将控制视频和 prompt 映射到渲染后的模板。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.13678v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.13678">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.13678">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="robotdlss-sim-to-real-rendering-from-reference-images"><a href="/daily-papers/papers/arxiv_2612.14021/index.html">RobotDLSS: Sim-to-Real Rendering from Reference Images</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14021/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14021/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.13678v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.13678">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.13678">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.13678/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="robotdlss-sim-to-real-rendering-from-reference-images" data-title-in-image="true">RobotDLSS: Sim-to-Real Rendering from Reference Images</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14021/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14021/assets/overview.svg" alt="" loading="lazy" width="2600" height="1217"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-14021-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 机器人仿真到真实渲染</li><li><strong>介绍：</strong> 用少量真实参考图把仿真画面渲染成像素对齐的逼真视频</li><li><strong>输入：</strong> 任意数量相机的仿真帧，可选深度/法线/实例图与相机参数，目标场景和物体的少量真实参考图</li><li><strong>输出：</strong> 与仿真帧像素对齐、外观跟随参考图的逼真渲染帧或视频</li></ul>
 <p><strong>核心idea：</strong> 把目标场景的几张实拍照片当作外观样张，让模型照着样张给仿真画面换皮，位置和构图保持不变</p>
@@ -649,7 +659,8 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 仿真帧、参考真实图与可选的几何条件分别编码为token，经视图内、跨视图和参考注意力得到各视图融合特征，注入扩散渲染头单步生成各视图真实感帧，历史输出作为anchor token缓存以保持连续稳定</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14021/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14021/assets/brief-original.png" alt="来自多相机的仿真帧与真实参考图被编码为token，经参考接地骨干融合后，由一步渲染头逐视图生成真实感图像，并通过缓存历史输出token保持时序稳定" loading="lazy"></a><span class="image-caption">来自多相机的仿真帧与真实参考图被编码为token，经参考接地骨干融合后，由一步渲染头逐视图生成真实感图像，并通过缓存历史输出token保持时序稳定</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.14021v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.14021">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.14021">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.14021v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.14021">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.14021">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.14021/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
   </div>
   <script>/*!
   * PhotoSwipe 5.4.4 - https://photoswipe.com

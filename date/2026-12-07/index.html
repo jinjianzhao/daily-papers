@@ -555,6 +555,12 @@ div.pswp__img--placeholder,
     .academic-main h4 + p + p,
     .academic-main h5 + p,
     .academic-main h5 + p + p { font-size: 16px; }
+    /* Keep heading text/anchors for navigation; the visible title is in the SVG. */
+    .academic-main [data-title-in-image] {
+      height: 0; overflow: hidden; margin: 0; padding: 0; border: 0;
+      line-height: 0; font-size: 0; scroll-margin-top: 24px;
+    }
+    .academic-main img[src$="/overview.svg"] { width: 100%; height: auto; }
 </style>
 </head>
 <body>
@@ -574,8 +580,8 @@ div.pswp__img--placeholder,
 <blockquote>重点汇报 <strong>11 篇</strong>。</blockquote>
 <h2 id="重点汇报">重点汇报</h2>
 <h3 id="3d">3D</h3>
-<h4 id="blip-3d-fully-open-recipe-and-data-for-unified-text-to-3d-and-image-to-3d-generation"><a href="/daily-papers/papers/arxiv_2612.04855/index.html">BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04855/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04855/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<h4 id="blip-3d-fully-open-recipe-and-data-for-unified-text-to-3d-and-image-to-3d-generation" data-title-in-image="true">BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04855/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04855/assets/overview.svg" alt="" loading="lazy" width="2600" height="1100"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-04855-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 三维资产生成</li><li><strong>介绍：</strong> 用文本、单张图像或无位姿多视图生成带PBR材质的3D网格资产。</li><li><strong>输入：</strong> 文本、单张图像、任意数量无位姿多视图，或已有网格的贴图请求。</li><li><strong>输出：</strong> 带基础色、金属度、粗糙度材质的3D网格资产，或给已有网格贴图。</li></ul>
 <p><strong>核心idea：</strong> 用同一套三维生成流程处理文字和图片，文字管外观语义，图像管形状细节。</p>
@@ -588,9 +594,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 文本、单图或多视图先经统一接口并标记视图来源，Qwen3-VL与DINOv3分别提供语义和密集视觉特征；结构流去噪出稀疏结构，几何流条件于结构出细节，材质流再生成材质，最后解码成网格与PBR贴图。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.04855v1/figures/blip3d_arch_stagewise.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.04855v1/figures/blip3d_arch_stagewise.png" alt="同一条件接口可接收文本、单张图像或多视图，经冻结编码器转成条件特征后，由结构、几何、材质三条流依次去噪，冻结解码器输出带材质的网格资产。" loading="lazy"></a><span class="image-caption">同一条件接口可接收文本、单张图像或多视图，经冻结编码器转成条件特征后，由结构、几何、材质三条流依次去噪，冻结解码器输出带材质的网格资产。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04855v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04855">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04855">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="eventworld-forecasting-future-geometry-from-events-alone"><a href="/daily-papers/papers/arxiv_2612.03691/index.html">EventWorld: Forecasting Future Geometry from Events Alone</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03691/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03691/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04855v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04855">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04855">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.04855/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="eventworld-forecasting-future-geometry-from-events-alone" data-title-in-image="true">EventWorld: Forecasting Future Geometry from Events Alone</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03691/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03691/assets/overview.svg" alt="" loading="lazy" width="2730" height="1409"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-03691-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 事件相机几何预测</li><li><strong>介绍：</strong> 仅用截至当前的事件流，预测指定未来时刻的场景几何</li><li><strong>输入：</strong> 截至当前时刻的过去事件流，以及查询的未来时间长度</li><li><strong>输出：</strong> 该未来时刻的深度、点云与相机位姿</li></ul>
 <p><strong>核心idea：</strong> 事件本身就记录了物体的结构和运动，不靠画面也能推断未来空间形状</p>
@@ -603,9 +610,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 过去事件流按时长切包并转成事件图像与事件张量，分别经冻结的几何编码器和时序编码器得到结构特征H与运动特征E；融合模块用H决定E各投影的混合权重得到融合历史，预测器结合查询时域从纯噪声单次前向输出未来几何状态，冻结解码器结合原始H解出未来深度、点云与相机位姿。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03691/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03691/assets/brief-original.png" alt="EventWorld 概览。两个冻结编码器从过去事件中提取几何状态 H（结构）和时间特征 E（运动），几何引导融合将它们组合为 H~。预测器 Fθ 随后在单次前向传播中预测查询时域 h 的未来几何状态 Z^h，冻结解码器 D\_g 将其与原始 H 一起解码为未来几何。训练以未来事件的几何状态为目标，无需深度或位姿标签。" loading="lazy"></a><span class="image-caption">EventWorld 概览。两个冻结编码器从过去事件中提取几何状态 H（结构）和时间特征 E（运动），几何引导融合将它们组合为 H~。预测器 Fθ 随后在单次前向传播中预测查询时域 h 的未来几何状态 Z^h，冻结解码器 D\_g 将其与原始 H 一起解码为未来几何。训练以未来事件的几何状态为目标，无需深度或位姿标签。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03691v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.03691">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03691">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="learning-decomposed-visibility-for-efficient-active-exploration-of-cluttered-scenes"><a href="/daily-papers/papers/arxiv_2611.36923/index.html">Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.36923/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.36923/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03691v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.03691">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03691">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.03691/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="learning-decomposed-visibility-for-efficient-active-exploration-of-cluttered-scenes" data-title-in-image="true">Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.36923/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.36923/assets/overview.svg" alt="" loading="lazy" width="2600" height="1049"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-36923-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 杂乱场景中主动探索，通过换视角和推动物体重建被遮挡区域</li><li><strong>输入：</strong> 当前部分观测（RGB-D）、已有场景信念、历史可见性图、候选视角/推动集合</li><li><strong>输出：</strong> 逐步选择的视角或推动动作，最终体素占据与语义场景重建</li></ul>
 <p><strong>核心idea：</strong> 把看不清的区域分为换视角可看清和推动后可看清，先选方式再选动作</p>
@@ -618,9 +626,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 部分观测经DiVE产生视角/推动可解图，折算增益选择模式，再分别用视角或推动策略排序候选动作，执行后融合新观测更新场景信念。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.36923/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.36923/assets/brief-original.png" alt="DiVE从当前部分观测预测视角可解与推动可解图，折算为统一增益选择模式，再由对应策略选视角或推动，同时信念图估计器融合新观测和扫掠区更新场景信念。" loading="lazy"></a><span class="image-caption">DiVE从当前部分观测预测视角可解与推动可解图，折算为统一增益选择模式，再由对应策略选视角或推动，同时信念图估计器融合新观测和扫掠区更新场景信念。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.36923v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.36923">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.36923">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="stereovit-stereo-vision-transformer-for-robust-robot-manipulation"><a href="/daily-papers/papers/arxiv_2612.07985/index.html">StereoViT: Stereo Vision Transformer for Robust Robot Manipulation</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07985/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07985/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.36923v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.36923">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.36923">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2611.36923/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="stereovit-stereo-vision-transformer-for-robust-robot-manipulation" data-title-in-image="true">StereoViT: Stereo Vision Transformer for Robust Robot Manipulation</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07985/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07985/assets/overview.svg" alt="" loading="lazy" width="2600" height="1106"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-07985-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 机器人操作</li><li><strong>介绍：</strong> 从双目图像预测视差与立体特征，为机器人抓取和动作策略提供信息。</li><li><strong>输入：</strong> 已校正的左右RGB图像；下游另用相机内参、机器人本体状态和历史观测。</li><li><strong>输出：</strong> 左视图视差图、米制深度图和立体特征；下游可生成抓取位姿或动作块。</li></ul>
 <p><strong>核心idea：</strong> 省去传统代价体和多步细化，一次前向同时得到视差和可复用的立体特征，供机器人操作使用。</p>
@@ -633,10 +642,11 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 校正后的左右RGB经共享ViT编码，跨视图解码输出立体特征F和全分辨率视差；视差换算为深度与点云，交给现成6-DoF抓取检测器；F经池化与轻量卷积适配成观测嵌入，与本体状态一起输入扩散策略生成动作块，由机器人执行。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07985/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07985/assets/brief-original.png" alt="共享ViT编码器分别编码左右视图，Transformer解码器通过窗口、移位窗口和全局注意力关联两个视图，单次前向生成特征F；轻量头从F读取视差，同一F为扩散策略提供条件。" loading="lazy"></a><span class="image-caption">共享ViT编码器分别编码左右视图，Transformer解码器通过窗口、移位窗口和全局注意力关联两个视图，单次前向生成特征F；轻量头从F读取视差，同一F为扩散策略提供条件。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07985v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07985">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07985">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07985v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07985">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07985">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.07985/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h3 id="视频">视频</h3>
-<h4 id="beyond-pixels-grounding-video-world-models-with-state-centric-information"><a href="/daily-papers/papers/arxiv_2612.07837/index.html">Beyond Pixels: Grounding Video World Models with State-Centric Information</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07837/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07837/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<h4 id="beyond-pixels-grounding-video-world-models-with-state-centric-information" data-title-in-image="true">Beyond Pixels: Grounding Video World Models with State-Centric Information</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07837/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07837/assets/overview.svg" alt="" loading="lazy" width="2600" height="1171"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-07837-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 视频世界模型</li><li><strong>介绍：</strong> 由过去视频帧、显式状态与动作预测下一帧和下一状态</li><li><strong>输入：</strong> 过去视频帧、显式物理状态、玩家动作；仅短片段需状态</li><li><strong>输出：</strong> 未来视频帧序列、状态轨迹及隐藏状态不确定性</li></ul>
 <p><strong>核心idea：</strong> 把游戏里可读的状态单独建模，再据此渲染画面，让模型更省、可查、可改</p>
@@ -649,9 +659,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 初始视频经编码为过去帧latent，与初始状态提示和动作序列构成历史上下文；状态转移模型按流匹配预测状态差分得到后续状态轨迹，交神经渲染器按状态条件生成未来帧latent，解码为交互视频；状态轨迹也可交下游控制器。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07837/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07837/assets/brief-original.png" alt="对比直接生成视频、先预测状态再渲染视频，以及从视频反推状态的结构；图中标明空间、时间注意力和动作条件的连接。" loading="lazy"></a><span class="image-caption">对比直接生成视频、先预测状态再渲染视频，以及从视频反推状态的结构；图中标明空间、时间注意力和动作条件的连接。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07837v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07837">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07837">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="codev-taming-video-generation-via-agentic-coding"><a href="/daily-papers/papers/arxiv_2612.07890/index.html">CodeV: Taming Video Generation via Agentic Coding</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07890/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07890/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07837v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07837">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07837">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.07837/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="codev-taming-video-generation-via-agentic-coding" data-title-in-image="true">CodeV: Taming Video Generation via Agentic Coding</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07890/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07890/assets/overview.svg" alt="" loading="lazy" width="3000" height="1060"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-07890-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 可控视频生成</li><li><strong>介绍：</strong> 按文本和可选参考图生成满足动作、相机与跨镜头状态约束的视频。</li><li><strong>输入：</strong> 文本指令；可选视觉参考图。</li><li><strong>输出：</strong> 满足主体、动作、相机及跨镜头状态约束的真实感视频。</li></ul>
 <p><strong>核心idea：</strong> 把文字要求先写成可执行的场景程序，生成可核对的预览视频，再据此渲染成真实画面。</p>
@@ -664,9 +675,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 文本与参考图先经解析和导演形成逐镜头分镜，编舞按动作难度选表示，编码生成程序并由Three.js执行验证；预览视频与元数据经提示对齐后送入渲染器，输出满足约束的最终视频。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07890/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07890/assets/brief-original.svg" alt="左侧展示从文本和参考图经多层智能体生成可执行代码，执行验证后得到预览视频并迭代修正；右侧展示渲染器结合预览视频与对齐提示合成真实感视频，并适应不同细节程度的预览。" loading="lazy"></a><span class="image-caption">左侧展示从文本和参考图经多层智能体生成可执行代码，执行验证后得到预览视频并迭代修正；右侧展示渲染器结合预览视频与对齐提示合成真实感视频，并适应不同细节程度的预览。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07890v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07890">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07890">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="denoising-predictive-coding-end-to-end-generative-world-models"><a href="/daily-papers/papers/arxiv_2612.07941/index.html">Denoising Predictive Coding: End-to-End Generative World Models</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07941/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07941/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07890v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07890">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07890">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.07890/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="denoising-predictive-coding-end-to-end-generative-world-models" data-title-in-image="true">Denoising Predictive Coding: End-to-End Generative World Models</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07941/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07941/assets/overview.svg" alt="" loading="lazy" width="2600" height="1188"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-07941-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 机器人世界模型</li><li><strong>介绍：</strong> 用历史视频、指令和可选动作预测环境未来演化并规划动作</li><li><strong>输入：</strong> 历史多视角图像、语言指令与本体感知、可选动作；WAM可加目标图像</li><li><strong>输出：</strong> 未来若干帧的潜表示样本；WAM版还输出动作块</li></ul>
 <p><strong>核心idea：</strong> 让“过去能否猜准未来”决定怎么看画面，避免未来画面因变模糊而变得更易预测</p>
@@ -679,9 +691,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 多视角图像与指令经编码器得到历史干净latent，采样候选动作和初始噪声组成含噪未来块，MoT去噪器联合去噪出未来latent与动作块，按目标latent距离评分选动作，执行后回写新观测滚动重规划</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07941/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07941/assets/brief-original.svg" alt="统一框架的三种情形。每种情形我们画出一个含噪块；更早的干净块（式 2）在存在干净 actions 时也包含它们。K 是我们评估设置的 chunk 长度，不是该情形定义的一部分。" loading="lazy"></a><span class="image-caption">统一框架的三种情形。每种情形我们画出一个含噪块；更早的干净块（式 2）在存在干净 actions 时也包含它们。K 是我们评估设置的 chunk 长度，不是该情形定义的一部分。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07941v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07941">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07941">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="gigaworld-policy-0-6-learning-dexterous-manipulation-from-human-videos"><a href="/daily-papers/papers/arxiv_2611.40739/index.html">GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40739/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40739/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07941v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07941">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07941">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.07941/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="gigaworld-policy-0-6-learning-dexterous-manipulation-from-human-videos" data-title-in-image="true">GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40739/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40739/assets/overview.svg" alt="" loading="lazy" width="2600" height="1322"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-40739-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 灵巧操作</li><li><strong>介绍：</strong> 依据语言指令、多视角观测与状态生成机械臂和灵巧手的动作块。</li><li><strong>输入：</strong> 语言指令、头部和双腕三视角当前图像、机器人统一状态、执行速度条件</li><li><strong>输出：</strong> 统一动作空间中固定长度的手臂与灵巧手动作块</li></ul>
 <p><strong>核心idea：</strong> 把人的手臂和手指动作换算成机器人能执行的动作，用人类视频教机器人干活。</p>
@@ -694,9 +707,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 语言、三视角观测、本体状态和速度条件经编码后输入动作专家生成动作块；自适应模式下多个候选动作块按任务上下文选速，再由控制器驱动机器人执行。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2611.40739v1/Overview-data.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2611.40739v1/Overview-data.png" alt="预训练数据来源及规模：第一人称人类演示、真实机器人演示与仿真轨迹，时长分别为7830.80、346.40和76.91小时，覆盖多样任务、环境和机器人本体。" loading="lazy"></a><span class="image-caption">预训练数据来源及规模：第一人称人类演示、真实机器人演示与仿真轨迹，时长分别为7830.80、346.40和76.91小时，覆盖多样任务、环境和机器人本体。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.40739v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.40739">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.40739">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="interplay-bridging-physical-simulation-and-flexible-video-generation"><a href="/daily-papers/papers/arxiv_2612.05419/index.html">InterPlay: Bridging Physical Simulation and Flexible Video Generation</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05419/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05419/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.40739v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.40739">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.40739">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2611.40739/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="interplay-bridging-physical-simulation-and-flexible-video-generation" data-title-in-image="true">InterPlay: Bridging Physical Simulation and Flexible Video Generation</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05419/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05419/assets/overview.svg" alt="" loading="lazy" width="2934" height="1087"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-05419-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 由一张图像和一条事件提示生成物理更合理的视频</li><li><strong>输入：</strong> 一张图像、一段描述事件触发的文本提示</li><li><strong>输出：</strong> 一段物理上更可信的视频</li></ul>
 <p><strong>核心idea：</strong> 交给物理模拟器算它擅长的对象运动，再由视频模型补齐人手、烟尘、光影等其余内容</p>
@@ -709,9 +723,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 输入图像与文本提示先交给VLM规划，选出要模拟的对象并确定材质、力和推断物体，产出场景计划与增强提示；重建工具分割对象、补背景、做三维重建和米制深度，形成可模拟场景；物理模拟器按输入相机渲染出控制视频；智能体检查重建与模拟结果，接受或修正计划；最后冻结视频模型先跟随控制视频固定被模拟对象的运动，再锚定输入图像保持外观，其余内容自由生成，输出最终视频。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05419/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05419/assets/brief-original.png" alt="展示InterPlay流程：输入图像与提示先由VLM智能体规划要模拟的对象、材质、力并写增强提示，经重建和物理模拟得到控制视频，智能体检查修正后由冻结视频模型分两阶段生成最终视频。" loading="lazy"></a><span class="image-caption">展示InterPlay流程：输入图像与提示先由VLM智能体规划要模拟的对象、材质、力并写增强提示，经重建和物理模拟得到控制视频，智能体检查修正后由冻结视频模型分两阶段生成最终视频。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05419v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05419">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05419">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="pok-eworld-training-video-world-models-for-an-hours-long-role-playing-game"><a href="/daily-papers/papers/arxiv_2612.07628/index.html">Pok\\&#x27;eWorld: Training Video World Models for an Hours-Long Role-Playing Game</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07628/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07628/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05419v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05419">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05419">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.05419/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="pok-eworld-training-video-world-models-for-an-hours-long-role-playing-game" data-title-in-image="true">Pok\\&#x27;eWorld: Training Video World Models for an Hours-Long Role-Playing Game</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07628/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07628/assets/overview.svg" alt="" loading="lazy" width="2600" height="943"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-07628-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 游戏视频生成</li><li><strong>介绍：</strong> 按键生成《宝可梦绿宝石》下一屏并保持长历史一致</li><li><strong>输入：</strong> 起点前录制的画面与按键、闭环中每步新按键</li><li><strong>输出：</strong> 起点到终点的生成画面序列</li></ul>
 <p><strong>核心idea：</strong> 让模型在连续游玩中真正记住过去的选择，并据此决定剧情该不该触发</p>
@@ -724,9 +739,10 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 历史帧与按键输入循环世界模型建立初始记忆状态；每步结合当前按键与记忆状态生成下一潜帧，解码为屏幕画面；该画面回作下一步观测形成闭环，最终按测试规则判分。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07628/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07628/assets/brief-original.png" alt="对比普通片段训练、跨片段保留状态的训练，以及同一位置在不同历史下生成不同结果的配对训练。" loading="lazy"></a><span class="image-caption">对比普通片段训练、跨片段保留状态的训练，以及同一位置在不同历史下生成不同结果的配对训练。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07628v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07628">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07628">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
-<h4 id="toward-social-world-models-emergent-stories-and-playable-cinematic-worlds"><a href="/daily-papers/papers/arxiv_2611.35062/index.html">Toward Social World Models: Emergent Stories and Playable Cinematic Worlds</a></h4>
-<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.35062/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.35062/assets/overview.svg" alt="" loading="lazy"></a></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07628v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07628">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07628">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.07628/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="toward-social-world-models-emergent-stories-and-playable-cinematic-worlds" data-title-in-image="true">Toward Social World Models: Emergent Stories and Playable Cinematic Worlds</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.35062/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.35062/assets/overview.svg" alt="" loading="lazy" width="2600" height="1430"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-35062-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
 <ul><li><strong>领域：</strong> 多智能体互动叙事</li><li><strong>介绍：</strong> 让虚拟社会长期演化，从事件里找故事，用户可进入并改变走向</li><li><strong>输入：</strong> 故事前提、角色档案与关系、初始世界配置及外观参考图；运行中可接收用户直接控制或语义干预</li><li><strong>输出：</strong> 可观看可参与的电影化故事片段、分支及持续更新的社会历史</li></ul>
 <p><strong>核心idea：</strong> 把为什么行动有意义、场景里实际发生了什么、画面长什么样分开记，用户改动作会影响角色后续</p>
@@ -739,7 +755,8 @@ div.pswp__img--placeholder,
 <p><strong>图示说明：</strong> 图中展示外观条件等环节，箭头表示数据传递方向。</p>
 <p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.35062/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.35062/assets/brief-original.png" alt="系统将持久化社会模拟、叙事发现和可执行世界控制与预训练电影化渲染相连接，用户通过直接控制和语义干预参与，反馈回路把执行结果带回社会模拟以塑造后续事件与故事" loading="lazy"></a><span class="image-caption">系统将持久化社会模拟、叙事发现和可执行世界控制与预训练电影化渲染相连接，用户通过直接控制和语义干预参与，反馈回路把执行结果带回社会模拟以塑造后续事件与故事</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.35062v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.35062">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.35062">AlphaXiv</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.35062v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.35062">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.35062">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2611.35062/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
   </div>
   <script>/*!
   * PhotoSwipe 5.4.4 - https://photoswipe.com
