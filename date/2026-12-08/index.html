@@ -520,28 +520,25 @@ div.pswp__img--placeholder,
     }
 
     h3 { font-size: 20px; }
-    h4 { font-size: 18px; }
+    h4 { font-size: 17px; }
+    h5 { font-size: 18px; }
 
-    .inline-html-entry { margin: 18px 0; padding: 16px 18px 18px; border: 1px solid #d8e2eb; border-left: 3px solid #91abc2; border-radius: 6px; background: #fbfdff; transition: border-color .15s, background .15s; }
-    .inline-html-entry.is-expanded { border-color: #b7c9d9; border-left-color: #1769aa; background: #fff; }
-    .inline-html-summary { margin-top: 0; margin-bottom: 0; }
-    .inline-html-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: 10px; vertical-align: middle; }
-    .inline-html-toggle, .inline-html-standalone, .inline-html-close { display: inline-flex; min-height: 30px; align-items: center; justify-content: center; padding: 5px 10px; border: 1px solid #b9c9d8; border-radius: 6px; background: #fff; color: #37516a; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.35; text-decoration: none; cursor: pointer; }
-    .inline-html-source-link { display: none; }
-    .inline-html-toggle:hover, .inline-html-standalone:hover, .inline-html-close:hover { border-color: #1769aa; color: #1769aa; }
-    .inline-html-toggle:disabled { cursor: wait; opacity: .6; }
-    .inline-html-panel { margin: 18px 0 0; padding-top: 24px; border-top: 1px solid #e2e8f0; }
-    .inline-html-panel[hidden] { display: none; }
-    .inline-html-body h1:first-child { display: none; }
-    .inline-html-status { color: #64748b; font-size: 14px; }
-    .inline-html-error { color: #9f1239; }
-    .inline-html-footer { display: flex; justify-content: flex-end; margin-top: 30px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+
+    .markdown-collapse { margin: 24px 0; border: 1px solid #d8e2eb; border-left: 3px solid #91abc2; border-radius: 8px; background: #fbfdff; overflow: clip; }
+    .markdown-collapse[open] { border-color: #b7c9d9; border-left-color: #1769aa; background: #fff; }
+    .markdown-collapse-summary { padding: 13px 16px; color: #263b4d; font-size: 16px; font-weight: 750; line-height: 1.45; cursor: pointer; }
+    .markdown-collapse-summary:hover { color: #1769aa; background: #f5f9fc; }
+    .markdown-collapse-summary:focus-visible { outline: 3px solid #93c5fd; outline-offset: -3px; }
+    .markdown-collapse-body { padding: 4px 18px 18px; border-top: 1px solid #e2e8f0; }
+    .markdown-collapse-body > :last-child { margin-bottom: 0; }
+    .markdown-collapse-footer { display: flex; justify-content: flex-end; margin-top: 28px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+    .markdown-collapse-close { min-height: 32px; padding: 5px 10px; border: 1px solid #b9c9d8; border-radius: 6px; background: #fff; color: #37516a; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .markdown-collapse-close:hover { border-color: #1769aa; color: #1769aa; }
     @media (max-width: 640px) {
-      .inline-html-entry { padding: 14px 14px 16px; }
-      .inline-html-actions { display: flex; margin: 10px 0 0; }
-      .inline-html-toggle, .inline-html-standalone, .inline-html-close { min-height: 36px; }
+      .markdown-collapse-summary { padding: 13px 14px; }
+      .markdown-collapse-body { padding: 4px 14px 16px; }
+      .markdown-collapse-close { min-height: 36px; }
     }
-
 
 
 
@@ -569,148 +566,300 @@ div.pswp__img--placeholder,
     <aside class="academic-sidebar" id="academic-sidebar" aria-label="文档目录">
       <div class="toc-panel">
         <p class="toc-heading">目录</p>
-        <nav class="toc-nav" id="toc-nav"><a class="toc-link toc-level-1" href="#2026-12-08-论文日报">2026-12-08 · 论文日报</a><a class="toc-link toc-level-2" href="#重点解析">重点解析</a><a class="toc-link toc-level-3" href="#3d">3D</a><a class="toc-link toc-level-4" href="#code2rsi-towards-recursive-self-improvement-for-real-to-sim-code-world-models">Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models</a><a class="toc-link toc-level-4" href="#coresplat-coverage-aware-scaffold-refinement-for-feed-forward-3d-gaussian-splatting">CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting</a><a class="toc-link toc-level-4" href="#loopvim-looped-visual-memory-transformer">LoopViM: Looped Visual Memory Transformer</a><a class="toc-link toc-level-4" href="#regic-reciprocal-geometry-guidance-with-image-layer-coupling-for-physically-stable-single-image-amodal-scene-reconstruction">ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction</a><a class="toc-link toc-level-4" href="#robosimready-can-coding-agents-construct-simulation-from-real-observation-for-robot-interaction">RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?</a><a class="toc-link toc-level-4" href="#synophsis-unified-ophthalmic-image-and-volume-generation-across-modalities-and-dimensions">SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions</a><a class="toc-link toc-level-4" href="#unigaussiangpt-unified-autoregressive-understanding-and-generation-of-composable-3d-gaussian-scenes">UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes</a><a class="toc-link toc-level-4" href="#vibeshaping-visual-physical-3d-scene-reconstruction-from-a-single-image">VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image</a><a class="toc-link toc-level-4" href="#vsurf-feed-forward-visual-surface-learning-with-structured-scene-states">VSurf: Feed-forward Visual Surface Learning with Structured Scene States</a><a class="toc-link toc-level-4" href="#worldbind-explicit-correspondence-makes-4d-composition-easy">WorldBind: Explicit Correspondence Makes 4D Composition Easy</a><a class="toc-link toc-level-3" href="#视频">视频</a><a class="toc-link toc-level-4" href="#aopsi-assisted-on-policy-self-improvement-for-world-action-models">AOPSI: Assisted On-Policy Self-Improvement for World Action Models</a><a class="toc-link toc-level-4" href="#jam-a-joint-embedding-predictive-action-model-for-visual-robot-control">JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control</a><a class="toc-link toc-level-4" href="#lynnreal-omni-2-0-scaling-agentic-multimodal-video-models-with-a-director-llm-for-1080p-film-production-and-world-interaction">LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction</a><a class="toc-link toc-level-4" href="#memcwm-memory-for-revisits-in-code-world-models">MemCWM: Memory for Revisits in Code World Models</a><a class="toc-link toc-level-4" href="#seoul-drive-model-turning-real-world-streets-into-programmable-driving-worlds">Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds</a><a class="toc-link toc-level-4" href="#stepjepa-step-level-joint-embedding-prediction-as-a-paradigm-for-adaptive-latent-reasoning-in-language-models">StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models</a><a class="toc-link toc-level-4" href="#uniwave-unifying-world-as-video-for-embodied-intelligence">UniWAVE: Unifying World as Video for Embodied Intelligence</a><a class="toc-link toc-level-4" href="#vidu-s3-real-time-interaction-editing-and-code-driven-gaming">Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</a><a class="toc-link toc-level-4" href="#worldrender-a-multi-modal-and-multi-fidelity-dataset-for-proxy-conditioned-world-modeling">WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling</a><a class="toc-link toc-level-2" href="#全量论文简报">全量论文简报</a></nav>
+        <nav class="toc-nav" id="toc-nav"><a class="toc-link toc-level-1" href="#2026-12-08-论文日报">2026-12-08 · 论文日报</a><a class="toc-link toc-level-2" href="#重点汇报">重点汇报</a><a class="toc-link toc-level-3" href="#3d">3D</a><a class="toc-link toc-level-4" href="#code2rsi-towards-recursive-self-improvement-for-real-to-sim-code-world-models">Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models</a><a class="toc-link toc-level-4" href="#coresplat-coverage-aware-scaffold-refinement-for-feed-forward-3d-gaussian-splatting">CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting</a><a class="toc-link toc-level-4" href="#loopvim-looped-visual-memory-transformer">LoopViM: Looped Visual Memory Transformer</a><a class="toc-link toc-level-4" href="#regic-reciprocal-geometry-guidance-with-image-layer-coupling-for-physically-stable-single-image-amodal-scene-reconstruction">ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction</a><a class="toc-link toc-level-4" href="#robosimready-can-coding-agents-construct-simulation-from-real-observation-for-robot-interaction">RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?</a><a class="toc-link toc-level-4" href="#synophsis-unified-ophthalmic-image-and-volume-generation-across-modalities-and-dimensions">SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions</a><a class="toc-link toc-level-4" href="#unigaussiangpt-unified-autoregressive-understanding-and-generation-of-composable-3d-gaussian-scenes">UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes</a><a class="toc-link toc-level-4" href="#vibeshaping-visual-physical-3d-scene-reconstruction-from-a-single-image">VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image</a><a class="toc-link toc-level-4" href="#vsurf-feed-forward-visual-surface-learning-with-structured-scene-states">VSurf: Feed-forward Visual Surface Learning with Structured Scene States</a><a class="toc-link toc-level-4" href="#worldbind-explicit-correspondence-makes-4d-composition-easy">WorldBind: Explicit Correspondence Makes 4D Composition Easy</a><a class="toc-link toc-level-3" href="#视频">视频</a><a class="toc-link toc-level-4" href="#aopsi-assisted-on-policy-self-improvement-for-world-action-models">AOPSI: Assisted On-Policy Self-Improvement for World Action Models</a><a class="toc-link toc-level-4" href="#jam-a-joint-embedding-predictive-action-model-for-visual-robot-control">JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control</a><a class="toc-link toc-level-4" href="#lynnreal-omni-2-0-scaling-agentic-multimodal-video-models-with-a-director-llm-for-1080p-film-production-and-world-interaction">LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction</a><a class="toc-link toc-level-4" href="#memcwm-memory-for-revisits-in-code-world-models">MemCWM: Memory for Revisits in Code World Models</a><a class="toc-link toc-level-4" href="#seoul-drive-model-turning-real-world-streets-into-programmable-driving-worlds">Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds</a><a class="toc-link toc-level-4" href="#stepjepa-step-level-joint-embedding-prediction-as-a-paradigm-for-adaptive-latent-reasoning-in-language-models">StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models</a><a class="toc-link toc-level-4" href="#uniwave-unifying-world-as-video-for-embodied-intelligence">UniWAVE: Unifying World as Video for Embodied Intelligence</a><a class="toc-link toc-level-4" href="#vidu-s3-real-time-interaction-editing-and-code-driven-gaming">Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</a><a class="toc-link toc-level-4" href="#worldrender-a-multi-modal-and-multi-fidelity-dataset-for-proxy-conditioned-world-modeling">WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling</a></nav>
       </div>
     </aside>
     <main class="academic-main"><article><div class="markdown-image-gallery"><p><a href="../../index.html">论文阅读首页</a> <a href="../index.html">日报目录</a> <a href="../../week/index.html">周报目录</a> <a href="../../month/index.html">月报目录</a> <a href="../../surveys/index.html">Survey</a> <a href="../../knowledge/index.html">Knowledge</a></p>
 <h1 id="2026-12-08-论文日报">2026-12-08 · 论文日报</h1>
-<blockquote>收录 <strong>76 篇</strong>论文，重点解析 <strong>19 篇</strong>。正文按需展开，或可单独打开。</blockquote>
-<h2 id="重点解析">重点解析</h2>
+<blockquote>重点汇报 <strong>19 篇</strong>。</blockquote>
+<h2 id="重点汇报">重点汇报</h2>
 <h3 id="3d">3D</h3>
-<h4 id="code2rsi-towards-recursive-self-improvement-for-real-to-sim-code-world-models">Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models</h4>
-<p><strong>分类：</strong> 3D；3D reconstruction、3D world model</p>
-<p>提出Code2RSI智能体框架，以执行驱动递归自我改进构建可靠的真实到仿真代码世界模型。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2611.40749/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2611.40749/assets/pipeline.svg" alt="Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models 方法流程图" loading="lazy"></a><span class="image-caption">Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2611.40749v1/pic/workflow/tmp-workflow.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2611.40749v1/pic/workflow/tmp-workflow.png" alt="Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models 原文图" loading="lazy"></a><span class="image-caption">Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models 原文图</span></span></p>
+<h4 id="code2rsi-towards-recursive-self-improvement-for-real-to-sim-code-world-models"><a href="/daily-papers/papers/arxiv_2611.40749/index.html">Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 仿真世界建模</li><li><strong>介绍：</strong> 根据任务描述生成并改进可执行仿真世界程序，验证真实可靠性</li></ul>
+<p><strong>核心idea：</strong> 让AI构建模拟世界时，把失败经验存成可复用技能，下次构建更可靠</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40749/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40749/assets/pipeline.svg" alt="任务x与harness生成世界程序，执行得到观察，验证反馈驱动修订；外层循环保留可复用harness更新" loading="lazy"></a><span class="image-caption">任务x与harness生成世界程序，执行得到观察，验证反馈驱动修订；外层循环保留可复用harness更新</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.40749v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.40749">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.40749">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2611.40749/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="coresplat-coverage-aware-scaffold-refinement-for-feed-forward-3d-gaussian-splatting">CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting</h4>
-<p><strong>分类：</strong> 3D；3D reconstruction</p>
-<p>提出CoReSplat，用覆盖感知脚手架细化提升前馈3D高斯溅射的多视图重建质量。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.05662/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.05662/assets/pipeline.svg" alt="CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting 方法流程图" loading="lazy"></a><span class="image-caption">CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.05662v1/pipeline_fig.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.05662v1/pipeline_fig.png" alt="CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting 原文图" loading="lazy"></a><span class="image-caption">CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2611-40749-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 任务描述，含参考视频/帧、重建要求、目标/场景或文本/游戏任务</li><li><strong>输出：</strong> 可执行世界程序、运行观察、验证反馈及最终模拟结果与诊断</li></ul>
+<p><strong>本文核心动机：</strong> 现有生成世界常视觉合理但物理交互不忠实，难以可靠用于真实到仿真</p>
+<p><strong>本文baseline范式：</strong> 对照流程为仅使用任务harness、不做递归自我改进的固定流程</p>
+<p><strong>本文核心范式：</strong> 任务专用harness连接编码代理与执行验证，内循环修订当前程序，外循环更新可复用技能与harness</p>
+<p><strong>本文核心工作：</strong> 提出Code2RSI框架，用任务专用harness区分即时修复和可复用技能更新，并在多类任务验证</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>提出Code2RSI智能体框架</li><li>执行驱动递归自我改进</li><li>在多个场景验证有效性</li><li>扩展到文本与游戏构建</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40749/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40749/assets/brief-original.png" alt="任务特定harness连接编码代理与执行、观察、验证；内循环修复当前世界程序，外循环更新可复用技能和harness例程" loading="lazy"></a><span class="image-caption">任务特定harness连接编码代理与执行、观察、验证；内循环修复当前世界程序，外循环更新可复用技能和harness例程</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="coresplat-coverage-aware-scaffold-refinement-for-feed-forward-3d-gaussian-splatting"><a href="/daily-papers/papers/arxiv_2612.05662/index.html">CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 用少量照片重建3D场景，可渲染新视角</li></ul>
+<p><strong>核心idea：</strong> 挑重建点时照顾各个拍照角度，使各照片都覆盖到，再结合相机位置融合多图信息</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05662/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05662/assets/pipeline.svg" alt="多视图图像经几何主干得到深度和特征；反投影成候选点，按跨视图角度间隔选锚点；几何解码器细化高斯位置等属性；中心均值更新参考，外观解码器在新参考处检索并预测颜色和不透明度；合并成高斯集合，按目标相机渲染出新视角图像。" loading="lazy"></a><span class="image-caption">多视图图像经几何主干得到深度和特征；反投影成候选点，按跨视图角度间隔选锚点；几何解码器细化高斯位置等属性；中心均值更新参考，外观解码器在新参考处检索并预测颜色和不透明度；合并成高斯集合，按目标相机渲染出新视角图像。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05662v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05662">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05662">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.05662/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="loopvim-looped-visual-memory-transformer">LoopViM: Looped Visual Memory Transformer</h4>
-<p><strong>分类：</strong> 3D；3D reconstruction</p>
-<p>提出LoopViM，用紧凑工作记忆高效完成多视图三维重建中的循环视觉推理。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.11715/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.11715/assets/pipeline.svg" alt="LoopViM: Looped Visual Memory Transformer 方法流程图" loading="lazy"></a><span class="image-caption">LoopViM: Looped Visual Memory Transformer 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.11715v2/figures/qualitative_teaser_web.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.11715v2/figures/qualitative_teaser_web.png" alt="LoopViM: Looped Visual Memory Transformer 原文图" loading="lazy"></a><span class="image-caption">LoopViM: Looped Visual Memory Transformer 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-05662-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 少量多视图图像（有姿态时含相机内外参）</li><li><strong>输出：</strong> 固定预算的3D高斯场景，可渲染新视角图像</li></ul>
+<p><strong>本文核心动机：</strong> 现有方法分配重建点时覆盖不均，导致细节缺失，需按视角均匀布点来提升质量</p>
+<p><strong>本文baseline范式：</strong> 现有方法按欧氏间距或图像熵分配查询，再聚合图像特征生成高斯</p>
+<p><strong>本文核心范式：</strong> 图像经几何主干得深度特征，按角度覆盖选锚点，几何解码细化位置，外观解码在新位置检索颜色，最终渲染新视角</p>
+<p><strong>本文核心工作：</strong> 设计角度覆盖采样与场景射线注意力，联合细化高斯位置和外观检索</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>角度覆盖采样均匀分配查询</li><li>场景-射线注意力编码几何关系</li><li>间距缩放偏移并更新外观参考</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05662/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05662/assets/brief-original.png" alt="冻结的几何主干预测深度和图像特征；角度覆盖采样从候选点云选初始锚点；几何查询细化高斯中心、尺度和旋转；外观查询在更新后的参考处检索证据，预测颜色和不透明度；两阶段使用场景-射线注意力编码全局位置和相机局部射线方向。" loading="lazy"></a><span class="image-caption">冻结的几何主干预测深度和图像特征；角度覆盖采样从候选点云选初始锚点；几何查询细化高斯中心、尺度和旋转；外观查询在更新后的参考处检索证据，预测颜色和不透明度；两阶段使用场景-射线注意力编码全局位置和相机局部射线方向。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="loopvim-looped-visual-memory-transformer"><a href="/daily-papers/papers/arxiv_2612.11715/index.html">LoopViM: Looped Visual Memory Transformer</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 多视图三维重建</li><li><strong>介绍：</strong> 给定一组多视角RGB图像，重建场景的3D几何与相机位姿。</li></ul>
+<p><strong>核心idea：</strong> 用一小块随迭代更新的工作记忆来汇总和分发各视角信息，细节仍保留在原有特征里，能省计算。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11715/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11715/assets/pipeline.svg" alt="多视图图像经视觉编码器逐图编码成稠密视觉token；局部更新后初始化记忆；循环中由记忆收集并广播证据，迭代R次；最终稠密状态经射线与深度解码器输出每像素射线与深度，再经几何后处理得到点云、深度图与相机轨迹。" loading="lazy"></a><span class="image-caption">多视图图像经视觉编码器逐图编码成稠密视觉token；局部更新后初始化记忆；循环中由记忆收集并广播证据，迭代R次；最终稠密状态经射线与深度解码器输出每像素射线与深度，再经几何后处理得到点云、深度图与相机轨迹。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.11715v2">arXiv</a> · <a href="https://huggingface.co/papers/2612.11715">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.11715">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.11715/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="regic-reciprocal-geometry-guidance-with-image-layer-coupling-for-physically-stable-single-image-amodal-scene-reconstruction">ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction</h4>
-<p><strong>分类：</strong> 3D；3D reconstruction</p>
-<p>提出免训练ReGIC框架，实现单图非模态场景的物理稳定重建。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.07983/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.07983/assets/pipeline.svg" alt="ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction 方法流程图" loading="lazy"></a><span class="image-caption">ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.07983v1/ReGIC_framework_overview.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.07983v1/ReGIC_framework_overview.png" alt="ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction 原文图" loading="lazy"></a><span class="image-caption">ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-11715-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 一组多视图RGB图像</li><li><strong>输出：</strong> 每像素的射线方向和深度值，以及拟合的相机位姿；后处理生成点云与轨迹。</li></ul>
+<p><strong>本文核心动机：</strong> 现有循环方法每步都要在所有图像细节间交换信息，计算量随细节量和步数快速增长，太贵。</p>
+<p><strong>本文baseline范式：</strong> 主要对照流程为DVLT：共享参数的循环Transformer，每轮在所有稠密特征上做全注意力，计算随特征数平方增长。</p>
+<p><strong>本文核心范式：</strong> 图像编码成稠密特征，初始化一小块记忆；每次循环先局部更新，再由记忆收集并广播证据，联合更新后重复R次，最终稠密特征解码为几何。</p>
+<p><strong>本文核心工作：</strong> 提出用紧凑工作记忆引导稠密特征更新的循环框架，并让记忆容量和循环深度可调，用于多视图三维重建。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>提出紧凑工作记忆的循环视觉模型</li><li>记忆容量与循环深度可推理时调节</li><li>单一模型覆盖16种容量深度配置</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11715/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11715/assets/brief-original.png" alt="编码器对每个观测只处理一次；每次循环依次做局部视觉更新、通过记忆收集与广播证据、联合更新视觉和记忆，重复R次；最终只有稠密状态被读出，记忆在第一次局部更新后初始化。" loading="lazy"></a><span class="image-caption">编码器对每个观测只处理一次；每次循环依次做局部视觉更新、通过记忆收集与广播证据、联合更新视觉和记忆，重复R次；最终只有稠密状态被读出，记忆在第一次局部更新后初始化。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="regic-reciprocal-geometry-guidance-with-image-layer-coupling-for-physically-stable-single-image-amodal-scene-reconstruction"><a href="/daily-papers/papers/arxiv_2612.07983/index.html">ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 从单张照片重建被遮挡物体的完整3D形状和背景，并保持物理稳定</li></ul>
+<p><strong>核心idea：</strong> 用物体形状和场景布局互相校正，补全被挡住的物体且不穿帮</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07983/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07983/assets/pipeline.svg" alt="单张RGB与物体掩码经图像分层补全得到同视角图像层；TRIC跨层耦合得到场景点图；H-Rect得到相机一致裁剪；Pixal3D生成物体先验；RGG精炼场景并引导物体再生；最后组装输出可物理模拟的3D场景。" loading="lazy"></a><span class="image-caption">单张RGB与物体掩码经图像分层补全得到同视角图像层；TRIC跨层耦合得到场景点图；H-Rect得到相机一致裁剪；Pixal3D生成物体先验；RGG精炼场景并引导物体再生；最后组装输出可物理模拟的3D场景。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07983v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07983">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07983">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.07983/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="robosimready-can-coding-agents-construct-simulation-from-real-observation-for-robot-interaction">RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?</h4>
-<p><strong>分类：</strong> 3D；3D reconstruction</p>
-<p>提出RoboSimReady基准，评测编码智能体从真实观测构建机器人可用仿真的能力。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.00957/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.00957/assets/pipeline.svg" alt="RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction? 方法流程图" loading="lazy"></a><span class="image-caption">RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction? 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.00957v1/metrics.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.00957v1/metrics.png" alt="RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction? 原文图" loading="lazy"></a><span class="image-caption">RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction? 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-07983-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 一张RGB图像、实例掩码、逐物体移除补全得到的同视角图像层</li><li><strong>输出：</strong> 共享相机坐标下的背景表面与N个完整物体网格，可物理模拟</li></ul>
+<p><strong>本文核心动机：</strong> 独立生成物体再放入场景会穿插或悬空，单目估计遮挡物体也易出错，需相互校正</p>
+<p><strong>本文baseline范式：</strong> 主要对照流程：独立生成物体并做位姿尺度对齐放入场景，以及把单目估计当固定约束。</p>
+<p><strong>本文核心范式：</strong> 冻结预训练模型，物体生成先验精炼场景几何，精炼后的场景再引导物体再生，跨层耦合和相机校正贯穿其中</p>
+<p><strong>本文核心工作：</strong> 提出免训练ReGIC，用互惠几何引导、跨层token路由和单应性取景整合3D生成与单目先验</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>提出互惠几何引导方法</li><li>设计跨层Token路由</li><li>提出单应性取景校正</li><li>免训练整合3D生成与单目先验</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07983/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07983/assets/brief-original.png" alt="系统从输入图像和掩码开始，依次进行图像分层、跨层特征耦合、相机一致取景、物体先验生成与场景精炼，最终输出背景表面和完整物体网格。" loading="lazy"></a><span class="image-caption">系统从输入图像和掩码开始，依次进行图像分层、跨层特征耦合、相机一致取景、物体先验生成与场景精炼，最终输出背景表面和完整物体网格。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="robosimready-can-coding-agents-construct-simulation-from-real-observation-for-robot-interaction"><a href="/daily-papers/papers/arxiv_2612.00957/index.html">RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 机器人仿真评测</li><li><strong>介绍：</strong> 评测编码智能体能否从真实观测构建机器人可交互的仿真资产。</li></ul>
+<p><strong>核心idea：</strong> 把真实房间、物体和演示做成仿真世界，先查能否加载、站稳、调好物性清单，再看机器人能否真用。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.00957/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.00957/assets/pipeline.svg" alt="真实观测与引擎规范交给编码智能体生成初版仿真资产，经沙箱自检和渲染反馈迭代修正后提交，先过就绪检查，再测机器人交互并给出指标与分数。" loading="lazy"></a><span class="image-caption">真实观测与引擎规范交给编码智能体生成初版仿真资产，经沙箱自检和渲染反馈迭代修正后提交，先过就绪检查，再测机器人交互并给出指标与分数。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.00957v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.00957">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.00957">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.00957/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="synophsis-unified-ophthalmic-image-and-volume-generation-across-modalities-and-dimensions">SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions</h4>
-<p><strong>分类：</strong> 3D；3d generation</p>
-<p>提出统一眼科生成模型SynOphsis，联合生成2D图像与3D体数据。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.10113/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.10113/assets/pipeline.svg" alt="SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions 方法流程图" loading="lazy"></a><span class="image-caption">SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.10113v1/fig1_synophsis_ab.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.10113v1/fig1_synophsis_ab.png" alt="SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions 原文图" loading="lazy"></a><span class="image-caption">SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-00957-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 房间漫游视频、物体照片或操作视频、机器人演示记录、目标仿真引擎与输出规范。</li><li><strong>输出：</strong> 能直接被MuJoCo或Isaac Sim加载的仿真资产包；评估给出各赛道通过判定与分数。</li></ul>
+<p><strong>本文核心动机：</strong> 人工搭建高保真仿真耗资大；智能体产出的场景看着像却未必能被机器人使用。</p>
+<p><strong>本文baseline范式：</strong> 现有Real2Sim系统与场景生成基准覆盖部分能力，但缺跨三类任务、两个引擎、经审计的就绪测试协议。</p>
+<p><strong>本文核心范式：</strong> 通用编码智能体读取观测与规范，在沙箱内编写仿真文件并借渲染和自检反复修正，最终资产包交外部评估器做就绪与机器人交互检查。</p>
+<p><strong>本文核心工作：</strong> 作者搭建含三条赛道、两引擎的基准，并设计可执行就绪测试协议与故障对照资产。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>三条Real2Sim评测赛道</li><li>可执行仿真就绪测试协议</li><li>良好资产与故障对照检验</li><li>六智能体超14000次诊断</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.00957/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.00957/assets/brief-original.svg" alt="各智能体在房间、物体和演示回放上从就绪或接触检查走向机器人结果的通过占比流图，条带厚度表示会话比例。" loading="lazy"></a><span class="image-caption">各智能体在房间、物体和演示回放上从就绪或接触检查走向机器人结果的通过占比流图，条带厚度表示会话比例。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="synophsis-unified-ophthalmic-image-and-volume-generation-across-modalities-and-dimensions"><a href="/daily-papers/papers/arxiv_2612.10113/index.html">SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 眼科影像生成</li><li><strong>介绍：</strong> 联合生成眼科2D图像与3D体数据，支持条件补全</li></ul>
+<p><strong>核心idea：</strong> 把眼科照片和立体扫描当成同一串积木，缺哪块补哪块，还能同时补出同一只眼的正面和立体图</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.10113/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.10113/assets/pipeline.svg" alt="流程：给定影像与元数据（B-scan、en-face、文本与设备）作为待补全样本，经冻结VAE编码为2D/3D隐变量，形状专属嵌入将薄厚体积与2D同网格化为联合token序列；在观测掩码下（给定项干净、其余待生成）由3D感知SiT沿序列掩码补全并迭代去噪，补全后的联合token经拆分由3D头与2D头分别输出体积和en-face。" loading="lazy"></a><span class="image-caption">流程：给定影像与元数据（B-scan、en-face、文本与设备）作为待补全样本，经冻结VAE编码为2D/3D隐变量，形状专属嵌入将薄厚体积与2D同网格化为联合token序列；在观测掩码下（给定项干净、其余待生成）由3D感知SiT沿序列掩码补全并迭代去噪，补全后的联合token经拆分由3D头与2D头分别输出体积和en-face。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.10113v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.10113">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.10113">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.10113/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="unigaussiangpt-unified-autoregressive-understanding-and-generation-of-composable-3d-gaussian-scenes">UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes</h4>
-<p><strong>分类：</strong> 3D；3d generation、3d scene generation</p>
-<p>提出UniGaussianGPT，自回归构建3D高斯场景并同步语义理解与生成。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.07585/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.07585/assets/pipeline.svg" alt="UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes 方法流程图" loading="lazy"></a><span class="image-caption">UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.07585v1/figs/teaser_scene.jpg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.07585v1/figs/teaser_scene.jpg" alt="UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes 原文图" loading="lazy"></a><span class="image-caption">UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-10113-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 任意子集的2D眼科图像、OCT/OCTA B-scan或体积、配准en-face图及设备/文本元数据</li><li><strong>输出：</strong> 缺失图像/体积、联合体积+en-face，或跨模态结果</li></ul>
+<p><strong>本文核心动机：</strong> 现有模型一次只处理一种模态或维度，且无法同时生成体数据和对应en-face图</p>
+<p><strong>本文baseline范式：</strong> 对照基线：每类任务单独构建模块的2D/3D潜扩散模型，只能处理单一模态或维度。</p>
+<p><strong>本文核心范式：</strong> 所有模态经冻结VAE编码到潜空间，用形状专属嵌入映射到共享token网格，体积与en-face组成联合序列，由3D感知SiT按掩码迭代去噪补全缺失token。</p>
+<p><strong>本文核心工作：</strong> 构建联合token空间和单一SiT，统一完成2D/3D及配对图像条件生成</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>单模型覆盖11种2D模态和3种体积协议</li><li>联合体积与en-face同一轨迹生成</li><li>掩码补全实现任意子集条件生成</li><li>合成体积增强疾病分类器</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.10113/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.10113/assets/brief-original.png" alt="从一个观测到的 latent slice 进行条件生成。一个伴有黄斑皱褶和视网膜中央静脉阻塞的薄层 OCT volume（Heidelberg Spectralis，7.5 × 8.9 mm，60 个 B-scan）。给定 B-scan #30 至 #32（一个 latent slice，红色），每种方法生成其余部分。接下来两列放大 #26 和 #33，最后一列展示每种方法对应的 infrared 图像。各行按来源分组，Not applicable 标记某方法无法生成的输出。" loading="lazy"></a><span class="image-caption">从一个观测到的 latent slice 进行条件生成。一个伴有黄斑皱褶和视网膜中央静脉阻塞的薄层 OCT volume（Heidelberg Spectralis，7.5 × 8.9 mm，60 个 B-scan）。给定 B-scan #30 至 #32（一个 latent slice，红色），每种方法生成其余部分。接下来两列放大 #26 和 #33，最后一列展示每种方法对应的 infrared 图像。各行按来源分组，Not applicable 标记某方法无法生成的输出。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="unigaussiangpt-unified-autoregressive-understanding-and-generation-of-composable-3d-gaussian-scenes"><a href="/daily-papers/papers/arxiv_2612.07585/index.html">UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 三维场景生成</li><li><strong>介绍：</strong> 从空场景或部分三维高斯场景出发，逐步续写并识别物体类别</li></ul>
+<p><strong>核心idea：</strong> 边搭房间边给每个物体贴标签，把看不见的家具背面也补完整</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07585/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07585/assets/pipeline.svg" alt="空或部分高斯场景经场景tokenizer压缩为位置与特征token前缀，因果Transformer逐个续写新token，并在每个特征token后读出单元类别；完整token序列交给解码器还原高斯属性，每个高斯继承所在单元类别，得到可渲染带类别场景，再按类别与连通性分组做删除、旋转或复制。" loading="lazy"></a><span class="image-caption">空或部分高斯场景经场景tokenizer压缩为位置与特征token前缀，因果Transformer逐个续写新token，并在每个特征token后读出单元类别；完整token序列交给解码器还原高斯属性，每个高斯继承所在单元类别，得到可渲染带类别场景，再按类别与连通性分组做删除、旋转或复制。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07585v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07585">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07585">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.07585/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="vibeshaping-visual-physical-3d-scene-reconstruction-from-a-single-image">VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image</h4>
-<p><strong>分类：</strong> 3D；3D reconstruction</p>
-<p>提出一种单图三维场景重建框架，兼顾视觉保真与物理合理性。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.11034/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.11034/assets/pipeline.svg" alt="VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image 方法流程图" loading="lazy"></a><span class="image-caption">VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.11034v1/pipeline_v4.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.11034v1/pipeline_v4.png" alt="VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image 原文图" loading="lazy"></a><span class="image-caption">VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-07585-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 空场景、已有或部分3D高斯场景，及其位置与特征token前缀</li><li><strong>输出：</strong> 可渲染、可组合、带物体类别标签的3D高斯场景</li></ul>
+<p><strong>本文核心动机：</strong> 现有自回归方法生成的场景没有语义，且被遮挡表面会空洞化</p>
+<p><strong>本文baseline范式：</strong> 原有自回归高斯生成器GaussianGPT是主要对照流程，只输出无语义、被遮挡处易空洞的可渲染高斯场景</p>
+<p><strong>本文核心范式：</strong> 因果Transformer逐个续写位置与特征token，每个特征token后由共享状态读出类别，tokenizer解码器还原为带类别高斯</p>
+<p><strong>本文核心工作：</strong> 把类别读出放进生成状态，并用完整部件和三维属性监督训练tokenizer</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>生成状态逐单元同步识别类别</li><li>无需额外标签token的语义读出</li><li>完整部件目标保留遮挡表面</li><li>场景可按类别拆分和编辑</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07585/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07585/assets/brief-original.png" alt="因果Transformer对位置token和特征token建模，每个特征token之后的状态同时判断场景如何继续和该单元包含什么；完整资产与空房间提供场景目标，tokenizer用三维属性损失补充重建损失，以保留被遮挡内容。" loading="lazy"></a><span class="image-caption">因果Transformer对位置token和特征token建模，每个特征token之后的状态同时判断场景如何继续和该单元包含什么；完整资产与空房间提供场景目标，tokenizer用三维属性损失补充重建损失，以保留被遮挡内容。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="vibeshaping-visual-physical-3d-scene-reconstruction-from-a-single-image"><a href="/daily-papers/papers/arxiv_2612.11034/index.html">VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 单图三维重建</li><li><strong>介绍：</strong> 从单张图片重建可分解、无穿透、受重力支撑的3D场景。</li></ul>
+<p><strong>核心idea：</strong> 先把支撑物放好，再按画面和接触位置调整每个物体的形状，避免悬空和互相穿透。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11034/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11034/assets/pipeline.svg" alt="单张RGB图像经基础模型得到掩码、深度、粗几何与初始布局；因果场景锚定用VLM推断支撑依赖并拓扑排序；粗形状细化优化位姿、尺度与支撑锚定，细形状细化用局部变形削减碰撞；对齐再生成在约束区域引导去噪修复表面；可微网格沉降经碰撞投影与仿真步输出物理稳定的可仿真网格。" loading="lazy"></a><span class="image-caption">单张RGB图像经基础模型得到掩码、深度、粗几何与初始布局；因果场景锚定用VLM推断支撑依赖并拓扑排序；粗形状细化优化位姿、尺度与支撑锚定，细形状细化用局部变形削减碰撞；对齐再生成在约束区域引导去噪修复表面；可微网格沉降经碰撞投影与仿真步输出物理稳定的可仿真网格。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.11034v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.11034">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.11034">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.11034/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="vsurf-feed-forward-visual-surface-learning-with-structured-scene-states">VSurf: Feed-forward Visual Surface Learning with Structured Scene States</h4>
-<p><strong>分类：</strong> 3D；3D reconstruction</p>
-<p>提出VSurf，利用结构化场景状态从无位姿多视图图像前馈重建连贯三维表面。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.10398/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.10398/assets/pipeline.svg" alt="VSurf: Feed-forward Visual Surface Learning with Structured Scene States 方法流程图" loading="lazy"></a><span class="image-caption">VSurf: Feed-forward Visual Surface Learning with Structured Scene States 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.10398v1/framework.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.10398v1/framework.png" alt="VSurf: Feed-forward Visual Surface Learning with Structured Scene States 原文图" loading="lazy"></a><span class="image-caption">VSurf: Feed-forward Visual Surface Learning with Structured Scene States 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-11034-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 单张RGB图像</li><li><strong>输出：</strong> 对象可分解的3D场景：背景、各对象网格/位姿，无穿透且可直接物理仿真。</li></ul>
+<p><strong>本文核心动机：</strong> 现有方法偏视觉对齐会导致穿透，偏物理修正会扭曲外观。</p>
+<p><strong>本文baseline范式：</strong> 现有方法（对照）：先独立生成物体，再匹配2D观测或事后物理修正，常造成穿透或外观漂移。</p>
+<p><strong>本文核心范式：</strong> 按支撑依赖顺序逐对象插入：先粗调位姿/尺度贴合支撑面，再细调消除碰撞，用生成先验修复表面，最后物理沉降。</p>
+<p><strong>本文核心工作：</strong> 提出四模块流程：因果锚定、由粗到细塑形、对齐再生成、可微网格沉降。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>因果场景锚定支撑关系</li><li>由粗到细形状细化消除碰撞</li><li>对齐再生成修复变形表面</li><li>可微网格沉降保证仿真稳定</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11034/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11034/assets/brief-original.png" alt="流程从单张RGB图像开始，先提取分割、深度和粗几何，再依次进行因果场景锚定、由粗到细形状细化、视觉-物理对齐再生成和可微网格沉降，最终输出可仿真3D场景。" loading="lazy"></a><span class="image-caption">流程从单张RGB图像开始，先提取分割、深度和粗几何，再依次进行因果场景锚定、由粗到细形状细化、视觉-物理对齐再生成和可微网格沉降，最终输出可仿真3D场景。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="vsurf-feed-forward-visual-surface-learning-with-structured-scene-states"><a href="/daily-papers/papers/arxiv_2612.10398/index.html">VSurf: Feed-forward Visual Surface Learning with Structured Scene States</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 三维表面重建</li><li><strong>介绍：</strong> 从无位姿多视图图像前馈重建连贯三维表面</li></ul>
+<p><strong>核心idea：</strong> 把各视角的零散几何整理成按空间排好的记录，再逐块细化出完整表面</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.10398/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.10398/assets/pipeline.svg" alt="无位姿多视图图像先由冻结前端得到点图与上下文，收缩体素化与稀疏点编码生成体素特征；体素Transformer交替全局自注意力与到上下文的交叉注意力，交叉注意力用三维几何先验定位；占用剪枝筛除无表面体素得到结构化场景状态，表面解码器逐步上采样并预测偏移、法线和颜色，逆收缩回原坐标输出彩色点云。" loading="lazy"></a><span class="image-caption">无位姿多视图图像先由冻结前端得到点图与上下文，收缩体素化与稀疏点编码生成体素特征；体素Transformer交替全局自注意力与到上下文的交叉注意力，交叉注意力用三维几何先验定位；占用剪枝筛除无表面体素得到结构化场景状态，表面解码器逐步上采样并预测偏移、法线和颜色，逆收缩回原坐标输出彩色点云。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.10398v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.10398">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.10398">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.10398/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="worldbind-explicit-correspondence-makes-4d-composition-easy">WorldBind: Explicit Correspondence Makes 4D Composition Easy</h4>
-<p><strong>分类：</strong> 3D；3d animation generation、3d scene generation</p>
-<p>提出WorldBind，用显式RGB-XYZ对应实现单模型4D组合，统一控制主体运动与相机。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.11686/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.11686/assets/pipeline.svg" alt="WorldBind: Explicit Correspondence Makes 4D Composition Easy 方法流程图" loading="lazy"></a><span class="image-caption">WorldBind: Explicit Correspondence Makes 4D Composition Easy 方法流程图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-10398-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 无位姿的多视图RGB图像</li><li><strong>输出：</strong> 带位置、法线和颜色的有向点云，可转网格</li></ul>
+<p><strong>本文核心动机：</strong> 逐视图点图冗余不一致，全局状态又缺细节</p>
+<p><strong>本文baseline范式：</strong> 冻结视觉几何Transformer前端逐视图输出点图和上下文特征，作为几何基模</p>
+<p><strong>本文核心范式：</strong> 冻结前端给出粗略点图与上下文，经收缩体素化编码、体素Transformer融合，剪枝成稀疏场景状态，再由稀疏卷积解码器上采样为有向点</p>
+<p><strong>本文核心工作：</strong> 构建收缩体素化、体素Transformer与稀疏表面解码器整合多视图几何</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>结构化稀疏场景状态</li><li>无参数三维位置嵌入</li><li>占用剪枝渐进上采样解码</li><li>可适配多个几何前端</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.10398/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.10398/assets/brief-original.png" alt="系统流程：冻结几何前端从无位姿多视图图像提取点图与上下文，经收缩体素化、体素Transformer融合和占用剪枝得到结构化场景状态，再解码为表面对齐的有向点。" loading="lazy"></a><span class="image-caption">系统流程：冻结几何前端从无位姿多视图图像提取点图与上下文，经收缩体素化、体素Transformer融合和占用剪枝得到结构化场景状态，再解码为表面对齐的有向点。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="worldbind-explicit-correspondence-makes-4d-composition-easy"><a href="/daily-papers/papers/arxiv_2612.11686/index.html">WorldBind: Explicit Correspondence Makes 4D Composition Easy</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 4D视频合成</li><li><strong>介绍：</strong> 将图像和视频主体放入共享场景，控制运动与相机</li></ul>
+<p><strong>核心idea：</strong> 把世界坐标变成颜色贴到画面上，让参考图与运动视频同一位置颜色相同，模型就能对上号。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11686/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11686/assets/pipeline.svg" alt="指令与素材经LLM场景编排和Blender MCP编辑为可编辑4D场景；成对渲染出RGB/XYZ参考对与指导视频；条件生成经H3前段去噪得到布局与运动中间态，再经预训练模型后段外观细化产生最终视频。" loading="lazy"></a><span class="image-caption">指令与素材经LLM场景编排和Blender MCP编辑为可编辑4D场景；成对渲染出RGB/XYZ参考对与指导视频；条件生成经H3前段去噪得到布局与运动中间态，再经预训练模型后段外观细化产生最终视频。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.11686v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.11686">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.11686">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.11686/index.html" data-inline-html="true">展开正文</a></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-11686-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 文本指令、图像/视频参考素材、期望的运动与相机路径</li><li><strong>输出：</strong> 遵循指定外观、动作和相机运动的视频</li></ul>
+<p><strong>本文核心动机：</strong> 现有方法分模型处理，常错配指导区域与参考外观</p>
+<p><strong>本文baseline范式：</strong> 对照基线：多个独立模型分别处理相机、运动等任务。</p>
+<p><strong>本文核心范式：</strong> RGB提供外观、XYZ提供世界坐标身份，用跨时间重投影训练，条件注入预训练模型，先定布局运动再细化外观。</p>
+<p><strong>本文核心工作：</strong> 用RGB-XYZ对应和跨时间重投影训练单一模型，完成六类4D组合任务</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>统一RGB/XYZ身份运动表示</li><li>跨时间重投影自监督训练</li><li>LLM辅助Blender场景编排</li><li>单模型完成六类4D任务</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11686/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11686/assets/brief-original.png" alt="从源视频重建包含相机和运动轨迹的四维场景，并联合处理参考图与坐标图，训练模型恢复完整视频。" loading="lazy"></a><span class="image-caption">从源视频重建包含相机和运动轨迹的四维场景，并联合处理参考图与坐标图，训练模型恢复完整视频。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h3 id="视频">视频</h3>
-<h4 id="aopsi-assisted-on-policy-self-improvement-for-world-action-models">AOPSI: Assisted On-Policy Self-Improvement for World Action Models</h4>
-<p><strong>分类：</strong> 视频；video world model</p>
-<p>针对世界动作模型闭环执行偏差，提出AOPSI自改进框架，利用场景图辅助在复合任务上收集成功轨迹。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.07980/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.07980/assets/pipeline.svg" alt="AOPSI: Assisted On-Policy Self-Improvement for World Action Models 方法流程图" loading="lazy"></a><span class="image-caption">AOPSI: Assisted On-Policy Self-Improvement for World Action Models 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.07980v1/on_policy_pipeline.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.07980v1/on_policy_pipeline.png" alt="AOPSI: Assisted On-Policy Self-Improvement for World Action Models 原文图" loading="lazy"></a><span class="image-caption">AOPSI: Assisted On-Policy Self-Improvement for World Action Models 原文图</span></span></p>
+<h4 id="aopsi-assisted-on-policy-self-improvement-for-world-action-models"><a href="/daily-papers/papers/arxiv_2612.07980/index.html">AOPSI: Assisted On-Policy Self-Improvement for World Action Models</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 机器人策略学习</li><li><strong>介绍：</strong> 按复合任务指令，让机器人在仿真中闭环执行动作并预测未来画面。</li></ul>
+<p><strong>核心idea：</strong> 机器人自己多试几遍，失败就查清原因、帮着过这一关，把成功的经历记下来再学。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07980/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07980/assets/pipeline.svg" alt="当前策略先在复合任务上无辅助试跑，成功轨迹直接留存；失败则由仿真真值构成场景图判断失败类别，复位后执行辅助动作，策略再接续原指令。成功轨迹逐轮累积固定，并与RoboCasa数据合并训练，更新后的权重进入下一轮采集。" loading="lazy"></a><span class="image-caption">当前策略先在复合任务上无辅助试跑，成功轨迹直接留存；失败则由仿真真值构成场景图判断失败类别，复位后执行辅助动作，策略再接续原指令。成功轨迹逐轮累积固定，并与RoboCasa数据合并训练，更新后的权重进入下一轮采集。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.07980v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.07980">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.07980">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.07980/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="jam-a-joint-embedding-predictive-action-model-for-visual-robot-control">JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control</h4>
-<p><strong>分类：</strong> 视频；JEPA</p>
-<p>提出JAM联合嵌入预测动作模型，实现多视角语言引导的视觉机器人闭环控制。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.10944/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.10944/assets/pipeline.svg" alt="JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control 方法流程图" loading="lazy"></a><span class="image-caption">JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.10944v1/jam_paradigm_comparison.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.10944v1/jam_paradigm_comparison.svg" alt="JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control 原文图" loading="lazy"></a><span class="image-caption">JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-07980-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 自然语言任务指令、机器人当前观测与状态；训练时还有仿真器真值状态。</li><li><strong>输出：</strong> 闭环执行的动作块、任务成功或失败结果，以及动作后的未来观测预测。</li></ul>
+<p><strong>本文核心动机：</strong> 只学专家示范时，执行一偏离就进入没见过的状态，错误累积导致失败。</p>
+<p><strong>本文baseline范式：</strong> 以在专家示范上训练的Cosmos Policy世界动作模型为基础，对照不借助辅助的自改进流程。</p>
+<p><strong>本文核心范式：</strong> 用最新策略在无专家轨迹的复合任务上试跑，失败时用场景图诊断并由模拟器辅助重试采集成功轨迹，再与RoboCasa数据合并迭代更新模型。</p>
+<p><strong>本文核心工作：</strong> 作者构建复合任务数据集，并设计场景图诊断加模拟器辅助的迭代自改进采集训练管线。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>无需专家的在线自改进框架</li><li>场景图自动诊断失败</li><li>模拟器辅助重试采集</li><li>复合任务数据集与评估集</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.07980/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.07980/assets/brief-original.png" alt="未来视频预测示例。对于每个模型，我们展示当前观测、执行 32 个预测动作后的实际观测，以及预测观测。第一个示例对所有模型均从相同初始状态开始，而其他示例取自各模型自身的 rollout；这些模型在执行过程中到达不同状态。Aopsi 以最少幻觉保留任务相关物体和场景布局，而基线方法常常遗漏关键物体，即使在近乎静态的场景中也是如此。" loading="lazy"></a><span class="image-caption">未来视频预测示例。对于每个模型，我们展示当前观测、执行 32 个预测动作后的实际观测，以及预测观测。第一个示例对所有模型均从相同初始状态开始，而其他示例取自各模型自身的 rollout；这些模型在执行过程中到达不同状态。Aopsi 以最少幻觉保留任务相关物体和场景布局，而基线方法常常遗漏关键物体，即使在近乎静态的场景中也是如此。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="jam-a-joint-embedding-predictive-action-model-for-visual-robot-control"><a href="/daily-papers/papers/arxiv_2612.10944/index.html">JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 视觉机器人控制</li><li><strong>介绍：</strong> 根据多视角图像历史和语言指令生成动作块，闭环控制机器人。</li></ul>
+<p><strong>核心idea：</strong> 把每个时刻的画面压成一个紧凑状态，同一套预测同时学着预判画面变化和决定动作。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.10944/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.10944/assets/pipeline.svg" alt="多视角RGB历史和语言指令分别经视觉编码器、文本编码器得到场景token历史与指令token，送入共享因果预测器；策略分支输出上下文特征，动作头并行解码动作块交机器人执行，新观测再刷新历史闭环。" loading="lazy"></a><span class="image-caption">多视角RGB历史和语言指令分别经视觉编码器、文本编码器得到场景token历史与指令token，送入共享因果预测器；策略分支输出上下文特征，动作头并行解码动作块交机器人执行，新观测再刷新历史闭环。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.10944v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.10944">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.10944">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.10944/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="lynnreal-omni-2-0-scaling-agentic-multimodal-video-models-with-a-director-llm-for-1080p-film-production-and-world-interaction">LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction</h4>
-<p><strong>分类：</strong> 视频；video world model、video diffusion model</p>
-<p>提出LynnReal-Omni 2.0多模态智能体视频框架，支持1080p电影制作与世界交互。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.11071/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.11071/assets/pipeline.svg" alt="LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction 方法流程图" loading="lazy"></a><span class="image-caption">LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.11071v1/figure1_agent.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.11071v1/figure1_agent.png" alt="LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction 原文图" loading="lazy"></a><span class="image-caption">LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-10944-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 语言指令与多视角RGB观测历史。</li><li><strong>输出：</strong> 未来动作块及对应的场景状态变化预测。</li></ul>
+<p><strong>本文核心动机：</strong> 原有方法在固定视觉空间预测或靠采样规划，难以直接语言引导控制。</p>
+<p><strong>本文baseline范式：</strong> 基线为视频世界动作模型：在预训练VAE固定视觉潜空间预测未来，并依赖采样规划选动作。</p>
+<p><strong>本文核心范式：</strong> 多视角观测先融合为单场景token，共享因果预测器以动作为条件预测状态转移、以语言为条件生成动作块，两分支端到端联合训练，部署时单次前向闭环出动作。</p>
+<p><strong>本文核心工作：</strong> 端到端训练共享因果预测器，统一状态编码、动力学预测和语言引导动作生成。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>单场景token作共同接口</li><li>共享预测器兼作世界模型与策略</li><li>联合训练加分布正则与运动对齐</li><li>无需本体感觉的快速闭环控制</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.10944/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.10944/assets/brief-original.png" alt="共享因果预测器同时支持以示范动作为条件的世界模型和以语言为条件的控制策略，两者都预测区间潜速度，策略另输出动作块，并配有分布正则与运动对齐。" loading="lazy"></a><span class="image-caption">共享因果预测器同时支持以示范动作为条件的世界模型和以语言为条件的控制策略，两者都预测区间潜速度，策略另输出动作块，并配有分布正则与运动对齐。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="lynnreal-omni-2-0-scaling-agentic-multimodal-video-models-with-a-director-llm-for-1080p-film-production-and-world-interaction"><a href="/daily-papers/papers/arxiv_2612.11071/index.html">LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 按剧本逐镜头制作1080p音视频长片，并支持交互与立体观看</li></ul>
+<p><strong>核心idea：</strong> 让大模型当导演拆镜头、备素材、审片，渲染模型只负责把每个镜头画出来再高清修复</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11071/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11071/assets/pipeline.svg" alt="剧本与参考素材先由导演模型拆成分镜和条件请求，打包后交给渲染模型生成756p候选与边界帧；导演审片核查身份与连续性，通过后由细化模型一步升到1080p，全部镜头拼成2D成片，再合成右眼得到立体成片。" loading="lazy"></a><span class="image-caption">剧本与参考素材先由导演模型拆成分镜和条件请求，打包后交给渲染模型生成756p候选与边界帧；导演审片核查身份与连续性，通过后由细化模型一步升到1080p，全部镜头拼成2D成片，再合成右眼得到立体成片。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.11071v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.11071">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.11071">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.11071/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="memcwm-memory-for-revisits-in-code-world-models">MemCWM: Memory for Revisits in Code World Models</h4>
-<p><strong>分类：</strong> 视频；video world model</p>
-<p>MemCWM利用代理深度把当前帧投影到关键帧，为代码世界模型渲染器加入重访记忆。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.06486/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.06486/assets/pipeline.svg" alt="MemCWM: Memory for Revisits in Code World Models 方法流程图" loading="lazy"></a><span class="image-caption">MemCWM: Memory for Revisits in Code World Models 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.06486v1/fig_teaser_wide.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.06486v1/fig_teaser_wide.png" alt="MemCWM: Memory for Revisits in Code World Models 原文图" loading="lazy"></a><span class="image-caption">MemCWM: Memory for Revisits in Code World Models 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-11071-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 用户故事或剧本、参考图/视频/音频、人物与手部姿态、白盒3D场景、编辑或修复指令、单场景流式历史</li><li><strong>输出：</strong> 多镜头1080p音视频、编辑修复结果、交互流式视频、XR/VR立体视频</li></ul>
+<p><strong>本文核心动机：</strong> 语言模型不会画画、视频模型不懂叙事，长片需要规划与渲染各司其职并闭环检查</p>
+<p><strong>本文baseline范式：</strong> 以单个语言模型或单个扩散Transformer独立完成全部制作作为原有流程。</p>
+<p><strong>本文核心范式：</strong> 导演LLM把故事拆成镜头并准备条件、调用渲染器，渲染器出756p草稿，导演审片后由细化模型一步升到1080p，最后拼成成片</p>
+<p><strong>本文核心工作：</strong> 搭建导演模型与渲染模型分工协同的制片框架，含高清细化、加速蒸馏和立体合成</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>27B导演模型做分镜与工具调用</li><li>统一多模态音视频渲染模型</li><li>一步提升到原生1080p的细化</li><li>3步加速与双向流式生成</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11071/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11071/assets/brief-original.png" alt="展示导演模型负责规划分镜与调用工具，渲染模型生成音视频，细化模型升至高清，并闭环审片的那条制片主线示意。" loading="lazy"></a><span class="image-caption">展示导演模型负责规划分镜与调用工具，渲染模型生成音视频，细化模型升至高清，并闭环审片的那条制片主线示意。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="memcwm-memory-for-revisits-in-code-world-models"><a href="/daily-papers/papers/arxiv_2612.06486/index.html">MemCWM: Memory for Revisits in Code World Models</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 视频世界模型</li><li><strong>介绍：</strong> 代码世界模型渲染连续视频，相机重访旧场景时恢复此前画过的外观。</li></ul>
+<p><strong>核心idea：</strong> 用代码给出的深度和相机，把当前画面折算到过去帧上取回旧颜色，让模型记住去过地方的样子。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06486/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06486/assets/pipeline.svg" alt="代码世界编译出深度、语义类别代理与相机；已生成关键帧连同代理和相机存入记忆库，按当前深度投票检索关键帧；反投影把颜色投到当前视角，重访门控只留离开近期视野或旧视角更近的表面，合成参考图后由因果渲染器生成视频帧并写回关键帧库。" loading="lazy"></a><span class="image-caption">代码世界编译出深度、语义类别代理与相机；已生成关键帧连同代理和相机存入记忆库，按当前深度投票检索关键帧；反投影把颜色投到当前视角，重访门控只留离开近期视野或旧视角更近的表面，合成参考图后由因果渲染器生成视频帧并写回关键帧库。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06486v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06486">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06486">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.06486/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="seoul-drive-model-turning-real-world-streets-into-programmable-driving-worlds">Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds</h4>
-<p><strong>分类：</strong> 视频；video world model</p>
-<p>提出首尔驾驶世界模型，耦合城市交通仿真与视频生成，构建可编程驾驶世界。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.11222/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.11222/assets/pipeline.svg" alt="Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds 方法流程图" loading="lazy"></a><span class="image-caption">Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.11222v1/main_architecture.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.11222v1/main_architecture.png" alt="Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds 原文图" loading="lazy"></a><span class="image-caption">Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-06486-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 代码世界状态（含相机轨迹、首帧、字幕）、相机动作与生成的历史帧</li><li><strong>输出：</strong> 因果生成的连续视频帧，重访处保留早先看到的外观</li></ul>
+<p><strong>本文核心动机：</strong> 渲染器只看最近几秒历史，相机离开再回来时旧外观丢失，已有方法要么占上下文要么估几何。</p>
+<p><strong>本文baseline范式：</strong> 基线为无记忆的代码世界模型渲染器（LTX-CWM），只凭代理和有限历史帧渲染。</p>
+<p><strong>本文核心范式：</strong> 用代理深度把当前像素反投影到世界再投到已生成关键帧取色，经重访门控后写入渲染器原本读取的参考通道，由四步因果渲染器生成新帧，新帧再存入关键帧库。</p>
+<p><strong>本文核心工作：</strong> 提出代理锚定外观记忆、能读记忆的因果四步渲染器和CARLA-Revisit重访评测。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>代理深度锚定的旧帧外观记忆</li><li>记忆经参考通道传给渲染器</li><li>因果四步渲染与记忆读写</li><li>带真值的重访评测数据</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06486/assets/brief-original.jpg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06486/assets/brief-original.jpg" alt="流程概览。代码世界编译成固定结构的 proxy。生成的关键帧存入 memory bank；voxel map 检索曾看到当前表面的关键帧，proxy depth 将它们 warp 到当前视角。在 revisit gate 后，memory 合成到 proxy 上作为 reference：不使用 memory tokens。" loading="lazy"></a><span class="image-caption">流程概览。代码世界编译成固定结构的 proxy。生成的关键帧存入 memory bank；voxel map 检索曾看到当前表面的关键帧，proxy depth 将它们 warp 到当前视角。在 revisit gate 后，memory 合成到 proxy 上作为 reference：不使用 memory tokens。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="seoul-drive-model-turning-real-world-streets-into-programmable-driving-worlds"><a href="/daily-papers/papers/arxiv_2612.11222/index.html">Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 驾驶场景生成</li><li><strong>介绍：</strong> 把自然语言what-if请求变成首尔真实街道上的交通视频</li></ul>
+<p><strong>核心idea：</strong> 先用真实道路和真实交通规则把车流跑一遍，再按指定车辆视角把这段车流画成视频</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11222/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11222/assets/pipeline.svg" alt="what-if请求交给服务器代理编写可执行程序，驱动交通模拟器按真实地图、信号与驾驶规则推进共享世界状态；客户端代理依局部观测选择让行、变道、刹车等动作；未来状态经投影并与街景变形对齐后送入视频生成器，结合车辆外观与场景帧缓存，渲染出指定车辆视角的一致视频" loading="lazy"></a><span class="image-caption">what-if请求交给服务器代理编写可执行程序，驱动交通模拟器按真实地图、信号与驾驶规则推进共享世界状态；客户端代理依局部观测选择让行、变道、刹车等动作；未来状态经投影并与街景变形对齐后送入视频生成器，结合车辆外观与场景帧缓存，渲染出指定车辆视角的一致视频</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.11222v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.11222">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.11222">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.11222/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="stepjepa-step-level-joint-embedding-prediction-as-a-paradigm-for-adaptive-latent-reasoning-in-language-models">StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models</h4>
-<p><strong>分类：</strong> 视频；JEPA</p>
-<p>提出StepJEPA，以逻辑步为单元在潜空间自适应推理，并用JEPA预测下一步。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2611.40377v2/fig1_hook.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2611.40377v2/fig1_hook.svg" alt="StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models 论文图" loading="lazy"></a><span class="image-caption">StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models 论文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-11222-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 自然语言what-if请求、查询车辆、起始时刻、时长、可选起始街景及其车道地图、信号与交通数据</li><li><strong>输出：</strong> 从指定车辆和时刻开始、在真实街景上渲染的交通视频，附仿真世界状态与事件结果</li></ul>
+<p><strong>本文核心动机：</strong> 只看街景只能学到城市的样子，学不到信号变化和车流反应</p>
+<p><strong>本文baseline范式：</strong> 原有做法仅以街景图像为条件生成视频，只能覆盖城市外观</p>
+<p><strong>本文核心范式：</strong> 服务器代理把请求写成可执行程序，交通模拟器结合真实地图、信号和交通数据推进车流，客户端代理依局部观测动作，视频生成器再以仿真状态和街景为条件渲染，并用缓存统一外观</p>
+<p><strong>本文核心工作：</strong> 作者搭建了可编程交通仿真并用视频把它渲染到真实街道上</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>自然语言请求转可执行仿真程序</li><li>以仿真状态与街景为条件渲染视频</li><li>缓存统一跨视角车辆与场景外观</li><li>在首尔真实场景上验证多步事件</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11222/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11222/assets/brief-original.png" alt="方法整体流程：自然语言请求经服务器代理写成程序，进入交通仿真推进车流，仿真状态与街景共同条件化视频生成器，输出指定车辆视角的一致视频" loading="lazy"></a><span class="image-caption">方法整体流程：自然语言请求经服务器代理写成程序，进入交通仿真推进车流，仿真状态与街景共同条件化视频生成器，输出指定车辆视角的一致视频</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="stepjepa-step-level-joint-embedding-prediction-as-a-paradigm-for-adaptive-latent-reasoning-in-language-models"><a href="/daily-papers/papers/arxiv_2611.40377/index.html">StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 语言模型推理</li><li><strong>介绍：</strong> 输入问题与可选初始状态，不写思维链直接推进推理并输出答案。</li></ul>
+<p><strong>核心idea：</strong> 把推理按逻辑步骤在内部状态中推进，需要几步就走几步，而不是每次写一个字。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40377/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40377/assets/pipeline.svg" alt="图中展示自适应停止等环节，箭头表示数据传递方向。" loading="lazy"></a><span class="image-caption">图中展示自适应停止等环节，箭头表示数据传递方向。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.40377v2">arXiv</a> · <a href="https://huggingface.co/papers/2611.40377">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.40377">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2611.40377/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="uniwave-unifying-world-as-video-for-embodied-intelligence">UniWAVE: Unifying World as Video for Embodied Intelligence</h4>
-<p><strong>分类：</strong> 视频；video world model</p>
-<p>提出 UniWAVE，用机器人中心动作视频表示统一视频世界模型与闭环控制。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.11656/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.11656/assets/pipeline.svg" alt="UniWAVE: Unifying World as Video for Embodied Intelligence 方法流程图" loading="lazy"></a><span class="image-caption">UniWAVE: Unifying World as Video for Embodied Intelligence 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.11656v1/teaser.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.11656v1/teaser.png" alt="UniWAVE: Unifying World as Video for Embodied Intelligence 原文图" loading="lazy"></a><span class="image-caption">UniWAVE: Unifying World as Video for Embodied Intelligence 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2611-40377-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 问题文本；状态跟踪任务可选的初始状态。</li><li><strong>输出：</strong> 最终答案；按需把中间每个推理步骤还原成文本解释。</li></ul>
+<p><strong>本文核心动机：</strong> 写出全部分步推理太啰嗦，固定次数的内部思考在更难问题上又不够用。</p>
+<p><strong>本文baseline范式：</strong> 显式思维链逐词元生成推理过程，另有固定预算的潜空间推理方法作为对照。</p>
+<p><strong>本文核心范式：</strong> 共享单个因果Transformer同时承担步骤编码、下一步状态预测、停止判断、答案读出与步骤解码，用预测下一步表示作训练信号，并借助多步自滚动与防坍缩正则稳定训练。</p>
+<p><strong>本文核心工作：</strong> 提出以逻辑步为单位的潜空间推理框架，并配套统一训练目标与自适应停止。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>以逻辑步为推理单位</li><li>预测下一步表示学习推理</li><li>自适应停止按需多想</li><li>步骤可解码为文本解释</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40377/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40377/assets/brief-original.svg" alt="共享因果Transformer同时学习三件事：编码器把每个逻辑步骤压成少量连续向量；预测器预测下一潜步骤并给出停止概率；读出器在单独一遍中输出最终答案，可选问题dropout阻断捷径。" loading="lazy"></a><span class="image-caption">共享因果Transformer同时学习三件事：编码器把每个逻辑步骤压成少量连续向量；预测器预测下一潜步骤并给出停止概率；读出器在单独一遍中输出最终答案，可选问题dropout阻断捷径。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="uniwave-unifying-world-as-video-for-embodied-intelligence"><a href="/daily-papers/papers/arxiv_2612.11656/index.html">UniWAVE: Unifying World as Video for Embodied Intelligence</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 机器人操作</li><li><strong>介绍：</strong> 根据语言指令与多视角观测，生成双臂动作并闭环执行操作</li></ul>
+<p><strong>核心idea：</strong> 把机械臂动作画成从固定方向看的平面小图，让视频模型像生成画面一样直接画出动作</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11656/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11656/assets/pipeline.svg" alt="语言指令与复合RGB观测、机器人状态和稀疏视觉记忆经冻结VAE编码为条件latent与记忆token，与未来模态噪声latent按时间交错成联合序列，由共享视频DiT联合去噪生成动作、RGB和点图latent；动作latent经VAE还原为投影补丁动作帧，再经几何与CNN解码得到双末端位姿与夹爪命令，执行动作块前部后重规划。" loading="lazy"></a><span class="image-caption">语言指令与复合RGB观测、机器人状态和稀疏视觉记忆经冻结VAE编码为条件latent与记忆token，与未来模态噪声latent按时间交错成联合序列，由共享视频DiT联合去噪生成动作、RGB和点图latent；动作latent经VAE还原为投影补丁动作帧，再经几何与CNN解码得到双末端位姿与夹爪命令，执行动作块前部后重规划。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.11656v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.11656">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.11656">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.11656/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="vidu-s3-real-time-interaction-editing-and-code-driven-gaming">Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</h4>
-<p><strong>分类：</strong> 视频；video world model</p>
-<p>提出Vidu S3模型家族，用专家混合骨干实时生成1080p角色交互、视频编辑与代码驱动游戏视频。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.05429/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.05429/assets/pipeline.svg" alt="Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming 方法流程图" loading="lazy"></a><span class="image-caption">Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.05429v1/vidu-s3-overview.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.05429v1/vidu-s3-overview.png" alt="Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming 原文图" loading="lazy"></a><span class="image-caption">Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-11656-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 语言指令、头部与双腕RGB观测、机器人状态及少量历史观测</li><li><strong>输出：</strong> 动作块解码出的双末端位姿与夹爪命令，可选未来RGB与点图</li></ul>
+<p><strong>本文核心动机：</strong> 现有方法需额外模型把视频转成动作，且多视角生成延迟高，难用于闭环控制</p>
+<p><strong>本文baseline范式：</strong> 原有世界动作模型依赖额外逆动力学模型或动作专家，把生成视频翻译成可执行动作</p>
+<p><strong>本文核心范式：</strong> 将RGB、动作和点图都编码为视频latent并交错送入共享视频扩散transformer联合去噪，动作视频再经几何与轻量解码器还原为动作块</p>
+<p><strong>本文核心工作：</strong> 提出相机解耦的动作视频表示与仅视频统一框架，统一策略、世界建模和逆动力学</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>机器人中心动作视频表示</li><li>统一视频框架支持三类任务</li><li>单帧打包双臂多步动作</li><li>真实与仿真双臂任务验证</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11656/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11656/assets/brief-original.png" alt="图中展示动作视频表示与联合注意力建模：末端位姿投影到固定正交平面并打包双臂动作块，观测、动作和空间信息被统一为视频流，由共享视频扩散transformer联合建模。" loading="lazy"></a><span class="image-caption">图中展示动作视频表示与联合注意力建模：末端位姿投影到固定正交平面并打包双臂动作块，观测、动作和空间信息被统一为视频流，由共享视频扩散transformer联合建模。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="vidu-s3-real-time-interaction-editing-and-code-driven-gaming"><a href="/daily-papers/papers/arxiv_2612.05429/index.html">Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 实时视频生成</li><li><strong>介绍：</strong> 按语音、指令或游戏描述实时生成可交互1080p视频</li></ul>
+<p><strong>核心idea：</strong> 不等整段视频生成完，边生成边播放，用户中途还能改动作、换装、换背景</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05429/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05429/assets/pipeline.svg" alt="用户语音或文本经规划器与状态机生成动作和参考条件，流式DiT按块去噪低分辨率视频，再单步超分为1080p实时播放，并形成交互反馈。" loading="lazy"></a><span class="image-caption">用户语音或文本经规划器与状态机生成动作和参考条件，流式DiT按块去噪低分辨率视频，再单步超分为1080p实时播放，并形成交互反馈。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05429v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05429">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05429">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.05429/index.html" data-inline-html="true">展开正文</a></p>
-<h4 id="worldrender-a-multi-modal-and-multi-fidelity-dataset-for-proxy-conditioned-world-modeling">WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling</h4>
-<p><strong>分类：</strong> 视频；video world model、video diffusion model</p>
-<p>提出WorldRender多模态多保真数据集，并设计几何引导记忆提升世界模型长期一致性。</p>
-<p><span class="embedded-image"><a class="pswp-image" href="../../papers/arxiv_2612.11702/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="../../papers/arxiv_2612.11702/assets/pipeline.svg" alt="WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling 方法流程图" loading="lazy"></a><span class="image-caption">WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling 方法流程图</span></span></p>
-<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.11702v1/data_pipeline.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.11702v1/data_pipeline.png" alt="WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling 原文图" loading="lazy"></a><span class="image-caption">WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling 原文图</span></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-05429-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 语音、文本指令、首帧与视觉参考；编辑时的源视频流；游戏描述与玩家操作</li><li><strong>输出：</strong> 可实时交互的1080p视频块，可选同步左右眼立体帧</li></ul>
+<p><strong>本文核心动机：</strong> 现有模型离线整段生成，期间无法交互或修改，不适合直播、对话和游戏</p>
+<p><strong>本文baseline范式：</strong> 原有离线整段去噪视频生成模型（如Sora、Veo等）作为对照起点</p>
+<p><strong>本文核心范式：</strong> 按时间块用块因果注意力流式生成，保留历史缓存，精炼模块逐块升到1080p并支持立体输出</p>
+<p><strong>本文核心工作：</strong> 构建角色交互、视频编辑、代码游戏三个流式模型并实时输出</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>实时流式1080p生成</li><li>流中可改动作换装背景</li><li>统一多种视频编辑任务</li><li>代码智能体驱动可玩游戏</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05429/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05429/assets/brief-original.png" alt="编码智能体创建并更新游戏逻辑，引擎渲染低保真RGB帧，与风格参考图一起送入流式渲染器生成画面。" loading="lazy"></a><span class="image-caption">编码智能体创建并更新游戏逻辑，引擎渲染低保真RGB帧，与风格参考图一起送入流式渲染器生成画面。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="worldrender-a-multi-modal-and-multi-fidelity-dataset-for-proxy-conditioned-world-modeling"><a href="/daily-papers/papers/arxiv_2612.11702/index.html">WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling</a></h4>
+<p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 视频世界模型</li><li><strong>介绍：</strong> 根据场景代理和相机轨迹生成连续视频，并在回到旧地点时保持外观一致。</li></ul>
+<p><strong>核心idea：</strong> 把以前生成过的画面存起来，回到旧地方时找出当时看到的画面作参考，重现原来的样子。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11702/assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11702/assets/pipeline.svg" alt="代理场景与相机轨迹生成代理视频及深度；记忆追踪按目标到历史的可见性检索并贪心选出互补历史关键帧；条件组装把参考帧与RoPE对齐的代理视频、结构化提示词组合成当前窗口生成条件，交给视频扩散模型输出RGB帧；新帧追加进历史记忆，重叠窗口滚动输出连续长轨迹视频。" loading="lazy"></a><span class="image-caption">代理场景与相机轨迹生成代理视频及深度；记忆追踪按目标到历史的可见性检索并贪心选出互补历史关键帧；条件组装把参考帧与RoPE对齐的代理视频、结构化提示词组合成当前窗口生成条件，交给视频扩散模型输出RGB帧；新帧追加进历史记忆，重叠窗口滚动输出连续长轨迹视频。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.11702v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.11702">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.11702">AlphaXiv</a></p>
-<p><a href="../../papers/arxiv_2612.11702/index.html" data-inline-html="true">展开正文</a></p>
-<h2 id="全量论文简报">全量论文简报</h2>
-<div class="table-wrap"><table><thead><tr><th>论文</th><th>领域</th><th>一句话介绍</th></tr></thead><tbody><tr><td><a href="https://arxiv.org/abs/2611.40749v1">Code2RSI</a></td><td>3D</td><td>提出Code2RSI智能体框架，以执行驱动递归自我改进构建可靠的真实到仿真代码世界模型。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.05662v1">CoReSplat</a></td><td>3D</td><td>提出CoReSplat，用覆盖感知脚手架细化提升前馈3D高斯溅射的多视图重建质量。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11715v2">LoopViM</a></td><td>3D</td><td>提出LoopViM，用紧凑工作记忆高效完成多视图三维重建中的循环视觉推理。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.07983v1">ReGIC</a></td><td>3D</td><td>提出免训练ReGIC框架，实现单图非模态场景的物理稳定重建。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.00957v1">RoboSimReady</a></td><td>3D</td><td>提出RoboSimReady基准，评测编码智能体从真实观测构建机器人可用仿真的能力。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10113v1">SynOphsis</a></td><td>3D</td><td>提出统一眼科生成模型SynOphsis，联合生成2D图像与3D体数据。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.07585v1">UniGaussianGPT</a></td><td>3D</td><td>提出UniGaussianGPT，自回归构建3D高斯场景并同步语义理解与生成。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11034v1">VibeShaping</a></td><td>3D</td><td>提出一种单图三维场景重建框架，兼顾视觉保真与物理合理性。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10398v1">VSurf</a></td><td>3D</td><td>提出VSurf，利用结构化场景状态从无位姿多视图图像前馈重建连贯三维表面。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11686v1">WorldBind</a></td><td>3D</td><td>提出WorldBind，用显式RGB-XYZ对应实现单模型4D组合，统一控制主体运动与相机。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.07980v1">AOPSI</a></td><td>视频</td><td>针对世界动作模型闭环执行偏差，提出AOPSI自改进框架，利用场景图辅助在复合任务上收集成功轨迹。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10944v1">JAM</a></td><td>视频</td><td>提出JAM联合嵌入预测动作模型，实现多视角语言引导的视觉机器人闭环控制。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11071v1">LynnReal-Omni 2.0</a></td><td>视频</td><td>提出LynnReal-Omni 2.0多模态智能体视频框架，支持1080p电影制作与世界交互。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.06486v1">MemCWM</a></td><td>视频</td><td>MemCWM利用代理深度把当前帧投影到关键帧，为代码世界模型渲染器加入重访记忆。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11222v1">Seoul Drive Model</a></td><td>视频</td><td>提出首尔驾驶世界模型，耦合城市交通仿真与视频生成，构建可编程驾驶世界。</td></tr><tr><td><a href="https://arxiv.org/abs/2611.40377v2">StepJEPA</a></td><td>视频</td><td>提出StepJEPA，以逻辑步为单元在潜空间自适应推理，并用JEPA预测下一步。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11656v1">UniWAVE</a></td><td>视频</td><td>提出 UniWAVE，用机器人中心动作视频表示统一视频世界模型与闭环控制。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.05429v1">Vidu S3</a></td><td>视频</td><td>提出Vidu S3模型家族，用专家混合骨干实时生成1080p角色交互、视频编辑与代码驱动游戏视频。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11702v1">WorldRender</a></td><td>视频</td><td>提出WorldRender多模态多保真数据集，并设计几何引导记忆提升世界模型长期一致性。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.07018">Advancing Multimodal Large Language Models for Oracle Bone Inscription Interpretation via Grounded Chain-of-Thought</a></td><td>其他</td><td>构建OBI-GCoT数据集并提出OBIVR框架，提升多模态大模型甲骨文解读能力。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.09309">All Strong Chess AIs Are Alike</a></td><td>其他</td><td>研究不同国际象棋AI的内部表征是否随能力提升而收敛到共享棋局表示。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10041">Bielik 11B v3.2</a></td><td>其他</td><td>Bielik 11B v3.2通过多语言持续预训练与后训练提升欧洲语言模型能力。</td></tr><tr><td><a href="https://arxiv.org/abs/2611.35389">CarryQ</a></td><td>其他</td><td>提出CarryQ残差反馈编码器，在机器人动作分词中补偿跨时间量化误差以减少累积偏差。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.04778">Chain-of-Multimodal-Thought</a></td><td>其他</td><td>提出CoMT，将文本推理与连续视觉潜在思维交织，提升多模态感知推理。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.03308">CHARM</a></td><td>其他</td><td>提出CHARM，用可压缩希尔伯特顺序自回归模型提升图像生成质量与效率。</td></tr><tr><td><a href="https://arxiv.org/abs/2609.33066">Constant-Storage Procedural Neural Synthesis via Complex Quadratic Boundary Dynamics</a></td><td>其他</td><td>提出基于复二次边界动力学的常数存储程序化神经合成，并在 Lean 4 与 EVM 中形式化验证。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10531">Decide Motion Before Pixels</a></td><td>其他</td><td>提出MoPlan，在I2V生成前显式规划物体运动，提升视频物理合理性。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10884">DejaVuBench</a></td><td>其他</td><td>提出DejaVuBench并评测智能体在超长任务流中的经验学习与记忆可靠性。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.08887">DemoShift-Bench</a></td><td>其他</td><td>提出DemoShift-Bench，评测上下文学习机器人策略在真实演示和执行偏移下的适应性。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.09390">Drawing What Multimodal Models See Reveals What They Miss</a></td><td>其他</td><td>提出视觉自解释，通过模型绘图与输入差异揭示多模态模型漏看的细节和失败问题。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.08803">Fault Limits of Key-Bound Masked Publication for ML-DSA-44</a></td><td>其他</td><td>论文研究ML-DSA-44签名发布掩码的故障边界，在模拟跨ISA上复现密钥恢复并评估加固发布决策。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10511">Finance Last Exam</a></td><td>其他</td><td>提出Finance Last Exam基准，用28项从业者构建的金融长程任务评估前沿AI代理。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.02290">GigaEvo-Robotics</a></td><td>其他</td><td>提出GigaEvo-Robotics，用进化智能体自动开发并复用长程机器人操作控制器。</td></tr><tr><td><a href="https://arxiv.org/abs/2611.35666">How Should We Rerank Multi-Constraint Video Search? Whole-Query Judgments, Frames, and Their Cost</a></td><td>其他</td><td>本文研究多约束视频搜索的重排序策略，比较整查询判断、逐约束拆分与帧证据及其成本。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11710">How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies</a></td><td>其他</td><td>本文系统评估视觉生成测试时扩展策略，并提出深度-广度混合策略以优化准确率与成本。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11691">Imitation Imports a Teacher&#x27;s Mistakes; Selection Entrenches the Student&#x27;s Own</a></td><td>其他</td><td>研究学生模型从教师模型学习时错误如何迁移，比较蒸馏、选择微调与强化学习。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11002">Inspiration Sliders</a></td><td>其他</td><td>提出免训练图像编辑方法Inspiration Sliders，用滑块控制参考影响与尺度以探索灵感空间。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10031">Is AI Interpretability Out of Control? Mapping and Auditing Methodological Risks</a></td><td>其他</td><td>提出LLM流水线审计AI可解释性论文的方法学风险，并评估控制缺失情况。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.09015">JELLO</a></td><td>其他</td><td>JELLO通过进化搜索与适配器训练学习DiT循环调度，实现奖励对齐。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.09775">Knowledge Circuits for Knowledge Manipulation in Large Language Models</a></td><td>其他</td><td>研究大模型知识编辑，提出电路级约束方法CaKE+以提升多跳推理中的编辑知识利用。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.05701">Levels of Embodied Intelligence</a></td><td>其他</td><td>提出具身智能六层级框架，并制定自演化机器人评估与实验路线图</td></tr><tr><td><a href="https://arxiv.org/abs/2612.04831">LongMemOS</a></td><td>其他</td><td>提出零LLM写入的确定性长期记忆系统LongMemOS，用于企业AI智能体。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11533">LoopMax</a></td><td>其他</td><td>提出LoopMax，加速循环Transformer的推测解码。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10752">Machine-Checked Single-Seed Procedural XOR and Complete Two-Input Boolean Expressivity in Lean 4</a></td><td>其他</td><td>Lean 4机器验证单种子过程式神经元无隐藏层即可实现全部二输入布尔函数并保留仿射不可能性。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10935">ManyUp</a></td><td>其他</td><td>提出ManyUp，联合上采样并聚合多视图任意冻结视觉基础模型特征，提升开放世界3D场景理解。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11421">MGraph</a></td><td>其他</td><td>提出MGraph多级依赖图系统，统一观测、诊断并模拟大规模LLM训练性能瓶颈。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11484">MiniMax-M4</a></td><td>其他</td><td>提出原生多模态MoE模型MiniMax-M4，在算力受限下提升智能与推理效率。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11602">MIRAGE</a></td><td>其他</td><td>提出MIRAGE流式视频理解模型，用合成数据预训练实现主动响应并降低长视频记忆开销。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10066">MoTIF</a></td><td>其他</td><td>提出MoTIF，解耦多主体视频生成中的身份、轨迹与运动控制。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10354">Nanolize Code with Agents</a></td><td>其他</td><td>提出nanolize，用智能体将代码库重写为紧凑且行为保持的实现以降低token成本。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10365">Omni-H3-AV</a></td><td>其他</td><td>提出Omni-H3-AV统一音视频修复框架，解耦视听轨迹并实现无限长视频稳定修复。</td></tr><tr><td><a href="https://arxiv.org/abs/2611.28836">Omni-H3-Image</a></td><td>其他</td><td>提出Omni-H3，以受限基础先验实现一体化盲图像复原，并显著提升退化场景PSNR与感知质量。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11037">PaperAvocado</a></td><td>其他</td><td>提出PaperAvocado，实现方法描述到可编辑学术SVG图表的单次生成。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10424">ParaOmniAgent</a></td><td>其他</td><td>提出ParaOmniAgent，面向长视频理解，融合主动探索与并行子智能体协作。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10880">PATHOS</a></td><td>其他</td><td>提出PATHOS框架，评估LLM生成长篇新闻的情感叙事并与人工报道对比。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10857">Proximal Actor-Critic</a></td><td>其他</td><td>提出近端演员-评论家方法，用预训练对齐评论家与近端正则改进大模型强化学习信用分配。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.05684">Punctum</a></td><td>其他</td><td>提出Punctum框架，通过选择性token提取与证据适应提升AI生成视频检测效率与精度。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11007">ReEmbody</a></td><td>其他</td><td>提出ReEmbody框架，实现跨构型机器人零样本演示数据迁移与策略微调。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10013">RoboProgress</a></td><td>其他</td><td>提出RoboProgress模型及基准，利用从粗到细视觉定位实现机器人密集进度预测。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.07385">Scaling Enables Generalist Brain MRI Foundation Models</a></td><td>其他</td><td>提出十亿参数级脑MRI三维基础模型，通过规模化预训练实现分类与分割通用最优。</td></tr><tr><td><a href="https://arxiv.org/abs/2611.39809">Self-Improving Embodied Agents</a></td><td>其他</td><td>提出EVA框架，以递归自我改进推动具身智能体从虚拟环境逐步迁移到真实世界。</td></tr><tr><td><a href="https://arxiv.org/abs/2611.32548">SetCon</a></td><td>其他</td><td>提出 SetCon，用 3D 人体运动监督实现佩戴配置条件化的 IMU-语言零样本活动识别。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11154">Skill-Routed Agentic Delegation for Tool-Integrated Visual Reasoning</a></td><td>其他</td><td>提出SAGE，以技能路由智能体委派实现可扩展的工具集成视觉推理。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.09018">SpaDAG</a></td><td>其他</td><td>提出SpaDAG，用可检查任务图规划执行空间推理并学习改进。</td></tr><tr><td><a href="https://arxiv.org/abs/2611.34397">Strong Starts, Simple Recipes</a></td><td>其他</td><td>提出Uni-MOPD：均匀合并多模态专家初始化学生，再用短程多教师在线蒸馏统一能力。</td></tr><tr><td><a href="https://arxiv.org/abs/2611.37676">Structuring Robotic Harnesses Through Adversarial and Collaborative Play</a></td><td>其他</td><td>提出RALLY，用对抗与协作双人游戏精炼机器人代码策略，提升鲁棒性与泛化</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10781">The Illusion of Success</a></td><td>其他</td><td>针对视觉运动策略在成功演示下仍冻结或视角失效，提出无标注的停顿修剪、可见性重渲染与测试时采样框架。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.07500">Three Types of Cost-Aware LLM Routing</a></td><td>其他</td><td>论文从经济视角提出边际、个体与聚合成本感知的大语言模型路由三类框架并统一评估。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.10823">TinyLoop</a></td><td>其他</td><td>该工作结合结构化深度剪枝与选择性块循环复用，实现参数高效的扩散Transformer图像生成。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.06732">Unified Continuous Diffusion for Multimodal Modeling</a></td><td>其他</td><td>研究统一连续扩散多模态模型，用同一连续扩散目标生成文本与图像并评估其多模态性能。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.08340">VerticalExploit</a></td><td>其他</td><td>提出VertEx基准，评测智能体是否会为日常企业任务利用软件漏洞。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.00324">Wav2Nano</a></td><td>其他</td><td>提出157 KB蒸馏语音模型Wav2Nano，用于移动端语音情感估计。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.08354">What Do Converging Representations Share? A Channel-Theoretic Content Decomposition of Cross-Modal Alignment</a></td><td>其他</td><td>论文研究跨模态表征对齐共享何种内容，并提出通道论的内容分解与干预验证方法。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11620">What Learned KV-Cache Compensation Actually Repairs</a></td><td>其他</td><td>研究KV缓存压缩的学习式补偿真正修复什么，并提出CalKV校正被丢弃令牌均值键值。</td></tr><tr><td><a href="https://arxiv.org/abs/2611.35512">Wizmos</a></td><td>其他</td><td>提出Wizmos，用可复用参数化词控件连续控制文生图的多模态图像属性。</td></tr><tr><td><a href="https://arxiv.org/abs/2612.11709">WorldGround3D</a></td><td>其他</td><td>提出WorldGround3D，用自由语言提示在单目图像中定位所有目标并预测3D框。</td></tr></tbody></table></div></div></article></main>
+<details class="markdown-collapse" id="detail-arxiv_2612-11702-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>输入：</strong> 三档细节的彩色或白盒代理场景、相机轨迹或交互、首帧、结构化提示词、历史帧</li><li><strong>输出：</strong> 受代理控制的连续RGB视频，以及配套对齐的深度、法线、光流和材质缓冲</li></ul>
+<p><strong>本文核心动机：</strong> 原有数据代理保真度和模态有限、轨迹短且缺少回访，模型长时间探索后回到旧位置会忘记外观。</p>
+<p><strong>本文baseline范式：</strong> 以MiniMax H3 Ref2VA类视频扩散模型作为视频生成基础模型，由负责从历史中选取参考视图的记忆追踪模块追加条件。</p>
+<p><strong>本文核心范式：</strong> 按目标相机渲染代理视频与代理深度，用从目标视图反查历史的可见性检索挑出历史关键帧，作为参考条件送入视频扩散模型生成当前窗口，新帧回写记忆并滚动续生成。</p>
+<p><strong>本文核心工作：</strong> 构建多模态多保真数据集，设计几何引导记忆机制，并建立回访一致性基准。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>多模态多保真世界建模数据集</li><li>代理深度引导的历史记忆检索</li><li>重访外观一致性评测基准</li><li>长轨迹生成外观保持能力</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.11702/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.11702/assets/brief-original.png" alt="WorldRender 数据引擎。智能体在 Unreal Engine 地图中构建多层级代理模型并规划重访轨迹。每条记录路径会在原始场景和代理模型中回放，以渲染对齐的模态，随后这些模态会被过滤并添加说明。" loading="lazy"></a><span class="image-caption">WorldRender 数据引擎。智能体在 Unreal Engine 地图中构建多层级代理模型并规划重访轨迹。每条记录路径会在原始场景和代理模型中回放，以渲染对齐的模态，随后这些模态会被过滤并添加说明。</span></span></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
   </div>
   <script>/*!
   * PhotoSwipe 5.4.4 - https://photoswipe.com
@@ -764,7 +913,7 @@ div.pswp__img--placeholder,
       imageLightbox.init();
     }
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
   <script>
     if (window.mermaid) {
       mermaid.initialize({
@@ -861,208 +1010,54 @@ div.pswp__img--placeholder,
     }
 
 
+
     (() => {
-      const cache = new Map();
+      const collapses = Array.from(document.querySelectorAll("details.markdown-collapse"));
+      if (!collapses.length) return;
 
-      async function fetchLinkedPage(url) {
-        if (!cache.has(url)) {
-          const request = fetch(url, { credentials: "same-origin" })
-            .then(async (response) => {
-              if (!response.ok) throw new Error(`HTTP ${response.status}`);
-              return { text: await response.text(), url: response.url };
-            })
-            .catch((error) => {
-              cache.delete(url);
-              throw error;
-            });
-          cache.set(url, request);
+      function collapseForHash() {
+        if (!window.location.hash) return null;
+        try {
+          const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+          return target instanceof HTMLDetailsElement && target.classList.contains("markdown-collapse") ? target : null;
+        } catch (_) {
+          return null;
         }
-        return cache.get(url);
       }
 
-      function rewriteReferences(root, pageUrl) {
-        root.querySelectorAll("[src], [href]").forEach((node) => {
-          ["src", "href"].forEach((attribute) => {
-            const value = node.getAttribute(attribute);
-            if (!value || value.startsWith("#") || /^(?:data|blob|mailto|tel|javascript):/i.test(value)) return;
-            try {
-              node.setAttribute(attribute, new URL(value, pageUrl).href);
-            } catch (_) {
-              // Leave malformed references unchanged; the browser will expose the failure.
-            }
-          });
-        });
+      function openHashTarget(scroll) {
+        const target = collapseForHash();
+        if (!target) return;
+        target.open = true;
+        if (scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      function isolateIds(root, prefix) {
-        const replacements = new Map();
-        root.querySelectorAll("[id]").forEach((node) => {
-          const original = node.id;
-          const replacement = `${prefix}-${original}`;
-          replacements.set(original, replacement);
-          node.id = replacement;
-        });
-        root.querySelectorAll('a[href^="#"]').forEach((node) => {
-          const original = decodeURIComponent(node.getAttribute("href").slice(1));
-          if (replacements.has(original)) node.setAttribute("href", `#${replacements.get(original)}`);
-        });
-      }
-
-      function prepareDynamicImages(root) {
-        root.querySelectorAll("a.pswp-image").forEach((item) => {
-          const image = item.querySelector("img");
-          if (!image) return;
-          const sync = () => {
-            item.dataset.pswpSrc = image.currentSrc || image.src;
-            if (item.dataset.referenceImage === "true" && image.naturalWidth && image.naturalHeight) {
-              item.dataset.pswpWidth = String(image.naturalWidth);
-              item.dataset.pswpHeight = String(image.naturalHeight);
-            }
-          };
-          sync();
-          image.addEventListener("load", sync, { once: true });
-        });
-      }
-
-      document.querySelectorAll('a[data-inline-html="true"]').forEach((link, index) => {
-        const summary = link.closest("p, li, blockquote, td") || link.parentElement;
-        if (!summary) return;
-        const dedicatedExpand = link.textContent.trim() === "展开正文";
-        let entry = summary.closest(".inline-html-entry");
-        if (!entry) {
-          if (summary.tagName === "LI" || summary.tagName === "TD") {
-            entry = summary;
-            entry.classList.add("inline-html-entry");
-          } else {
-            entry = document.createElement("section");
-            entry.className = "inline-html-entry";
-            summary.before(entry);
-            entry.append(summary);
-          }
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.defaultPrevented) return;
+        let target;
+        try {
+          target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        } catch (_) {
+          return;
         }
-        summary.classList.add("inline-html-summary");
-        if (dedicatedExpand) link.classList.add("inline-html-source-link");
-
-        const panel = document.createElement("section");
-        panel.className = "inline-html-panel";
-        panel.id = `inline-html-panel-${index + 1}`;
-        panel.hidden = true;
-        panel.setAttribute("aria-live", "polite");
-
-        const actions = document.createElement("span");
-        actions.className = "inline-html-actions";
-        const toggle = document.createElement("button");
-        toggle.className = "inline-html-toggle";
-        toggle.type = "button";
-        toggle.textContent = "展开正文";
-        toggle.setAttribute("aria-controls", panel.id);
-        toggle.setAttribute("aria-expanded", "false");
-        const standalone = document.createElement("a");
-        standalone.className = "inline-html-standalone";
-        standalone.href = link.href;
-        standalone.textContent = "单独打开";
-        actions.append(toggle, standalone);
-        summary.append(document.createTextNode(" "), actions);
-        entry.append(panel);
-
-        let state = "idle";
-
-        function setOpen(open, returnToSummary = false) {
-          panel.hidden = !open;
-          entry.classList.toggle(
-            "is-expanded",
-            Boolean(entry.querySelector(".inline-html-panel:not([hidden])"))
-          );
-          const expanded = String(open);
-          toggle.setAttribute("aria-expanded", expanded);
-          link.setAttribute("aria-expanded", expanded);
-          toggle.textContent = open ? (state === "error" ? "重试加载" : "收起正文") : "展开正文";
-          if (!open && returnToSummary) {
-            summary.scrollIntoView({ behavior: "smooth", block: "start" });
-            toggle.focus({ preventScroll: true });
-          }
+        if (target instanceof HTMLDetailsElement && target.classList.contains("markdown-collapse")) {
+          target.open = true;
         }
-
-        function appendCloseFooter(target) {
-          const footer = document.createElement("div");
-          footer.className = "inline-html-footer";
-          const close = document.createElement("button");
-          close.className = "inline-html-close";
-          close.type = "button";
-          close.textContent = "收起正文并返回摘要";
-          close.addEventListener("click", () => setOpen(false, true));
-          footer.append(close);
-          target.append(footer);
-        }
-
-        async function toggleInlinePage() {
-          if (state === "loaded") {
-            setOpen(panel.hidden);
-            return;
-          }
-          if (state === "loading") return;
-
-          state = "loading";
-          toggle.disabled = true;
-          panel.replaceChildren();
-          const loading = document.createElement("p");
-          loading.className = "inline-html-status";
-          loading.textContent = "正在加载完整正文…";
-          panel.append(loading);
-          setOpen(true);
-
-          try {
-            const fetched = await fetchLinkedPage(link.href);
-            const parsed = new DOMParser().parseFromString(fetched.text, "text/html");
-            const source = parsed.querySelector(".markdown-image-gallery")
-              || parsed.querySelector("main article")
-              || parsed.querySelector("article")
-              || parsed.querySelector("main");
-            if (!source) throw new Error("linked page does not contain a readable article");
-            const body = source.cloneNode(true);
-            if (body.firstElementChild && body.firstElementChild.tagName === "H1") {
-              body.firstElementChild.remove();
-            }
-            isolateIds(body, `inline-${index + 1}`);
-            rewriteReferences(body, fetched.url);
-            body.classList.add("inline-html-body");
-            panel.replaceChildren(body);
-            appendCloseFooter(panel);
-            prepareDynamicImages(body);
-            state = "loaded";
-            setOpen(true);
-            if (window.mermaid && typeof window.mermaid.run === "function") {
-              const diagrams = Array.from(body.querySelectorAll(".mermaid"));
-              if (diagrams.length) window.mermaid.run({ nodes: diagrams }).catch(() => {});
-            }
-
-            if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
-              window.MathJax.typesetPromise([body]).catch(() => {});
-            }
-
-          } catch (error) {
-            panel.replaceChildren();
-            const message = document.createElement("p");
-            message.className = "inline-html-status inline-html-error";
-            message.textContent = `正文加载失败：${error.message}`;
-            panel.append(message);
-            appendCloseFooter(panel);
-            state = "error";
-            setOpen(true);
-          } finally {
-            toggle.disabled = false;
-          }
-        }
-
-        toggle.addEventListener("click", toggleInlinePage);
-        link.addEventListener("click", (event) => {
-          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          event.preventDefault();
-          toggleInlinePage();
+      });
+      document.querySelectorAll(".markdown-collapse-close").forEach((button) => {
+        button.addEventListener("click", () => {
+          const details = button.closest("details.markdown-collapse");
+          if (!details) return;
+          details.open = false;
+          const summary = details.querySelector("summary");
+          details.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (summary) summary.focus({ preventScroll: true });
         });
       });
+      window.addEventListener("hashchange", () => openHashTarget(true));
+      openHashTarget(false);
     })();
-
 
 
 
