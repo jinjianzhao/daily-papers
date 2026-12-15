@@ -579,6 +579,70 @@ div.pswp__img--placeholder,
 <h1 id="2026-12-论文月报">2026-12 · 论文月报</h1>
 <blockquote>重点汇报 <strong>136 篇</strong>。</blockquote>
 
+<!-- month-filter:start -->
+<style>
+.month-filter{margin:18px 0 10px;padding:12px 14px;border:1px solid #dfe7ef;border-radius:8px;background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px}
+.month-filter-label{font-weight:750;color:#334155}
+.month-filter label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.month-filter input{accent-color:#1769aa;width:16px;height:16px}
+.month-filter-hidden,.month-toc-hidden{display:none!important}
+</style>
+<div class="month-filter" id="month-direction-filter" aria-label="方向筛选">
+  <span class="month-filter-label">方向：</span>
+  <label><input type="checkbox" value="3d" checked> 3D</label>
+  <label><input type="checkbox" value="video"> 视频</label>
+</div>
+<script>
+(function () {
+  function init() {
+    var root = document.querySelector('.markdown-image-gallery') || document.body;
+    var panel = document.getElementById('month-direction-filter');
+    if (!panel) return;
+    var checks = Array.prototype.slice.call(panel.querySelectorAll('input[type="checkbox"]'));
+    function slug(text) {
+      text = (text || '').trim();
+      return text === '3D' ? '3d' : text === '视频' ? 'video' : text === '其他' ? 'others' : text;
+    }
+    function apply() {
+      var enabled = {};
+      checks.forEach(function (c) { if (c.checked) enabled[c.value] = true; });
+      var kids = Array.prototype.slice.call(root.children);
+      for (var i = 0; i < kids.length; i++) {
+        var el = kids[i];
+        if (el.tagName !== 'H4') continue;
+        var key = slug(el.textContent);
+        var hasBox = checks.some(function (c) { return c.value === key; });
+        var show = hasBox ? !!enabled[key] : true;
+        el.classList.toggle('month-filter-hidden', !show);
+        var j = i + 1;
+        while (j < kids.length && ['H2', 'H3', 'H4'].indexOf(kids[j].tagName) < 0) {
+          kids[j].classList.toggle('month-filter-hidden', !show);
+          j++;
+        }
+      }
+      kids.forEach(function (el, idx) {
+        if (el.tagName !== 'H3') return;
+        var any = false;
+        for (var k = idx + 1; k < kids.length && kids[k].tagName !== 'H3' && kids[k].tagName !== 'H2'; k++) {
+          if (!kids[k].classList.contains('month-filter-hidden')) { any = true; break; }
+        }
+        el.classList.toggle('month-filter-hidden', !any);
+      });
+      document.querySelectorAll('.toc-link').forEach(function (a) {
+        var id = decodeURIComponent(a.hash.slice(1));
+        var target = id ? document.getElementById(id) : null;
+        if (target) a.classList.toggle('month-toc-hidden', target.classList.contains('month-filter-hidden'));
+      });
+    }
+    checks.forEach(function (c) { c.addEventListener('change', apply); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- month-filter:end -->
+
 <!-- personal-todos:start -->
 <style>
 .personal-todos{margin:28px 0 32px}
