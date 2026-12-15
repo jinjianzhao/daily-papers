@@ -1,0 +1,38 @@
+{
+  "domain": "机器人数据生成",
+  "task_intro": "让机器人视频按给定动作生成并打包成训练数据。",
+  "core_idea": "把已给的动作投到画面里，生成同动作的机器人视频，核对来源后打包训练。",
+  "inputs": "头相机初始帧、场景文本、双臂同步末端执行器指令轨迹（位置、旋转、夹爪开度）及可用校准。",
+  "outputs": "带原始动作和来源信息的生成头相机视频包（H-pack），不含任务成功标签。",
+  "motivation": "机器人视频常缺少动作指令和成功验证，需要可追溯的动作条件数据。",
+  "baseline_paradigm": "主要对照是以文本和初始帧为条件的开放视频生成基线，以及纯仿真训练的下游策略。",
+  "core_paradigm": "输入初始帧、场景文本和双臂末端轨迹，投影到画面作为空间条件生成未来视频，再审计打包供续训或微调。",
+  "core_work": "构建Echo-RoboWorld，适配头相机、投影双臂末端目标，审计打包H-pack并验证下游。",
+  "contributions": [
+    "动作条件头相机视频生成",
+    "双臂末端目标投影控制",
+    "审计打包带来源的H-pack",
+    "不标任务成功的数据包"
+  ],
+  "original_figure_index": 3,
+  "original_caption": "每个H-pack保留生成的观测、源动作和片段出处；G0与G1筛选后用于Mixture-H续训或与RoboTwin演示配对，审计不验证任务成功；右侧展示投影EEF路径、终止目标和开度曲线，并与生成帧配对。",
+  "diagram_caption": "输入初始头相机帧、场景文本和双臂轨迹，先核对并投影末端目标，生成未来片段，再审计完整性与动作对齐，通过则打包成H-pack供下游训练，不通过则剔除。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.18985v1/fig_platform.png",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.18985/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人数据生成"
+    ],
+    "task_intro": [
+      "机器人",
+      "动作"
+    ],
+    "core_idea": [
+      "机器人",
+      "画面"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。"
+}

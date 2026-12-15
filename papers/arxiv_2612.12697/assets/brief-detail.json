@@ -1,0 +1,37 @@
+{
+  "domain": "视频角色替换",
+  "task_intro": "在直播视频里把表演者换成参考图里的角色",
+  "core_idea": "把生成分两段流水线，每段用自己刚生成的最清晰画面作参考，省去等待和重复计算",
+  "inputs": "实时摄像头视频流、单张参考角色图和固定替换指令",
+  "outputs": "保留原动作和场景的实时替换视频流，480×832、24 fps",
+  "motivation": "现有方法难以同时跟随每帧动作、保持角色外观一致并满足直播低延迟。",
+  "baseline_paradigm": "原有流式方案以同噪声历史作条件并缓存驱动历史，作为对照起点。",
+  "core_paradigm": "用参考图和当前帧动作逐帧去噪，两阶段流水接力生成并更新目标历史。",
+  "core_work": "提出双流非对称注意力、阶段局部强制与跨时间步微调，并合成配对数据。",
+  "contributions": [
+    "两阶段流水历史读取规则",
+    "双流非对称注意力",
+    "跨时间步微调训练法",
+    "合成配对视频数据管线"
+  ],
+  "original_figure_index": -1,
+  "original_caption": "资料未提供配图。",
+  "diagram_caption": "参考图和摄像头帧先编码成当前动作表示，两段去噪接力生成目标画面，解码后按输入节拍输出视频流。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "",
+  "source_version": "v2",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.12697/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "视频角色替换"
+    ],
+    "task_intro": [
+      "参考图",
+      "角色"
+    ],
+    "core_idea": [
+      "画面"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

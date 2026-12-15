@@ -1,0 +1,38 @@
+{
+  "domain": "机器人视频预测",
+  "task_intro": "预测机器人动作后画面会怎么变化",
+  "core_idea": "从以往操作视频里挑出相关片段，帮模型看懂动作会让画面怎么变",
+  "inputs": "当前多视角图像、末端位姿、要预测的未来动作序列，以及同设置历史视频—动作片段",
+  "outputs": "未来多视角视频；接入策略时输出候选动作的视觉预览",
+  "motivation": "同一动作在不同机器人上画面效果不同，模型难通用和适应新场景",
+  "baseline_paradigm": "现有方法用校准片段和最近历史建立动作与画面的对应。",
+  "core_paradigm": "用挑选出的历史片段作上下文，让模型预测动作后的画面，训练与推理共用同一选择机制。",
+  "core_work": "提出DejaWorld，学习挑选相关历史片段作上下文，并接入策略预览动作。",
+  "contributions": [
+    "提出上下文选择框架",
+    "无需更新参数即可适应",
+    "预测随经验积累提升",
+    "策略预览提升任务成功率"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "部署时冻结选择器从经验库检索至多K−1个历史片段，与紧邻当前状态的片段组成上下文供世界模型预测；训练时交替更新选择器和世界模型。",
+  "diagram_caption": "策略提出候选动作计划，选择器检索历史片段组成上下文，世界模型预测候选动作的未来视频，策略审阅预览后决定执行或修改，交互再存入经验库。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.15199v1/method_arxiv.png",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.15199/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人视频预测"
+    ],
+    "task_intro": [
+      "机器人",
+      "画面"
+    ],
+    "core_idea": [
+      "画面",
+      "动作"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

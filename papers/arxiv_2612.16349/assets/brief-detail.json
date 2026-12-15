@@ -1,0 +1,35 @@
+{
+  "domain": "视频生成加速",
+  "task_intro": "让视频生成模型更快地生成视频。",
+  "core_idea": "大部分区域不细算，改用提前记住的注意力分布补上，减少计算又不丢画质。",
+  "inputs": "文本提示、随机种子、分辨率与时长等生成条件；按层按头离线校准的空间模板。",
+  "outputs": "生成的视频帧序列。",
+  "motivation": "全注意力计算开销太大，已有稀疏做法会丢掉部分注意力，画面细节变差。",
+  "baseline_paradigm": "以块稀疏注意力为起点：只在少量重要块上算精确注意力，其余块直接丢弃并重新归一化。",
+  "core_paradigm": "先用池化分数挑出少量重要区域做精确注意力，未选区域用校准好的逐头空间模板按估计权重补回，再用查询相关的门控融合两路结果。",
+  "core_work": "提出用共享空间模板补回未精算区域的稀疏注意力，并做成高效内核。",
+  "contributions": [
+    "按区域分离质量与内部布局",
+    "发现并利用逐头共享空间模式",
+    "约10%精算仍接近稠密效果",
+    "多模型验证并显著加速"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "用合成注意力矩阵对比各方法如何处理未选中的区域：红色为精确计算，绿色为模板重建。",
+  "diagram_caption": "用户输入提示与生成条件先被编成条件表示，再在逐步去噪循环里由稀疏注意力完成自注意力计算，采样结束后解码成视频帧。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.16349v1/regional_formulations.png",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.16349/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "视频生成加速"
+    ],
+    "task_intro": [
+      "视频",
+      "模型"
+    ],
+    "core_idea": []
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

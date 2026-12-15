@@ -1,0 +1,38 @@
+{
+  "domain": "视频三维生成",
+  "task_intro": "从视频生成每帧贴合画面的立体网格",
+  "core_idea": "每帧用紧贴物体的空间范围沿视线移动，对齐画面并跨帧保持一致。",
+  "inputs": "单目视频、单张图像或多视角帧及对象掩码；真实视频还需焦距估计。",
+  "outputs": "每帧与输入相机像素贴合的带纹理网格；可拟合成单一拓扑，或组合成4D场景。",
+  "motivation": "现有方法整段共用一个大框，大幅运动时分辨率低，跨帧特征也易混。",
+  "baseline_paradigm": "现有4D生成器把整段序列放在一个共享的规范框里生成，作为主要对照起点。",
+  "core_paradigm": "每帧在沿相机射线锚定的紧框中生成，用框标记联合预测相对尺度并跨帧交换信息，再生成网格。",
+  "core_work": "作者提出Mosaic4D，逐帧射线锚定紧框联合求解并支持场景分解组合。",
+  "contributions": [
+    "射线锚定的逐帧紧框生成",
+    "框标记预测相对尺度与深度",
+    "统一支持单图多视角和动态",
+    "可分解视频生成4D场景"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "展示把移动对象分割补全、逐对象生成并与静态背景组合成场景，以及联合优化每帧框并生成网格的流程。",
+  "diagram_caption": "先分割补全并重建静态背景，再提取逐像素特征建立初始框，反复预测框范围与相对尺度，随后联合生成结构、形状和纹理，放回相机并可拟合单一拓扑，最后按需对齐组合成场景。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.18685v1/pptx_v17_c.png",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.18685/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "视频三维生成"
+    ],
+    "task_intro": [
+      "画面",
+      "视频"
+    ],
+    "core_idea": [
+      "画面",
+      "物体"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

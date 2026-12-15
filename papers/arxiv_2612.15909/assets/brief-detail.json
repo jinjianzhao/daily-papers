@@ -1,0 +1,38 @@
+{
+  "domain": "视频生成与相机控制",
+  "task_intro": "让生成的视频按给定相机运动改变视角。",
+  "core_idea": "把相机变化看成可相乘的变换，让多个动作连起来也保持前后一致。",
+  "inputs": "源视频和若干目标场景上下文视图",
+  "outputs": "跟随源视频相机运动的新场景视频",
+  "motivation": "只凭一对视图学到的动作，合起来可能全局不一致，简单相加也表达不了顺序。",
+  "baseline_paradigm": "先前潜动作模型XFactor靠逐对视图学动作，并用相加或显式正则来组合；另与以估计相机位姿为条件的方法对照。",
+  "core_paradigm": "先用新视角合成重建训练出把视图变化表示为矩阵的编码器，再固定它并接到预训练视频扩散模型上，用源视频提供相机运动、上下文视图提供目标场景。",
+  "core_work": "提出用可相乘矩阵表示相机变化并直接用于跨视图注意力，再迁移到视频扩散模型。",
+  "contributions": [
+    "提出矩阵式潜动作注意力",
+    "仅用重建损失学可组合顺序动作",
+    "迁移到视频扩散模型做相机控制",
+    "支持更多视图与更长视频泛化"
+  ],
+  "original_figure_index": 3,
+  "original_caption": "把20°转向和向前移动按两种顺序组合，比较生成结果的最终帧与位移方向差异；XFactor相加得到相同视频，LTA能反映顺序带来的差异。",
+  "diagram_caption": "源视频经动作编码变成相机运动序列，与场景上下文视图一起送入视频生成主干，按序列合成连续帧；续写时把末尾帧并入上下文继续生成。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.15909v1/order_composition_onecol.png",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.15909/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "视频生成与相机控制"
+    ],
+    "task_intro": [
+      "相机",
+      "视角"
+    ],
+    "core_idea": [
+      "动作",
+      "相机"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

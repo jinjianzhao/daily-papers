@@ -1,0 +1,37 @@
+{
+  "domain": "铰接物体重建",
+  "task_intro": "从多个姿态的点云重建可动部件的形状和运动。",
+  "core_idea": "让同一部件在不同姿态下用同一套简单几何表示，再据此算出它怎么动。",
+  "inputs": "同一物体在多个可动状态下的无序点云，仅用三维坐标，不要求时序和点对应。",
+  "outputs": "跨状态共享的几何基元、运动分组、每组关节轴和各状态关节参数。",
+  "motivation": "逐状态处理会得到不一致的部件划分，难以稳定恢复关节运动。",
+  "baseline_paradigm": "现有前馈方法把每个状态的点云单独处理，分别预测一套几何基元。",
+  "core_paradigm": "先用一次前馈预测跨状态共享的几何基元和运动分组，再由共享关节轴生成各状态姿态，可选地用多状态观测精修。",
+  "core_work": "提出前馈框架，从多状态点云联合预测共享基元、运动分组和关节运动。",
+  "contributions": [
+    "共享基元分解的任务设定",
+    "状态一致的前馈分解框架",
+    "用分解辅助关节运动估计",
+    "机器人操作与资产生成演示"
+  ],
+  "original_figure_index": 3,
+  "original_caption": "每个状态的点云先编码成几何基元特征和运动特征，跨状态交换信息后预测共享基元、运动组和螺旋运动，再生成各状态下的物体分解。",
+  "diagram_caption": "流程为：输入多状态点云，逐状态提取基元特征，跨状态对齐后预测共享几何与分组螺旋运动，把组运动应用到参考基元得到各状态分解，最后可选地用全部状态点云修正几何与运动并输出。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.10413v1/fig3-model.png",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.10413/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "铰接物体重建"
+    ],
+    "task_intro": [
+      "点云",
+      "形状"
+    ],
+    "core_idea": [
+      "几何"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。"
+}
