@@ -8,12 +8,7 @@
   "baseline_paradigm": "现有后训练流程，如 DiffusionART 的组均值方向和 DiffusionNFT 的逐样本回归，作为主要对照起点。",
   "core_paradigm": "先在同一条件或同一状态下采样一组样本，用奖励重加权构造目标分布，再在固定特征空间计算匹配方向，最后把方向回归成速度场更新。",
   "core_work": "提出FlowRDM，将流模型后训练转为特征空间的奖励加权分布匹配。",
-  "contributions": [
-    "无需奖励梯度的后训练框架",
-    "把分组扩展到同一状态的动作比较",
-    "给出表示与核的选用经验配方",
-    "在图像视频和机器人上统一验证"
-  ],
+  "contributions": [],
   "original_figure_index": 0,
   "original_caption": "把同一组六个样本按奖励重新加权，圆面积表示概率质量，暖色和冷色区分高于与低于平均奖励；在固定特征中阴影表示 MMD witness、箭头表示其梯度；再把这些方向拉回样本空间得到位移，用来移动模型所拟合的速度目标。",
   "diagram_caption": "用户输入被整理成条件与初始样本，已部署流模型据此采样出候选媒体或动作；候选输出经执行器或过滤器处理后交由环境执行，环境返回新状态和结果，作为下一轮条件继续循环，直到达到停止条件时整理最终输出。",
@@ -33,5 +28,12 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.16508/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.16508/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.16508v1",
+    "source_hash": "b2ca86ac395472337791ebae5a376b17bcade008e1c997bb4a0248d69a6bb97b",
+    "item_ids": []
+  }
 }

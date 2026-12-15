@@ -8,12 +8,7 @@
   "baseline_paradigm": "报告的主要对照是前馈式3DGS和逐场景优化3DGS：前者由网络直接预测场景，后者按场景单独优化。",
   "core_paradigm": "先用多视图估计深度并聚成相机前方稀疏体素，在1K分辨率建基础高斯场景，再逐级注入2K/4K特征，并用输入视角渲染误差修正，最后渲染新视角。",
   "core_work": "提出4K4World，从少于10张4K图约2秒重建可4K渲染的高斯场景。",
-  "contributions": [
-    "相机视锥内非均匀稀疏网格",
-    "逐级加入2K/4K细节",
-    "按渲染误差反复修正",
-    "仅用DL3DV训练并跨数据集评测"
-  ],
+  "contributions": [],
   "original_figure_index": 0,
   "original_caption": "流程先构建透视感知的视锥体素网格完成基础重建，再在同一网格上以残差逐步引入2K、4K图像特征，最后用前馈精化器按多尺度渲染误差迭代修正体素特征。",
   "diagram_caption": "输入图像和位姿先估计深度、形成共享点云与源视角对应；点云进入稀疏视锥体素并聚合特征，解码基础高斯；随后注入2K/4K特征更新高斯，再按输入视角重渲染残差回传修正1–2次，最后渲染目标新视角。",
@@ -33,5 +28,12 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.01299/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.01299/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "unavailable",
+    "source_url": "https://arxiv.org/html/2612.01299v1",
+    "source_hash": "8686754d8fe03de53dcc962179ed812e4fb9c2ff627b5609b0275deae8421bdb",
+    "item_ids": []
+  }
 }

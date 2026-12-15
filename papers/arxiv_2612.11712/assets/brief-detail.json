@@ -9,10 +9,9 @@
   "core_paradigm": "用大规模图像-程序数据微调视觉语言模型，再以执行结果作为奖励强化，推理时单次生成程序并执行",
   "core_work": "构建几何语言与61.7万三元组数据集，训练单次前向生成3D程序的模型",
   "contributions": [
-    "提出GeoFunc统一几何语言",
-    "构建CAS-600K数据集与基准",
-    "训练Code-Any-Shape模型",
-    "分层执行奖励强化学习"
+    "作者提出统一的几何功能语言 GeoFunc，用 11 个类别下共 86 个词的一套词汇，覆盖 CAD、网格和程序化建模三类建模方式。因为每个功能都明确、执行结果确定、表达也做了统一规范化，训练目标更一致，用到的词元也更省。",
+    "作者构建两个数据集：CAS-600K 和 CAS-Bench。CAS-600K 有 61.7 万组图片、三维模型和程序代码的配对数据，都经过实际执行验证，来源是把 24 个公开数据集转换过来，或由能自动安排和执行多个步骤的流程编写。其中包含约 38.6 万个互不相同的程序骨架，横跨五个领域、1.98 万个类别。CAS-Bench 则用于更全面地评估生成不同 3D 程序的效果。",
+    "作者提出 Code-Any-Shape 模型：它是一个视觉-语言模型，输入一张图片，一次就能输出对应的 GeoFunc 程序。它通过配对数据和分层次的奖励信号来学习图片与程序之间的对应关系，从而在花费更低的情况下取得更高的几何准确度。"
   ],
   "original_figure_index": 4,
   "original_caption": "在 CAS-Bench 的 20 个测试项（每个域四项）上的准确率与成本：F@0.02 对每个对象的边际推理成本。形状表示方法，括号表示推理强度，未标记的运行使用默认设置。蓝线为先前方法的 Pareto 前沿，虚线为 Code-Any-Shape 的水平。成本：官方 API 列表价格或每 GPU 小时 1.09 美元。",
@@ -34,5 +33,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。",
-  "task_style": "plain-sentence-v1"
+  "task_style": "plain-sentence-v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.11712v1#S1.I1",
+    "source_hash": "c89cb89c262ed6d9e0bc8b8ee6fd373b5d89e99691641525e9cbbd6dc52a1454",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

@@ -1,0 +1,19 @@
+{
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.13504v1#S1.I1",
+    "source_hash": "1b9cafa5ec0bfc82828a05c8e5b26fe15112f993006aa848c2d430828f90db49",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  },
+  "contributions": [
+    "作者在自回归视频世界模型中，逐个关注单元（每个注意力头）研究记忆怎么设计。这些单元可以只看详细的原始证据，也可以只看压缩后的时间上下文，或者两者都看。",
+    "作者提出了 AptMem 和 Response-based Head Allocation，用在冻结不训练的主干网络上。做法是让学出来的摘要和原始样例一起提供互相补充的历史信息，再根据输出误差、保留的 KV 存储量和视频评测结果来决定每个注意力头该用哪种信息。这里说的 KV 是指模型运行时保存的中间数据。",
+    "在 WBench 上，作者的这种分配方式在总体表现上保持和用完整历史相当的水平，五个评测维度里有四个有所提升。另外单独做的性能测量显示，在相同的注意力计算后端下，延迟和峰值内存都更低。"
+  ],
+  "source_version": "v1"
+}

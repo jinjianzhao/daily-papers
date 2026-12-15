@@ -9,10 +9,9 @@
   "core_paradigm": "观测和动作token走全层，未来token只在前两层和最后几层更新并读取细化观测；训练推理路由一致",
   "core_work": "设计边界锚定稀疏深度路由，在三种WAM范式验证",
   "contributions": [
-    "提出稀疏深度路由",
-    "边界锚定层选择",
-    "跨范式一致路由",
-    "训练算力最多降2.04倍"
+    "作者指出，从视频生成沿用下来的“所有层都做同样多的计算”这种结构有问题。他们发现，后面用来想象未来的部分，可以直接建立在已经为动作预测调整过的观察表示之上，这样想象未来所需的计算量能大幅减少。",
+    "作者提出了 LeanWAM。它让同一个主干网络里的不同层做不同程度的计算：在边界位置集中计算，深处只保留稀疏的计算，从而形成不对称的计算分布。这样做保留了原有主干的架构、预测目标和训练目标，也没有增加参数。",
+    "作者在 LIBERO、RoboTwin 2.0 和真实机器人任务上测试了 LeanWAM，覆盖多种不同的 WAM 范式，证明它有效。训练时计算量最多减少到原来的约 1/2.04，同时任务成功率保持不降或有所提升。进一步分析还说明，把计算集中在边界层附近这一点很重要。"
   ],
   "original_figure_index": 0,
   "original_caption": "对比全深度WAM与LeanWAM的token处理：全深度中观测、动作、未来token都经过所有层，未来token每层读取观测；LeanWAM中未来token只在少数层更新，其余层原样传递，重新汇入后读取细化后的观测表示。",
@@ -34,5 +33,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "task_style": "plain-sentence-v1"
+  "task_style": "plain-sentence-v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.02077v1#S1.I1",
+    "source_hash": "0aa69fb1a3d31ebdd69ef144c8f426ba110192de2e2ddbe7a1bcd7be6a978f54",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

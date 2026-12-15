@@ -9,10 +9,9 @@
   "core_paradigm": "先用池化分数挑出少量重要区域做精确注意力，未选区域用校准好的逐头空间模板按估计权重补回，再用查询相关的门控融合两路结果。",
   "core_work": "提出用共享空间模板补回未精算区域的稀疏注意力，并做成高效内核。",
   "contributions": [
-    "按区域分离质量与内部布局",
-    "发现并利用逐头共享空间模式",
-    "约10%精算仍接近稠密效果",
-    "多模型验证并显著加速"
+    "把画面区域对结果的影响分成两部分：这个区域整体有多重要，以及内部哪些位置更重要。由此统一分析已有的省计算方法，并发现不同处理通道会在多帧、多个视频中重复采用类似的分配方式。",
+    "提出一种计算方法：重点区域精确计算，其余区域用经过校正的模板补回信息；不同视频帧还能共用部分汇总结果，从而降低计算量。",
+    "分析按模板补回信息在什么情况下，比直接忽略那些区域的信息更准确；检查实际的信息分配情况，并在三个视频生成模型上验证，最大模型有330亿个参数。"
   ],
   "original_figure_index": 0,
   "original_caption": "用合成注意力矩阵对比各方法如何处理未选中的区域：红色为精确计算，绿色为模板重建。",
@@ -31,5 +30,16 @@
     "core_idea": []
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.16349/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.16349/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.16349v1#S1.I1",
+    "source_hash": "539d9f931beb7ec6c444306b6581ab21591261cc6f62210bc6ef0e372ca2cd81",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

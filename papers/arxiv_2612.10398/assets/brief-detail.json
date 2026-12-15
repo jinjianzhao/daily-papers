@@ -9,10 +9,9 @@
   "core_paradigm": "冻结前端给出粗略点图与上下文，经收缩体素化编码、体素Transformer融合，剪枝成稀疏场景状态，再由稀疏卷积解码器上采样为有向点",
   "core_work": "构建收缩体素化、体素Transformer与稀疏表面解码器整合多视图几何",
   "contributions": [
-    "结构化稀疏场景状态",
-    "无参数三维位置嵌入",
-    "占用剪枝渐进上采样解码",
-    "可适配多个几何前端"
+    "作者提出了 VSurf 这个一次前向计算就能出结果的框架。它把多视角拍摄得到的存在噪声的几何信息整理到一起，组织成按空间位置排布的场景状态，用来重建出前后一致的三维表面。",
+    "作者设计了一套整理几何信息的办法，由三部分组成。第一步把几何信息压缩、收拢进按格子划分的空间里，也就是收缩式体素化。第二步让每个格子的信息与全局所有格子的信息互相参照。第三步是结合几何信息来融合各处上下文。",
+    "作者做了大量实验，结果表明 VSurf 在多个公开测试集上几何更准，表面朝向也更一致。换用不同的几何特征提取前端时，它的表现也都能稳定提升。"
   ],
   "original_figure_index": 0,
   "original_caption": "系统流程：冻结几何前端从无位姿多视图图像提取点图与上下文，经收缩体素化、体素Transformer融合和占用剪枝得到结构化场景状态，再解码为表面对齐的有向点。",
@@ -34,5 +33,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。",
-  "task_style": "plain-sentence-v1"
+  "task_style": "plain-sentence-v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.10398v1#S1.p6.1",
+    "source_hash": "e9ec3f9e5db3bcd111ebe61d4dd022bd362df3e6f66474d5e1bd357d20d8c1d9",
+    "item_ids": [
+      "S1.p6.1-item-1",
+      "S1.p6.1-item-2",
+      "S1.p6.1-item-3"
+    ]
+  }
 }

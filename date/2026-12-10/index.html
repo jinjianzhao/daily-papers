@@ -583,83 +583,58 @@ div.pswp__img--placeholder,
 <h4 id="freeground-unifying-3d-free-space-and-object-grounding-with-gaussian-mixture-models" data-title-in-image="true">FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14271/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14271/assets/overview.svg" alt="" loading="lazy" width="2614" height="1204"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-14271-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维场景理解</li><li><strong>介绍：</strong> 根据照片和文字，找到物体或空位的三维位置。</li><li><strong>输入：</strong> 多视图RGB图像、自然语言查询，以及可选的参考视角</li><li><strong>输出：</strong> 连续3D高斯混合密度；可读出文本、3D框/区域或2D点</li></ul>
-<p><strong>核心idea：</strong> 把查询对应的三维位置表示成空间中的浓淡分布，而不是一个框，所以能表达空地、表面和多个可能位置</p>
+<ul><li><strong>输入：</strong> 多视图RGB图像、自然语言查询，以及可选的参考视角</li><li><strong>输出：</strong> 连续3D高斯混合密度；可读出文本、3D框/区域或2D点</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法多只定位物体，少数定位空地的方法仅用单张图，无法处理遮挡。</p>
-<p><strong>本文baseline范式：</strong> 基线流程：先检测物体再匹配查询，或从单张图预测可见点。</p>
-<p><strong>本文核心范式：</strong> 多视图图像与几何特征融合，语言模型理解查询输出定位标记，解码器以深度为锚生成3D高斯混合密度。</p>
 <p><strong>本文核心工作：</strong> 提出用三维高斯混合密度统一定位物体/表面/自由空间，构建320万问答-密度数据集</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>统一自由空间/表面/物体定位</li><li>构建320万问答-密度数据集</li><li>多视图融合推理遮挡与歧义</li></ul>
-<p><strong>图示说明：</strong> 多视图RGB经语义编码和几何基模提取特征，门控融合后由MLLM主干读取查询并生成grounding token，解码器以patch射线和深度分箱产生每视图带权高斯，经几何汇总得到统一坐标的高斯混合密度，再由密度读取输出框或点。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出一个叫 FreeGround 的模型。别人给一句自然语言，比如描述某块空地方或者某个物体，它能把这句描述对应到整个多视角场景中一块连续的三维空间上。好处是空地方和物体都能这样对应。</li><li>作者做了一套可以批量处理的流程，叫 FreeGroundKit。它把已经标注好的三维扫描场景自动变成问题，并给出对应的答案。所谓答案，是场景里每个位置该有多“实”的一个连续数值，而问题怎么问参考了认知科学里的模型。用这套流程，作者生成了用于训练的数据集 FreeGroundQA。它包含 320 万组问题和对应数值，覆盖 1182 个室内场景和 130 个桌面场景。作者还单独做了一个测试集 FreeGroundQA-test，是人工挑选整理出来的。</li><li>作者做了大量测试，涵盖三件事：在三维场景里用一句话指出空地方、用一句话指出某个物体、以及在二维图像上指出位置。测试显示，同一个模型在这三种情况下都表现不错。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14271/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14271/assets/brief-original.svg" alt="多视图图像和几何特征经门控融合进入语言模型，输出文本和定位标记，解码器以深度为锚生成高斯权重，形成场景密度。" loading="lazy"></a><span class="image-caption">多视图图像和几何特征经门控融合进入语言模型，输出文本和定位标记，解码器以深度为锚生成高斯权重，形成场景密度。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.14271v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.14271">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.14271">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.14271v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.14271">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.14271">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.14271v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.14271/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h3 id="视频">视频</h3>
 <h4 id="exploring-visual-representations-for-world-action-models" data-title-in-image="true">Exploring Visual Representations for World-Action Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.12528/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.12528/assets/overview.svg" alt="" loading="lazy" width="2600" height="977"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-12528-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人控制</li><li><strong>介绍：</strong> 让机器人根据画面和指令，决定接下来怎么动。</li><li><strong>输入：</strong> 机器人当前图像、语言指令和本体状态；训练时另需动作与未来帧数据。</li><li><strong>输出：</strong> 未来状态表示与动作块，机器人执行动作</li></ul>
-<p><strong>核心idea：</strong> 比较多种看图方式，发现关注物体和动作、少记背景细节，能让机器人更适应新场景。</p>
+<ul><li><strong>输入：</strong> 机器人当前图像、语言指令和本体状态；训练时另需动作与未来帧数据。</li><li><strong>输出：</strong> 未来状态表示与动作块，机器人执行动作</li></ul>
 <p><strong>本文核心动机：</strong> 像素重建潜变量保留背景、光照和噪声等无关细节，场景稍变策略就失效</p>
-<p><strong>本文baseline范式：</strong> 以视频生成器重建潜变量作为状态的原有世界-动作模型</p>
-<p><strong>本文核心范式：</strong> 冻结主视觉编码器把当前帧变成状态，世界Transformer预测未来世界特征并由第二空间预测作条件，动作专家据此去噪生成动作块</p>
 <p><strong>本文核心工作：</strong> 受控训练百余个同架构模型比视觉空间，提出特征强制对齐第二空间并大规模预训练</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>构建百余模型受控比较六种视觉空间</li><li>发现表示潜变量域外泛化更好</li><li>第二空间作训练目标优于作输入</li><li>提出特征强制方法并大规模预训练验证</li></ul>
-<p><strong>图示说明：</strong> 相机帧、指令与本体合成统一输入，经冻结主编码器得到当前状态；世界Transformer预测未来世界特征，并结合第二空间预测作条件；动作专家去噪生成动作块，机器人执行后把新图像与本体状态送回循环。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者做了一项受控研究，考察视觉状态空间在世界-动作模型中怎么用。作者在训练数据覆盖的范围内和范围外分别测试了六种状态空间，结果显示，那种让模型学出能概括图像内容的内部表示的表示型空间，比那种要求模型重建原图的内部表示的表示型空间，在遇到没见过的情形时表现更好。</li><li>作者系统比较了五种把两个空间结合起来的方式。结果显示，表示型空间应当被用作训练时让模型模仿的目标，而不是作为模型的输入。作者还把 Dino Forcing 方法扩展到任意第二个空间，称为 Feature Forcing；在这五种方式里，它在遇到没见过的情形时的表现和花费之间取得了最好的平衡。</li><li>按照上述发现，作者用约 2.4 万小时的机器人数据预训练了一个世界-动作模型。这个模型的表现超过了只用其中任一空间预训练的模型，并在 RoboTwin 2.0、RoboCasa 上取得当前最好的结果；在 RoboDojo 上，它也在不依赖记忆的机器人操作策略中取得当前最好的结果。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.12528/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.12528/assets/brief-original.svg" alt="每种表示潜变量都比两个重建潜变量更常成功，域外尤甚。左：AgiBot 预训练动作损失随训练计算量的变化（不含冻结编码器）；空心圆标记某一空间在 40k 步达到 Wan VAE 损失的位置（×）。右：RoboTwin 在干净（C2C）与随机化（C2R）场景中的成功率（%），以及 LIBERO-Plus 成功率（%）。" loading="lazy"></a><span class="image-caption">每种表示潜变量都比两个重建潜变量更常成功，域外尤甚。左：AgiBot 预训练动作损失随训练计算量的变化（不含冻结编码器）；空心圆标记某一空间在 40k 步达到 Wan VAE 损失的位置（×）。右：RoboTwin 在干净（C2C）与随机化（C2R）场景中的成功率（%），以及 LIBERO-Plus 成功率（%）。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.12528v2">arXiv</a> · <a href="https://huggingface.co/papers/2612.12528">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.12528">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.12528v2">arXiv</a> · <a href="https://huggingface.co/papers/2612.12528">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.12528">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.12528v2#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.12528/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="kairos3-2-steerability-centric-scaling-of-world-action-pretraining-for-reliable-embodied-agents" data-title-in-image="true">Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.00978/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.00978/assets/overview.svg" alt="" loading="lazy" width="2785" height="1080"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-00978-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人控制</li><li><strong>介绍：</strong> 让机器人按照人的指令，完成相应的操作。</li><li><strong>输入：</strong> 当前指令及可选演示、机器人观测、历史视频和机器人状态</li><li><strong>输出：</strong> 可直接执行的动作块</li></ul>
-<p><strong>核心idea：</strong> 让模型真正听懂当前指令，并能在不同身体上执行动作。</p>
+<ul><li><strong>输入：</strong> 当前指令及可选演示、机器人观测、历史视频和机器人状态</li><li><strong>输出：</strong> 可直接执行的动作块</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法懂做什么却难可靠执行，也容易忽略指令。</p>
-<p><strong>本文baseline范式：</strong> 原有基础world-action架构中Video DiT与Action DiT通过掩码注意力交互。</p>
-<p><strong>本文核心范式：</strong> 用分层指令树提供多粒度监督，联合去噪潜在动作与统一动作空间动作，并由世界模型评估候选动作后执行。</p>
 <p><strong>本文核心工作：</strong> 构建20万小时预训练数据和以可操控性为中心的世界动作模型。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>分层指令树监督</li><li>32维潜在与256维真实动作</li><li>跨本体统一动作空间</li><li>世界模型辅助选动作</li></ul>
-<p><strong>图示说明：</strong> 指令与观测先经VLM和状态编码形成条件，Video DiT一次前向缓存未来特征；动作DiT联合去噪潜在与真实动作，输出动作块；可选世界模型预测候选视觉结果并择优，再将动作前缀映射到目标本体执行，新观测与状态回写。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出了一种以“好不好操控”为核心的大规模预训练方法，它利用从第一人称视角拍摄的视频来学习，并把这种预训练的数据量扩大到20万小时。这样做的目标是让通用的自动化系统能学会各种物理操作本领，并且能可靠地调用、组合这些本领。</li><li>作者构建了分层的指令树，覆盖从大到小多个时间尺度上的任务描述，同时配上两种动作表示：一种是把动作压缩成由32个数字组成的简写形式，另一种是由256个数字组成的更完整的动作描述。这些材料为两条能力提供有结构的训练依据：一是听懂指令，二是在不同形态的机器人上完成物理动作。</li><li>作者提出了Latent2Real方法，作用是把大规模学到的、尚未落到实处的动作经验变成机器人真正能执行的控制动作。具体做法是把两层模型嵌套在一起：一层放在另一层里面，两者只共享一部分参数；同时一次就预测出未来的视频画面，并让前面那种简写动作和真实的物理动作一起被逐步修正、对齐。</li><li>作者开发了一个能根据动作预测结果的世界模型，用来预判一个动作执行后会发生什么，成功执行和失败执行的情形它都会预测。系统先评估这些预测出的结果，再在若干候选动作里挑一个来执行，从而让执行行为在推理阶段自己变好。这个过程是在负责决策的模型和负责执行的部件构成的闭环里完成的，不需要更新基础策略的参数。</li><li>作者称，把Latent2Real扩展到20万小时的预训练数据后，真实机器人上少量示范的成功率提高到75.0%，而只用真实数据预训练时为50.0%。同时，这一做法还带来了很强的分布外泛化能力、零样本能力和单次示范迁移能力，并在PAI-Bench-G基准上取得了领先的具身视频生成表现，分别是Domain/VQA 94.07、Overall 85.54。在LIBERO、LIBERO-Plus、RoboTwin 2.0和RoboCasa50这四个基准上，Kairos 3.2只用一个统一的模型权重，就超过了此前所有通用模型，并且能与针对单个基准专门优化的模型打成平手或超过它们。此外，再配合一个只在必要时才介入的自动化决策程序，它在LIBERO-Plus上取得96.5%、在RoboTwin 2.0上取得90.6%（使用世界模型挑选动作时达到91.3%）、在RoboCasa50上取得84.2%，在这三个基准上创下新的总体最好成绩。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.00978/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.00978/assets/brief-original.png" alt="Kairos 3.2 数据管线概览：数据收集、视频质量筛选、指令树构建与标注、latent-action 提取、HandMesh 重建和机器人动作过滤。指令树面板展示一个演示在三个时间深度上的情况。指令树构建后，latent-action 提取和 HandMesh 重建并行运行；动作过滤检查机器人 episode。筛选分数、树高度、latent 值和关节轨迹均为示意。" loading="lazy"></a><span class="image-caption">Kairos 3.2 数据管线概览：数据收集、视频质量筛选、指令树构建与标注、latent-action 提取、HandMesh 重建和机器人动作过滤。指令树面板展示一个演示在三个时间深度上的情况。指令树构建后，latent-action 提取和 HandMesh 重建并行运行；动作过滤检查机器人 episode。筛选分数、树高度、latent 值和关节轨迹均为示意。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.00978v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.00978">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.00978">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.00978v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.00978">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.00978">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.00978v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.00978/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="program2video-visual-programs-as-a-unified-vocabulary-for-controllable-video-generation" data-title-in-image="true">Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13678/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13678/assets/overview.svg" alt="" loading="lazy" width="2600" height="1106"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-13678-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成与编辑</li><li><strong>介绍：</strong> 按要求生成视频，并控制里面的物体怎么动。</li><li><strong>输入：</strong> 自然语言请求、可选起始图或待编辑源视频；由用户或LLM智能体编写并修订DSL视觉程序。</li><li><strong>输出：</strong> 控制视频和编译器报告，最终生成或编辑后的视频。</li></ul>
-<p><strong>核心idea：</strong> 把想要的运动写成简单程序，先看预览再动手改，最后按计划生成画面。</p>
+<ul><li><strong>输入：</strong> 自然语言请求、可选起始图或待编辑源视频；由用户或LLM智能体编写并修订DSL视觉程序。</li><li><strong>输出：</strong> 控制视频和编译器报告，最终生成或编辑后的视频。</li></ul>
 <p><strong>本文核心动机：</strong> 文字提示管不住位置、运动和时序，轨迹等控制又难写难改。</p>
-<p><strong>本文baseline范式：</strong> 基线产品：以Wan2.2-Fun-Control等视频扩散Transformer直接按控制视频和文本生成，是主要对照起点。</p>
-<p><strong>本文核心范式：</strong> 文字经LLM写成视觉程序，编译器推导运动、物理和相机得到关键帧与报告，光栅化为可预览控制视频，再送冻结的视频扩散模型生成。</p>
 <p><strong>本文核心工作：</strong> 作者设计视觉程序语言与编译器，并用动态图形数据微调视频模型。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>视觉程序统一控制词汇</li><li>DSL编译器与检查报告</li><li>动态图形精确配对数据</li><li>真实视频程序编辑</li></ul>
-<p><strong>图示说明：</strong> 文字请求经LLM智能体写成视觉程序，编译器解算运动、物理与相机投影，输出关键帧和报告；光栅化器按身份色与深度画成控制视频，连同颜色绑定文本和可选起始图送入视频生成器，输出符合控制几何与时序的视频。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者把可视化程序当作一套控制用语，用来在一个控制视频里统一规定多个对象怎么摆放、什么时候动、怎么旋转、离镜头多远、镜头怎么移动，以及发生哪些物理事件。作者还改造了一个视频生成模型，让它照着这套用语生成视频，也包括按用户输入的视频来做编辑。</li><li>作者设计了一种程序语言和配套的编译工具，用户或大语言模型可以用它编写和修改程序。只要选定少数几个可预期的选项，物理效果、镜头投影和前后遮挡就会随之确定。</li><li>作者从专业的动态图形模板中提取训练数据，把渲染好的视频和它对应的精确关键帧配成一对。作者还在动态图形和真实视频上评估了控制效果、编辑效果和编写程序的效果。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13678/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13678/assets/brief-original.png" alt="Program2Video 概览。推理（上）：LLM agent 根据文本 prompt 用我们的 DSL 编写视觉程序，编译器将其展开为关键帧，光栅化器将其绘制为控制视频。agent 根据该预览和编译器报告修订程序，用户也可手动编辑。视频扩散模型根据控制视频和以颜色命名各实体的 prompt 生成输出视频。训练（下）：从运动图形模板中精确提取的关键帧以相同方式光栅化，LoRA 学习将控制视频和 prompt 映射到渲染后的模板。" loading="lazy"></a><span class="image-caption">Program2Video 概览。推理（上）：LLM agent 根据文本 prompt 用我们的 DSL 编写视觉程序，编译器将其展开为关键帧，光栅化器将其绘制为控制视频。agent 根据该预览和编译器报告修订程序，用户也可手动编辑。视频扩散模型根据控制视频和以颜色命名各实体的 prompt 生成输出视频。训练（下）：从运动图形模板中精确提取的关键帧以相同方式光栅化，LoRA 学习将控制视频和 prompt 映射到渲染后的模板。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.13678v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.13678">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.13678">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.13678v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.13678">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.13678">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.13678v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.13678/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="robotdlss-sim-to-real-rendering-from-reference-images" data-title-in-image="true">RobotDLSS: Sim-to-Real Rendering from Reference Images</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14021/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14021/assets/overview.svg" alt="" loading="lazy" width="2600" height="1217"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-14021-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人仿真</li><li><strong>介绍：</strong> 让仿真画面看起来更像真实拍摄的画面。</li><li><strong>输入：</strong> 任意数量相机的仿真帧，可选深度/法线/实例图与相机参数，目标场景和物体的少量真实参考图</li><li><strong>输出：</strong> 与仿真帧像素对齐、外观跟随参考图的逼真渲染帧或视频</li></ul>
-<p><strong>核心idea：</strong> 把目标场景的几张实拍照片当作外观样张，让模型照着样张给仿真画面换皮，位置和构图保持不变</p>
+<ul><li><strong>输入：</strong> 任意数量相机的仿真帧，可选深度/法线/实例图与相机参数，目标场景和物体的少量真实参考图</li><li><strong>输出：</strong> 与仿真帧像素对齐、外观跟随参考图的逼真渲染帧或视频</li></ul>
 <p><strong>本文核心动机：</strong> 仿真画面与真实照片外观差距大，现有方法跨场景泛化差且几何易漂移</p>
-<p><strong>本文baseline范式：</strong> 单域学习的原有起点：神经渲染器——在仿真图像对上学习，几何较准但画面仍像仿真；图像/视频生成方法——在真实数据上学习，真实感强但几何易漂移且速度慢；另有手工调纹理的视觉匹配流程</p>
-<p><strong>本文核心范式：</strong> 仿真帧和参考图先编码成特征，经参考接地骨干融合外观与几何，再以特征调节一步扩散头，单步生成像素对齐的真实感帧，并复用历史输出token维持时序稳定</p>
 <p><strong>本文核心工作：</strong> 提出参考图引导的仿真到真实一步扩散渲染器，并设计训练数据合成方法</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>参考图条件化的渲染任务形式</li><li>参考接地骨干加一步扩散渲染头</li><li>无需成对视频的训练数据合成</li><li>渲染数据用于策略学习与仿真评估</li></ul>
-<p><strong>图示说明：</strong> 仿真帧、参考真实图与可选的几何条件分别编码为token，经视图内、跨视图和参考注意力得到各视图融合特征，注入扩散渲染头单步生成各视图真实感帧，历史输出作为anchor token缓存以保持连续稳定</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者把从仿真画面生成真实感画面这件事，定义成参照真实照片来渲染：给一张参考图像作条件，生成的画面要跟它对齐。据此提出 RobotDLSS，它用一个一步就输出画面的生成模型，把仿真视频渲染成看起来像真实拍摄、并且每个像素都与仿真画面位置对齐的视频。</li><li>作者提出一套用于训练这类渲染方法的数据合成流程，制作训练数据时不需要事先准备好逐像素对齐的仿真视频和真实视频。</li><li>作者做了大量实验，分别考察渲染质量、训练机器人操作方法和评估机器人操作方法这三方面，在这些实验里 RobotDLSS 的表现始终好于已有方法。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14021/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14021/assets/brief-original.png" alt="来自多相机的仿真帧与真实参考图被编码为token，经参考接地骨干融合后，由一步渲染头逐视图生成真实感图像，并通过缓存历史输出token保持时序稳定" loading="lazy"></a><span class="image-caption">来自多相机的仿真帧与真实参考图被编码为token，经参考接地骨干融合后，由一步渲染头逐视图生成真实感图像，并通过缓存历史输出token保持时序稳定</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.14021v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.14021">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.14021">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.14021v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.14021">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.14021">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.14021v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.14021/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
   </div>
   <script>/*!

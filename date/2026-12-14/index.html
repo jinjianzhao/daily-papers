@@ -520,7 +520,8 @@ div.pswp__img--placeholder,
     }
 
     h3 { font-size: 20px; }
-    h4 { font-size: 18px; }
+    h4 { font-size: 17px; }
+    h5 { font-size: 18px; }
 
 
     .markdown-collapse { margin: 24px 0; border: 1px solid #d8e2eb; border-left: 3px solid #91abc2; border-radius: 8px; background: #fbfdff; overflow: clip; }
@@ -582,178 +583,122 @@ div.pswp__img--placeholder,
 <h4 id="grog3d-3d-grounded-generation-of-complete-scenes-from-sparse-views" data-title-in-image="true">Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.16782/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.16782/assets/overview.svg" alt="" loading="lazy" width="2600" height="1206"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-16782-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 用少量照片重建出完整的三维场景模型。</li><li><strong>输入：</strong> 一张或多张未标定相机姿态的稀疏视图图像，以第一张图为参考坐标系</li><li><strong>输出：</strong> 完整、带纹理的三维场景网格</li></ul>
-<p><strong>核心idea：</strong> 把照片推出来的稀疏点作为线索送进生成过程，让模型照着点补齐看不到的部分，并按画面范围限定补全区域。</p>
+<ul><li><strong>输入：</strong> 一张或多张未标定相机姿态的稀疏视图图像，以第一张图为参考坐标系</li><li><strong>输出：</strong> 完整、带纹理的三维场景网格</li></ul>
 <p><strong>本文核心动机：</strong> 现有重建会留空洞，生成方法多只会补单个物体，难以得到完整场景。</p>
-<p><strong>本文baseline范式：</strong> 先用前馈重建器从图像预测点云与相机，但它只覆盖可见表面；再由图像到三维生成器补全缺失几何，而该生成器主要针对单图单物体、带有物体中心偏好。</p>
-<p><strong>本文核心范式：</strong> 用冻结的前馈重建器预测点云与相机，把点云按空间位置注入对应体素的生成器，并结合多视图图像条件逐阶段生成结构与材质，最后解码成带纹理的场景网格。</p>
 <p><strong>本文核心工作：</strong> 提出点到体素编码器与训练数据对齐裁剪方案，只用合成数据训练。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>训练阶段纠正物体中心偏好</li><li>点云局部注入体素的条件编码</li><li>只用合成数据就能迁移到真实场景</li><li>三个稀疏视角基准取得最佳F1</li></ul>
-<p><strong>图示说明：</strong> 流程为：输入未标定视图，前馈重建输出参考坐标系点云与逐视图相机信息；点云条件和图像相机条件汇合后进入体素生成，依次得到粗结构、细节几何与材质；大场景可选先粗后分块并合并重叠，最后解码赋材质，输出完整带纹理场景网格。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>训练时就把场景模型和照片算出的三维位置对齐，让原本习惯生成摆正物体的模型，也能适应不同的拍摄位置和方向。</li><li>让生成场景的每个小区域，只参考照片算出的附近三维点，以保留已有的形状细节；区域增加时，这部分计算量也按比例增加。</li><li>与论文中的其他方法相比，使用多张照片时，在两个室内测试集和一个室外测试集上的重建综合评分最高；只用一张照片时，也在其中两个测试集上最高。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.16782v1/figures/pipeline_v8.jpg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.16782v1/figures/pipeline_v8.jpg" alt="给定稀疏输入图像，先预测点云和逐视角相机；点云经局部注意力转成体素特征网格，每个体素只关注自己附近的点；生成器以多视角图像与相机信息和点云条件驱动，从噪声潜变量生成结果，最后由解码器输出三维网格。" loading="lazy"></a><span class="image-caption">给定稀疏输入图像，先预测点云和逐视角相机；点云经局部注意力转成体素特征网格，每个体素只关注自己附近的点；生成器以多视角图像与相机信息和点云条件驱动，从噪声潜变量生成结果，最后由解码器输出三维网格。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.16782v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.16782">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.16782">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.16782v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.16782">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.16782">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.16782v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.16782/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="mage-metric-agentic-geometry-estimation-using-accidental-rulers" data-title-in-image="true">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.17342/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.17342/assets/overview.svg" alt="" loading="lazy" width="2600" height="1351"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-17342-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 图像深度估计</li><li><strong>介绍：</strong> 从单张照片估计场景的真实尺寸和深度</li><li><strong>输入：</strong> 单张RGB图像或视频，通常没有相机内参；画面中需有至少一个完整可见、真实尺寸可查或可检索的物体</li><li><strong>输出：</strong> 场景的度量深度或点云，即带真实物理尺寸的三维结果</li></ul>
-<p><strong>核心idea：</strong> 借照片里常见物品的真实大小当尺子，算出场景的实际尺寸</p>
+<ul><li><strong>输入：</strong> 单张RGB图像或视频，通常没有相机内参；画面中需有至少一个完整可见、真实尺寸可查或可检索的物体</li><li><strong>输出：</strong> 场景的度量深度或点云，即带真实物理尺寸的三维结果</li></ul>
 <p><strong>本文核心动机：</strong> 现有模型只能给相对深度，真实尺度数据稀缺，换场景就不准</p>
-<p><strong>本文baseline范式：</strong> 现有度量深度模型主要靠合成数据或室内、驾驶等窄域传感器数据训练，如报告中的MoGe-2、UniK3D</p>
-<p><strong>本文核心范式：</strong> 用视觉语言智能体在图像里找尺寸已知的物体、标注端点、联网查其真实尺寸，据此估出场景尺度并生成带标注的深度数据，再训练只看单张图就能预测尺度的模型</p>
 <p><strong>本文核心工作：</strong> 自动找图中已知尺寸物体，建成10万帧数据集并训练深度模型</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出用图中现成物体当尺子的思路</li><li>自动找标尺并估全局尺度的流程</li><li>建成100K帧度量深度数据集</li><li>推理时只输入单张图就出尺度</li></ul>
-<p><strong>图示说明：</strong> 流程从输入图像或视频开始：几何基础模型给出相对几何与相机内参；智能体提议候选标尺，分割并核验，视频中关联同一物体；在带编号候选点中选端点，复核不通过则重选；通过后反投影计算相对三维尺寸；再检索真实尺寸分布；最后鲁棒估计全局尺度，输出度量深度或点云，结果不可靠时回退。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>让程序在照片中寻找常见物体，查找它们在现实中的尺寸范围，再综合这些线索，选出最可能的场景真实尺寸。</li><li>从230万个未标注视频中筛选并整理出10万张真实照片，准确标出画面各处的真实距离，并覆盖多种不同场景。</li><li>把上述自动流程得到的答案用于训练，让一个模型只看单张照片就能直接估计真实距离。它在多种室内外测试集上的平均表现，超过已有最好方法。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.17342v1/pipeline_11_17.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.17342v1/pipeline_11_17.png" alt="给定图像或视频，先估计相对深度和相机内参；再由智能体找出可用作尺子的物体、在轮廓候选点上选端点并复核，反投影测出其相对三维尺寸；同时检索这些物体的真实尺寸分布，最后合并求出全局尺度，把相对几何换算为真实尺度。" loading="lazy"></a><span class="image-caption">给定图像或视频，先估计相对深度和相机内参；再由智能体找出可用作尺子的物体、在轮廓候选点上选端点并复核，反投影测出其相对三维尺寸；同时检索这些物体的真实尺寸分布，最后合并求出全局尺度，把相对几何换算为真实尺度。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17342v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17342">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17342">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17342v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17342">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17342">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.17342v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.17342/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="mosaic4d-ray-anchored-4d-mesh-generation" data-title-in-image="true">Mosaic4D: Ray-Anchored 4D Mesh Generation</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.18685/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.18685/assets/overview.svg" alt="" loading="lazy" width="3000" height="1313"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-18685-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频三维生成</li><li><strong>介绍：</strong> 从视频生成每帧贴合画面的立体网格</li><li><strong>输入：</strong> 单目视频、单张图像或多视角帧及对象掩码；真实视频还需焦距估计。</li><li><strong>输出：</strong> 每帧与输入相机像素贴合的带纹理网格；可拟合成单一拓扑，或组合成4D场景。</li></ul>
-<p><strong>核心idea：</strong> 每帧用紧贴物体的空间范围沿视线移动，对齐画面并跨帧保持一致。</p>
+<ul><li><strong>输入：</strong> 单目视频、单张图像或多视角帧及对象掩码；真实视频还需焦距估计。</li><li><strong>输出：</strong> 每帧与输入相机像素贴合的带纹理网格；可拟合成单一拓扑，或组合成4D场景。</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法整段共用一个大框，大幅运动时分辨率低，跨帧特征也易混。</p>
-<p><strong>本文baseline范式：</strong> 现有4D生成器把整段序列放在一个共享的规范框里生成，作为主要对照起点。</p>
-<p><strong>本文核心范式：</strong> 每帧在沿相机射线锚定的紧框中生成，用框标记联合预测相对尺度并跨帧交换信息，再生成网格。</p>
 <p><strong>本文核心工作：</strong> 作者提出Mosaic4D，逐帧射线锚定紧框联合求解并支持场景分解组合。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>射线锚定的逐帧紧框生成</li><li>框标记预测相对尺度与深度</li><li>统一支持单图多视角和动态</li><li>可分解视频生成4D场景</li></ul>
-<p><strong>图示说明：</strong> 先分割补全并重建静态背景，再提取逐像素特征建立初始框，反复预测框范围与相对尺度，随后联合生成结构、形状和纹理，放回相机并可拟合单一拓扑，最后按需对齐组合成场景。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>给视频中的每帧画面设置各自的三维生成范围，让生成结果贴合这一帧看到的物体，同时让不同帧共享、汇总信息。</li><li>增加一个表示物体范围的标记，帮助模型判断每帧物体的相对大小和远近；使用时再把这个范围调整得更贴合物体，以应对真实视频中的大幅运动和形变。</li><li>即使物体大幅运动、各部分的连接关系发生变化，生成的动态三维模型也能保持连贯，效果优于已有方法；还能从一段视频生成完整的动态三维场景。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.18685v1/pptx_v17_c.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.18685v1/pptx_v17_c.png" alt="展示把移动对象分割补全、逐对象生成并与静态背景组合成场景，以及联合优化每帧框并生成网格的流程。" loading="lazy"></a><span class="image-caption">展示把移动对象分割补全、逐对象生成并与静态背景组合成场景，以及联合优化每帧框并生成网格的流程。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.18685v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.18685">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.18685">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.18685v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.18685">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.18685">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.18685v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.18685/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="superart-articulated-object-decomposition-with-consistent-superquadrics" data-title-in-image="true">SuperArt: Articulated Object Decomposition with Consistent Superquadrics</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.10413/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.10413/assets/overview.svg" alt="" loading="lazy" width="3000" height="1017"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-10413-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 铰接物体重建</li><li><strong>介绍：</strong> 从多个姿态的点云重建可动部件的形状和运动。</li><li><strong>输入：</strong> 同一物体在多个可动状态下的无序点云，仅用三维坐标，不要求时序和点对应。</li><li><strong>输出：</strong> 跨状态共享的几何基元、运动分组、每组关节轴和各状态关节参数。</li></ul>
-<p><strong>核心idea：</strong> 让同一部件在不同姿态下用同一套简单几何表示，再据此算出它怎么动。</p>
+<ul><li><strong>输入：</strong> 同一物体在多个可动状态下的无序点云，仅用三维坐标，不要求时序和点对应。</li><li><strong>输出：</strong> 跨状态共享的几何基元、运动分组、每组关节轴和各状态关节参数。</li></ul>
 <p><strong>本文核心动机：</strong> 逐状态处理会得到不一致的部件划分，难以稳定恢复关节运动。</p>
-<p><strong>本文baseline范式：</strong> 现有前馈方法把每个状态的点云单独处理，分别预测一套几何基元。</p>
-<p><strong>本文核心范式：</strong> 先用一次前馈预测跨状态共享的几何基元和运动分组，再由共享关节轴生成各状态姿态，可选地用多状态观测精修。</p>
 <p><strong>本文核心工作：</strong> 提出前馈框架，从多状态点云联合预测共享基元、运动分组和关节运动。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>共享基元分解的任务设定</li><li>状态一致的前馈分解框架</li><li>用分解辅助关节运动估计</li><li>机器人操作与资产生成演示</li></ul>
-<p><strong>图示说明：</strong> 流程为：输入多状态点云，逐状态提取基元特征，跨状态对齐后预测共享几何与分组螺旋运动，把组运动应用到参考基元得到各状态分解，最后可选地用全部状态点云修正几何与运动并输出。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>提出一种物体拆分方式：输入物体不同姿态下的三维点，不要求这些姿态按顺序排列；把它们分成同一组简单几何形状，让部件在不同姿态下保持同样形状，并把一起运动的部分归组。</li><li>提出一个模型，交替比较同一姿态内部和不同姿态之间的信息，直接预测这套部件形状，以及每组部件如何旋转和平移；使用时还会联合多个姿态进一步修正结果。</li><li>这种描述物体形状和运动的方式，既能帮助机器人操作，也能用于生成各个部件可以重新活动的物体模型。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.10413v1/fig3-model.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.10413v1/fig3-model.png" alt="每个状态的点云先编码成几何基元特征和运动特征，跨状态交换信息后预测共享基元、运动组和螺旋运动，再生成各状态下的物体分解。" loading="lazy"></a><span class="image-caption">每个状态的点云先编码成几何基元特征和运动特征，跨状态交换信息后预测共享基元、运动组和螺旋运动，再生成各状态下的物体分解。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.10413v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.10413">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.10413">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.10413v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.10413">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.10413">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.10413v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.10413/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="thinking-with-spatial-evidence-3d-grounded-evidence-learning-for-video-spatial-understanding" data-title-in-image="true">Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.17323/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.17323/assets/overview.svg" alt="" loading="lazy" width="2600" height="1228"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-17323-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频空间理解</li><li><strong>介绍：</strong> 让模型先在视频里找物体，再回答空间问题。</li><li><strong>输入：</strong> 64帧采样视频和空间问题，主要是计数、距离、尺寸、方向等与物体有关的问答。</li><li><strong>输出：</strong> 问题相关物体的逐帧三维框、对齐融合后的三维证据，以及计算步骤和最终答案。</li></ul>
-<p><strong>核心idea：</strong> 先让模型在视频里逐帧框出问题相关的物体，把各帧对齐合并成同一份位置记录，再照着这些位置算答案。</p>
+<ul><li><strong>输入：</strong> 64帧采样视频和空间问题，主要是计数、距离、尺寸、方向等与物体有关的问答。</li><li><strong>输出：</strong> 问题相关物体的逐帧三维框、对齐融合后的三维证据，以及计算步骤和最终答案。</li></ul>
 <p><strong>本文核心动机：</strong> 只监督最终答案，模型可能靠猜答案习惯作答，没学会找支撑答案的画面证据。</p>
-<p><strong>本文baseline范式：</strong> 对照基线是同一个视觉语言模型只按最终答案监督、直接从视频和问题作答，不先定位证据。</p>
-<p><strong>本文核心范式：</strong> 第一阶段由视觉语言模型按问题预测逐帧有向三维框，借助相机位姿对齐融合成共享证据；第二阶段在同一证据上结合视频和问题生成计算步骤与答案，两阶段分别用结构化框加重投影、以及规则生成的轨迹监督。</p>
 <p><strong>本文核心工作：</strong> 搭起两阶段框架，用真实框经规则算出的轨迹监督回答，并加入跨视角重投影监督。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>两阶段三维证据问答框架</li><li>不依赖点云的重投影监督</li><li>规则计算轨迹的链式监督</li><li>分开评估定位与推理质量</li></ul>
-<p><strong>图示说明：</strong> 输入64帧视频和问题后，一路由第一阶段模型预测帧索引有向三维框，一路由几何模型估计相机位姿；两者经位姿变换与同实例融合得到三维证据；第二阶段模型结合视频、问题与融合证据生成计算轨迹和答案；没有框或不属于支持的问题时直接作答。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>提出一套流程：先从视频中找出回答问题需要的三维位置证据，再根据这些证据判断物体之间的空间关系。</li><li>训练时用包住物体的三维框、不同视角的一致性和推理步骤来教模型，分两步学习找证据与推理，不需要把场景中大量三维位置点作为训练答案。</li><li>在整理过的数据上训练后，明确学习空间证据的模型更能适应新测试集，不同测试集之间的表现差距也明显缩小。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.17323v1/thinking_with_evidence.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.17323v1/thinking_with_evidence.png" alt="方法分三部分：定位阶段用交叉熵和重投影监督预测三维框；回答阶段从标注框学习规则生成的计算轨迹与答案；各帧的局部框与相机位姿对齐融合后，与问题和视频一起作为文本读取来回答。" loading="lazy"></a><span class="image-caption">方法分三部分：定位阶段用交叉熵和重投影监督预测三维框；回答阶段从标注框学习规则生成的计算轨迹与答案；各帧的局部框与相机位姿对齐融合后，与问题和视频一起作为文本读取来回答。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17323v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17323">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17323">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17323v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17323">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17323">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.17323v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.17323/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h3 id="视频">视频</h3>
 <h4 id="action-conditioned-video-world-model-as-a-generalist-robotic-data-platform" data-title-in-image="true">Action-Conditioned Video World Model as a Generalist Robotic Data Platform</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.18985/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.18985/assets/overview.svg" alt="" loading="lazy" width="2600" height="1472"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-18985-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人数据生成</li><li><strong>介绍：</strong> 让机器人视频按给定动作生成并打包成训练数据。</li><li><strong>输入：</strong> 头相机初始帧、场景文本、双臂同步末端执行器指令轨迹（位置、旋转、夹爪开度）及可用校准。</li><li><strong>输出：</strong> 带原始动作和来源信息的生成头相机视频包（H-pack），不含任务成功标签。</li></ul>
-<p><strong>核心idea：</strong> 把已给的动作投到画面里，生成同动作的机器人视频，核对来源后打包训练。</p>
+<ul><li><strong>输入：</strong> 头相机初始帧、场景文本、双臂同步末端执行器指令轨迹（位置、旋转、夹爪开度）及可用校准。</li><li><strong>输出：</strong> 带原始动作和来源信息的生成头相机视频包（H-pack），不含任务成功标签。</li></ul>
 <p><strong>本文核心动机：</strong> 机器人视频常缺少动作指令和成功验证，需要可追溯的动作条件数据。</p>
-<p><strong>本文baseline范式：</strong> 主要对照是以文本和初始帧为条件的开放视频生成基线，以及纯仿真训练的下游策略。</p>
-<p><strong>本文核心范式：</strong> 输入初始帧、场景文本和双臂末端轨迹，投影到画面作为空间条件生成未来视频，再审计打包供续训或微调。</p>
 <p><strong>本文核心工作：</strong> 构建Echo-RoboWorld，适配头相机、投影双臂末端目标，审计打包H-pack并验证下游。</p>
-<p><strong>本文核心贡献：</strong></p>
-<ul><li>动作条件头相机视频生成</li><li>双臂末端目标投影控制</li><li>审计打包带来源的H-pack</li><li>不标任务成功的数据包</li></ul>
-<p><strong>图示说明：</strong> 输入初始头相机帧、场景文本和双臂轨迹，先核对并投影末端目标，生成未来片段，再审计完整性与动作对齐，通过则打包成H-pack供下游训练，不通过则剔除。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.18985v1/fig_platform.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.18985v1/fig_platform.png" alt="每个H-pack保留生成的观测、源动作和片段出处；G0与G1筛选后用于Mixture-H续训或与RoboTwin演示配对，审计不验证任务成功；右侧展示投影EEF路径、终止目标和开度曲线，并与生成帧配对。" loading="lazy"></a><span class="image-caption">每个H-pack保留生成的观测、源动作和片段出处；G0与G1筛选后用于Mixture-H续训或与RoboTwin演示配对，审计不验证任务成功；右侧展示投影EEF路径、终止目标和开度曲线，并与生成帧配对。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.18985v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.18985">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.18985">AlphaXiv</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.18985/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="dejaworld-scaling-action-conditioned-world-models-through-in-context-dynamics-grounding" data-title-in-image="true">DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.15199/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.15199/assets/overview.svg" alt="" loading="lazy" width="2742" height="1061"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-15199-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人视频预测</li><li><strong>介绍：</strong> 预测机器人动作后画面会怎么变化</li><li><strong>输入：</strong> 当前多视角图像、末端位姿、要预测的未来动作序列，以及同设置历史视频—动作片段</li><li><strong>输出：</strong> 未来多视角视频；接入策略时输出候选动作的视觉预览</li></ul>
-<p><strong>核心idea：</strong> 从以往操作视频里挑出相关片段，帮模型看懂动作会让画面怎么变</p>
+<ul><li><strong>输入：</strong> 当前多视角图像、末端位姿、要预测的未来动作序列，以及同设置历史视频—动作片段</li><li><strong>输出：</strong> 未来多视角视频；接入策略时输出候选动作的视觉预览</li></ul>
 <p><strong>本文核心动机：</strong> 同一动作在不同机器人上画面效果不同，模型难通用和适应新场景</p>
-<p><strong>本文baseline范式：</strong> 现有方法用校准片段和最近历史建立动作与画面的对应。</p>
-<p><strong>本文核心范式：</strong> 用挑选出的历史片段作上下文，让模型预测动作后的画面，训练与推理共用同一选择机制。</p>
 <p><strong>本文核心工作：</strong> 提出DejaWorld，学习挑选相关历史片段作上下文，并接入策略预览动作。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出上下文选择框架</li><li>无需更新参数即可适应</li><li>预测随经验积累提升</li><li>策略预览提升任务成功率</li></ul>
-<p><strong>图示说明：</strong> 策略提出候选动作计划，选择器检索历史片段组成上下文，世界模型预测候选动作的未来视频，策略审阅预览后决定执行或修改，交互再存入经验库。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>让模型从过去的机器人视频和动作中挑选相关经历，学会当前设备下动作会让画面怎样变化，从而把不同机器人的数据放在一起训练。</li><li>换到没见过的设备配置时，不用更新模型或专门校准，只需提供过去的交互经历；经历越多，预测质量越好。</li><li>让负责决策的模型先查看动作计划可能带来的视频，再评估并选择计划，从而提高机器人操作任务的成功率。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.15199v1/method_arxiv.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.15199v1/method_arxiv.png" alt="部署时冻结选择器从经验库检索至多K−1个历史片段，与紧邻当前状态的片段组成上下文供世界模型预测；训练时交替更新选择器和世界模型。" loading="lazy"></a><span class="image-caption">部署时冻结选择器从经验库检索至多K−1个历史片段，与紧邻当前状态的片段组成上下文供世界模型预测；训练时交替更新选择器和世界模型。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.15199v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.15199">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.15199">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.15199v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.15199">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.15199">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.15199v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.15199/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="frame-attention-frame-aware-sparse-attention-for-efficient-video-diffusion" data-title-in-image="true">Frame Attention: Frame-Aware Sparse Attention for Efficient Video Diffusion</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.16349/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.16349/assets/overview.svg" alt="" loading="lazy" width="2600" height="1061"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-16349-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成加速</li><li><strong>介绍：</strong> 让视频生成模型更快地生成视频。</li><li><strong>输入：</strong> 文本提示、随机种子、分辨率与时长等生成条件；按层按头离线校准的空间模板。</li><li><strong>输出：</strong> 生成的视频帧序列。</li></ul>
-<p><strong>核心idea：</strong> 大部分区域不细算，改用提前记住的注意力分布补上，减少计算又不丢画质。</p>
+<ul><li><strong>输入：</strong> 文本提示、随机种子、分辨率与时长等生成条件；按层按头离线校准的空间模板。</li><li><strong>输出：</strong> 生成的视频帧序列。</li></ul>
 <p><strong>本文核心动机：</strong> 全注意力计算开销太大，已有稀疏做法会丢掉部分注意力，画面细节变差。</p>
-<p><strong>本文baseline范式：</strong> 以块稀疏注意力为起点：只在少量重要块上算精确注意力，其余块直接丢弃并重新归一化。</p>
-<p><strong>本文核心范式：</strong> 先用池化分数挑出少量重要区域做精确注意力，未选区域用校准好的逐头空间模板按估计权重补回，再用查询相关的门控融合两路结果。</p>
 <p><strong>本文核心工作：</strong> 提出用共享空间模板补回未精算区域的稀疏注意力，并做成高效内核。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>按区域分离质量与内部布局</li><li>发现并利用逐头共享空间模式</li><li>约10%精算仍接近稠密效果</li><li>多模型验证并显著加速</li></ul>
-<p><strong>图示说明：</strong> 用户输入提示与生成条件先被编成条件表示，再在逐步去噪循环里由稀疏注意力完成自注意力计算，采样结束后解码成视频帧。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>把画面区域对结果的影响分成两部分：这个区域整体有多重要，以及内部哪些位置更重要。由此统一分析已有的省计算方法，并发现不同处理通道会在多帧、多个视频中重复采用类似的分配方式。</li><li>提出一种计算方法：重点区域精确计算，其余区域用经过校正的模板补回信息；不同视频帧还能共用部分汇总结果，从而降低计算量。</li><li>分析按模板补回信息在什么情况下，比直接忽略那些区域的信息更准确；检查实际的信息分配情况，并在三个视频生成模型上验证，最大模型有330亿个参数。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.16349v1/regional_formulations.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.16349v1/regional_formulations.png" alt="用合成注意力矩阵对比各方法如何处理未选中的区域：红色为精确计算，绿色为模板重建。" loading="lazy"></a><span class="image-caption">用合成注意力矩阵对比各方法如何处理未选中的区域：红色为精确计算，绿色为模板重建。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.16349v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.16349">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.16349">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.16349v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.16349">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.16349">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.16349v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.16349/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="jev-wam-in-context-learning-from-human-ego-demonstrations" data-title-in-image="true">JEV-WAM: In-Context Learning from Human Ego Demonstrations</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.09104/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.09104/assets/overview.svg" alt="" loading="lazy" width="2600" height="1302"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-09104-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人操作</li><li><strong>介绍：</strong> 让机器人看一段人手视频就学会做同样的活。</li><li><strong>输入：</strong> 一段裸手演示视频、任务描述、机器人当前多视角画面。</li><li><strong>输出：</strong> 机器人在自己场景中完成所演示操作的动作执行结果。</li></ul>
-<p><strong>核心idea：</strong> 把手和机器人夹爪都记成同一套抓取动作轨迹，机器人照着演示一步步模仿即可。</p>
+<ul><li><strong>输入：</strong> 一段裸手演示视频、任务描述、机器人当前多视角画面。</li><li><strong>输出：</strong> 机器人在自己场景中完成所演示操作的动作执行结果。</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法要用大量人机配对数据，还需同时判断进度和控制动作。</p>
-<p><strong>本文baseline范式：</strong> 视频提示的世界动作模型：用大量人-机器人配对数据在像素空间弥合具身差异，作为对照基线。</p>
-<p><strong>本文核心范式：</strong> 把演示转成虚拟夹爪动作片段，先由视觉语言模型选出该模仿的片段，再由世界动作模型预测未来画面并解码动作，循环执行。</p>
 <p><strong>本文核心工作：</strong> 把人手视频编码成夹爪动作片段，用语言模型选段、世界模型执行。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>统一人手与机器人的动作表示</li><li>选段与执行分离的闭环框架</li><li>零人机配对数据即可迁移</li><li>真实单臂机器人上验证</li></ul>
-<p><strong>图示说明：</strong> 裸手视频先编码成夹爪动作片段；视觉语言模型按任务描述和当前画面选出下一段；世界动作模型据此预测未来画面并输出动作块；机器人执行部分动作后重新观测，循环直到任务完成。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>把人手和机器人的示范记成同一格式的动作记录，只用机器人各自的示范数据训练，不需要人和机器人一一对应的数据，也能直接模仿人手和未见过的机械臂。看人手示范时，真实机器人的成功率相当于看机器人示范时的90%；换到两种新机械臂，在仿真中至少保留93%。</li><li>让负责理解画面的模型也能读懂这种动作记录，根据当前画面挑选下一段示范，再由另一部分执行动作。相比一次使用整段示范，新场景和新任务上的成功率分别提高14.5和19.7个百分点，与人工标好片段的结果相差不超过3.6个百分点。</li><li>把这种动作记录换成直接看演示片段的彩色画面后，换场景、换机械臂和看人手示范时，成功率分别下降9.7、25.0～26.6和39.1个百分点。训练数据减到四分之一时，挑选示范片段带来的提升从14.5增加到22.9个百分点。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.09104v1/fig2_method.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.09104v1/fig2_method.png" alt="人类和机器人演示共用同一动作片段表示，按任务和当前画面选出下一段，再由世界动作模型预测未来画面并解码动作块。" loading="lazy"></a><span class="image-caption">人类和机器人演示共用同一动作片段表示，按任务和当前画面选出下一段，再由世界动作模型预测未来画面并解码动作块。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.09104v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.09104">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.09104">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.09104v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.09104">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.09104">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.09104v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.09104/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="loxi-edit-real-time-reference-guided-character-replacement-for-live-video-streams" data-title-in-image="true">Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.12697/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.12697/assets/overview.svg" alt="" loading="lazy" width="2600" height="1188"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-12697-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频角色替换</li><li><strong>介绍：</strong> 在直播视频里把表演者换成参考图里的角色</li><li><strong>输入：</strong> 实时摄像头视频流、单张参考角色图和固定替换指令</li><li><strong>输出：</strong> 保留原动作和场景的实时替换视频流，480×832、24 fps</li></ul>
-<p><strong>核心idea：</strong> 把生成分两段流水线，每段用自己刚生成的最清晰画面作参考，省去等待和重复计算</p>
+<ul><li><strong>输入：</strong> 实时摄像头视频流、单张参考角色图和固定替换指令</li><li><strong>输出：</strong> 保留原动作和场景的实时替换视频流，480×832、24 fps</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法难以同时跟随每帧动作、保持角色外观一致并满足直播低延迟。</p>
-<p><strong>本文baseline范式：</strong> 原有流式方案以同噪声历史作条件并缓存驱动历史，作为对照起点。</p>
-<p><strong>本文核心范式：</strong> 用参考图和当前帧动作逐帧去噪，两阶段流水接力生成并更新目标历史。</p>
 <p><strong>本文核心工作：</strong> 提出双流非对称注意力、阶段局部强制与跨时间步微调，并合成配对数据。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>两阶段流水历史读取规则</li><li>双流非对称注意力</li><li>跨时间步微调训练法</li><li>合成配对视频数据管线</li></ul>
-<p><strong>图示说明：</strong> 参考图和摄像头帧先编码成当前动作表示，两段去噪接力生成目标画面，解码后按输入节拍输出视频流。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.12697v2">arXiv</a> · <a href="https://huggingface.co/papers/2612.12697">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.12697">AlphaXiv</a></p>
+<ul><li>让每个生成阶段只缓存一套与当前处理进度相配的历史信息，原方案需要两套。先让模型学会这种新规则，再做加速训练；另外两种已有规则也包含在这套规则之内。</li><li>把这种生成规则与更省空间的历史保存方式结合，实时用参考角色替换视频里的角色。两种方案都保留相同的开头参考画面；当开头画面离开当前处理范围后，新方法每层需要保存的信息量只有对照方案的4/7。</li><li>分阶段合成训练视频，提供真实拍摄难以得到的替换前后配对数据；与实时和离线方法进行比较，并通过逐项检查组件作用和匿名人工评测验证效果。</li></ul>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.12697v2/pipe.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.12697v2/pipe.png" alt="图中展示实时角色替换的整体结构，以及两种历史信息读取和保留规则。" loading="lazy"></a><span class="image-caption">图中展示实时角色替换的整体结构，以及两种历史信息读取和保留规则。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.12697v2">arXiv</a> · <a href="https://huggingface.co/papers/2612.12697">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.12697">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.12697v2#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.12697/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="self-supervised-camera-controllable-world-models-with-latent-transform-attention" data-title-in-image="true">Self-Supervised Camera-Controllable World Models with Latent Transform Attention</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.15909/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.15909/assets/overview.svg" alt="" loading="lazy" width="2600" height="1280"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-15909-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成与相机控制</li><li><strong>介绍：</strong> 让生成的视频按给定相机运动改变视角。</li><li><strong>输入：</strong> 源视频和若干目标场景上下文视图</li><li><strong>输出：</strong> 跟随源视频相机运动的新场景视频</li></ul>
-<p><strong>核心idea：</strong> 把相机变化看成可相乘的变换，让多个动作连起来也保持前后一致。</p>
+<ul><li><strong>输入：</strong> 源视频和若干目标场景上下文视图</li><li><strong>输出：</strong> 跟随源视频相机运动的新场景视频</li></ul>
 <p><strong>本文核心动机：</strong> 只凭一对视图学到的动作，合起来可能全局不一致，简单相加也表达不了顺序。</p>
-<p><strong>本文baseline范式：</strong> 先前潜动作模型XFactor靠逐对视图学动作，并用相加或显式正则来组合；另与以估计相机位姿为条件的方法对照。</p>
-<p><strong>本文核心范式：</strong> 先用新视角合成重建训练出把视图变化表示为矩阵的编码器，再固定它并接到预训练视频扩散模型上，用源视频提供相机运动、上下文视图提供目标场景。</p>
 <p><strong>本文核心工作：</strong> 提出用可相乘矩阵表示相机变化并直接用于跨视图注意力，再迁移到视频扩散模型。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出矩阵式潜动作注意力</li><li>仅用重建损失学可组合顺序动作</li><li>迁移到视频扩散模型做相机控制</li><li>支持更多视图与更长视频泛化</li></ul>
-<p><strong>图示说明：</strong> 源视频经动作编码变成相机运动序列，与场景上下文视图一起送入视频生成主干，按序列合成连续帧；续写时把末尾帧并入上下文继续生成。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出了一种叫 Latent Transform Attention 的方法，简称 LTA。它把每个视角下发生的变化记录成一个正交矩阵，也就是一个能表示旋转或翻转关系的表格；然后在注意力计算中用这些矩阵描述不同视角之间如何相互转换。</li><li>作者表明，LTA 只用一段不带标注的视频和一个只要求重建画面的训练目标，就能学到由多个步骤组合而成、并且跟先后顺序有关的潜在变化。作者没有额外加任何鼓励组合性的约束。</li><li>LTA 让视频生成模型能按相机视角来控制画面，而且训练时不需要相机标注，也不需要预先设定三维结构。它比此前的自监督潜在变化模型表现更好；当测试时的视角数量比训练时多、最多到 6 倍，或者视频长度比训练时长、最多到 3 倍时，优势还会变大。它的效果和直接用估计出来的相机位姿来控制相当，甚至更好，这说明也许并不需要显式地把相机位姿写成 SE(3) 参数。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.15909v1/order_composition_onecol.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.15909v1/order_composition_onecol.png" alt="把20°转向和向前移动按两种顺序组合，比较生成结果的最终帧与位移方向差异；XFactor相加得到相同视频，LTA能反映顺序带来的差异。" loading="lazy"></a><span class="image-caption">把20°转向和向前移动按两种顺序组合，比较生成结果的最终帧与位移方向差异；XFactor相加得到相同视频，LTA能反映顺序带来的差异。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.15909v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.15909">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.15909">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.15909v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.15909">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.15909">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.15909v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.15909/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
   </div>
   <script>/*!

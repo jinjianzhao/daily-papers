@@ -9,16 +9,15 @@
   "core_paradigm": "用参考图和当前帧动作逐帧去噪，两阶段流水接力生成并更新目标历史。",
   "core_work": "提出双流非对称注意力、阶段局部强制与跨时间步微调，并合成配对数据。",
   "contributions": [
-    "两阶段流水历史读取规则",
-    "双流非对称注意力",
-    "跨时间步微调训练法",
-    "合成配对视频数据管线"
+    "让每个生成阶段只缓存一套与当前处理进度相配的历史信息，原方案需要两套。先让模型学会这种新规则，再做加速训练；另外两种已有规则也包含在这套规则之内。",
+    "把这种生成规则与更省空间的历史保存方式结合，实时用参考角色替换视频里的角色。两种方案都保留相同的开头参考画面；当开头画面离开当前处理范围后，新方法每层需要保存的信息量只有对照方案的4/7。",
+    "分阶段合成训练视频，提供真实拍摄难以得到的替换前后配对数据；与实时和离线方法进行比较，并通过逐项检查组件作用和匿名人工评测验证效果。"
   ],
   "original_figure_index": -1,
-  "original_caption": "资料未提供配图。",
+  "original_caption": "图中展示实时角色替换的整体结构，以及两种历史信息读取和保留规则。",
   "diagram_caption": "参考图和摄像头帧先编码成当前动作表示，两段去噪接力生成目标画面，解码后按输入节拍输出视频流。",
   "task_style": "plain-sentence-v1",
-  "original_image": "",
+  "original_image": "https://arxiv.org/html/2612.12697v2/pipe.png",
   "source_version": "v2",
   "keywords": {
     "domain": [
@@ -33,5 +32,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.12697/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.12697/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.12697v2#S1.I1",
+    "source_hash": "03c64b0f759b709f93a4bf6eef4210712c380b17dded3868e20bd2b2b46e5c66",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

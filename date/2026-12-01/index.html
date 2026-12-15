@@ -583,291 +583,197 @@ div.pswp__img--placeholder,
 <h4 id="adversarial-procedural-modeling-learning-programs-for-building-interiors" data-title-in-image="true">Adversarial Procedural Modeling: Learning Programs for Building Interiors</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40922/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40922/assets/overview.svg" alt="" loading="lazy" width="2600" height="1346"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-40922-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 室内场景生成</li><li><strong>介绍：</strong> 按要求自动生成多种室内三维场景。</li><li><strong>输入：</strong> 任务规格（含参考统计、硬约束、场景类别、3D资产目录），可附期望/不期望示例。</li><li><strong>输出：</strong> 一个可复用概率程序G-program，运行它可按不同随机种子生成大量结构化3D室内场景。</li></ul>
-<p><strong>核心idea：</strong> 让AI编写能随机生成多种室内场景的可复用程序，一次编写反复使用，不用逐个摆家具。</p>
+<ul><li><strong>输入：</strong> 任务规格（含参考统计、硬约束、场景类别、3D资产目录），可附期望/不期望示例。</li><li><strong>输出：</strong> 一个可复用概率程序G-program，运行它可按不同随机种子生成大量结构化3D室内场景。</li></ul>
 <p><strong>本文核心动机：</strong> 逐场景生成慢且成本高，传统程序化依赖手工，需要快速且高质量生成方法。</p>
-<p><strong>本文baseline范式：</strong> 主要对照为 Infinigen Indoors：混合优化逐场景生成，慢但质量好。</p>
-<p><strong>本文核心范式：</strong> 生成器代理编写概率程序，判别器代理编写检查代码，编排器协调修订；推理时只执行程序随机采样生成场景。</p>
 <p><strong>本文核心工作：</strong> 提出APM框架，用三个AI代理迭代编写可复用概率程序，实现室内场景快速生成。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出APM对抗式程序化建模</li><li>生成器与判别器代理协作框架</li><li>输出可复用概率程序而非单场景</li></ul>
-<p><strong>图示说明：</strong> 图中展示D-program等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出了“对抗式程序化建模”这种新的建模思路，用来生成程序化的代码。已有的做法是用自动程序给每个3D场景单独写一个程序，作者的做法则不同：他们让这些程序生成一个复杂的大程序，而这一个大程序能造出几百万个3D场景。</li><li>作者提出了第一种能快速生成完整建筑布局的方法，而且生成结果质量高、变化多。在让人盲选两份结果哪份更好的成对比较里，人在70%到93%的比较中更喜欢作者的方法，胜过所有对比方法；两个用视觉和语言模型充当的评审则在67%到100%的比较中更偏向它（表2）。在一颗CPU核心上、不调用付费接口的情况下，生成一套完整装修好的住宅只要0.39分钟，比Infinigen Indoors每套178.4分钟快450倍以上。据SceneSmith的作者报告，它生成单个房间就要206分钟。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40922/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40922/assets/brief-original.svg" alt="从失败的检查到可供修订的代码：(a)炉灶与台面重叠，(b)元素记录识别放置命令，(c)命令定位到源代码行与函数，颜色跟踪两个对象。" loading="lazy"></a><span class="image-caption">从失败的检查到可供修订的代码：(a)炉灶与台面重叠，(b)元素记录识别放置命令，(c)命令定位到源代码行与函数，颜色跟踪两个对象。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.40922v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.40922">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.40922">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.40922v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.40922">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.40922">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.40922v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.40922/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="art2sim-learning-physically-executable-full-body-humanoid-interaction-with-articulated-objects-from-video-priors" data-title-in-image="true">Art2Sim: Learning Physically Executable Full-Body Humanoid Interaction with Articulated Objects from Video Priors</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.41803/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.41803/assets/overview.svg" alt="" loading="lazy" width="2614" height="1347"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-41803-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 人形机器人控制</li><li><strong>介绍：</strong> 让人形机器人看视频学习怎样操作物体。</li><li><strong>输入：</strong> 单目全身交互视频；匹配的关节化物体资产（含几何与关节运动学）</li><li><strong>输出：</strong> 物理可执行的全身人形交互轨迹、物体关节运动与闭环执行结果</li></ul>
-<p><strong>核心idea：</strong> 让机器人记住视频里人手怎样接触并拉动门/抽屉，再把这种接触变成真实可执行的动作</p>
+<ul><li><strong>输入：</strong> 单目全身交互视频；匹配的关节化物体资产（含几何与关节运动学）</li><li><strong>输出：</strong> 物理可执行的全身人形交互轨迹、物体关节运动与闭环执行结果</li></ul>
 <p><strong>本文核心动机：</strong> 视频轨迹看着连贯却无法在物理仿真中执行，尤其铰接物体需正确接触并驱动被动关节，现有方法缺乏此能力</p>
-<p><strong>本文baseline范式：</strong> 主要对照是基于物理的HOI基线：直接从视频重建交互并尝试物理执行，成功率较低；本工作采用重建加物理精炼两阶段。</p>
-<p><strong>本文核心范式：</strong> 从视频提取线索→轨迹级重建4D参考→在冻结跟踪器上训练残差控制器→仿真中用接触力驱动被动关节闭环。</p>
 <p><strong>本文核心工作：</strong> 提出Art2Sim两阶段流水线，从单目视频和资产生成物理可执行的人形操作技能</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>视频到物理两阶段流水线</li><li>接触感知铰接重建</li><li>物理精炼残差策略</li><li>真实视频成功率68.1%</li></ul>
-<p><strong>图示说明：</strong> 图中展示视觉线索、关节跟踪、接触对齐、物理仿真等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出了一个叫 Art2Sim 的系统，它能大规模地把视频转换成物理上可执行的技能。具体来说，它把用单个摄像头拍下的、人和物体交互的视频，转换成全身人形机器人能实际做出来的动作。</li><li>作者设计了一套分两个阶段完成的处理流程。第一阶段，从视频里大致还原出人和物体运动的轨迹；第二阶段，把人体和物体接触的地方对齐好，再用一种强化学习方法来修正物理上的不合理，让动作真能落地。训练这个修正方法时用了两种奖励：一种是看接触有没有对上，另一种是按动作进行到哪个阶段来给进度奖励；这些奖励都定得比较细致。</li><li>作者在真实拍摄、生成的视频和捕获的交互数据上都做了测试，还看了把学到的技能迁移到下游任务的效果。在生成的视频上，重建速度提高了将近 10 倍；在实际物理执行的成功率上也有明显提升。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.41803/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.41803/assets/brief-original.png" alt="左右两部分：左为从单目视频提取视觉线索并重建出4D交互参考；右为在冻结全身跟踪器上添加残差并训练，使物理仿真中接触驱动物体被动关节。" loading="lazy"></a><span class="image-caption">左右两部分：左为从单目视频提取视觉线索并重建出4D交互参考；右为在冻结全身跟踪器上添加残差并训练，使物理仿真中接触驱动物体被动关节。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.41803v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.41803">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.41803">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.41803v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.41803">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.41803">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.41803v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.41803/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="eidetic-code-world-model" data-title-in-image="true">Eidetic Code World Model</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.28878/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.28878/assets/overview.svg" alt="" loading="lazy" width="2600" height="1368"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-28878-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 让视频中的场景在离开又返回后保持原样。</li><li><strong>输入：</strong> 可执行代码状态、开场图像、文本提示、相机轨迹和探索中生成的RGB帧。</li><li><strong>输出：</strong> 沿轨迹继续生成的视频帧；返回相机处尽量复现首次访问时的外观。</li></ul>
-<p><strong>核心idea：</strong> 把走过地方的样子记下来，回来时照着记忆画，且记忆与读取分开，避免越改越乱。</p>
+<ul><li><strong>输入：</strong> 可执行代码状态、开场图像、文本提示、相机轨迹和探索中生成的RGB帧。</li><li><strong>输出：</strong> 沿轨迹继续生成的视频帧；返回相机处尽量复现首次访问时的外观。</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法只保持布局，视角离开后已访问地点的外观常被改变，需要长期记忆。</p>
-<p><strong>本文baseline范式：</strong> 原有流程：用可执行代码渲染白盒结构，再用视频扩散模型生成画面。</p>
-<p><strong>本文核心范式：</strong> 代码代理渲染结构，3D高斯记忆存外观；读取时细化克隆并渲染条件，视频生成器生成下一窗口，新帧再增量更新记忆。</p>
 <p><strong>本文核心工作：</strong> 将几何代理与3D高斯外观记忆耦合，构建外观保持基准。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出双世界外观记忆方法</li><li>构建Expedition-33基准</li><li>写入与读取分离</li><li>覆盖11场景5路线3时长</li></ul>
-<p><strong>图示说明：</strong> 图中展示白盒代理渲染、副本优化、高斯渲染、记忆融合更新等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出一种叫Paintress的双世界结构。它把一套可以直接算出结果的替身几何模型，和一份用RGB颜色存的3D高斯记忆连在一起：融合时按可靠程度决定哪份记录多用、哪份少用，不额外处理就合并。另外单独整理一份用于呈现的副本。还根据覆盖范围调整参考信息对最终结果的影响强弱。</li><li>作者给出一个叫Expedition-33的诊断测试集，包含165种设置，用来考察系统自己生成的外观能不能在后续保持住。测试从目标不存在时开始，有能恢复到先前状态的不存在分支。评估把外观、细节、时间先后和质量分开算，不混在一起。</li><li>作者做了实际对比分析：让十个系统在1650段视频上比较，分别分析不同时长下的退步情况，还按处理阶段拆开统计各部分运行耗时。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.28878/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.28878/assets/brief-original.png" alt="可执行几何世界与3D高斯记忆共享度量坐标系；reader副本经观测档案细化后渲染外观与覆盖度，与灰色代理一起作为生成条件；新帧经几何预测、对齐、拟合和置信度融合更新持久地图。" loading="lazy"></a><span class="image-caption">可执行几何世界与3D高斯记忆共享度量坐标系；reader副本经观测档案细化后渲染外观与覆盖度，与灰色代理一起作为生成条件；新帧经几何预测、对齐、拟合和置信度融合更新持久地图。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.28878v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.28878">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.28878">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.28878v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.28878">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.28878">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.28878v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.28878/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="kiln-asynchronous-flow-for-artist-mesh-generation-editing-and-refinement" data-title-in-image="true">Kiln: Asynchronous Flow for Artist Mesh Generation, Editing, and Refinement</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.37349/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.37349/assets/overview.svg" alt="" loading="lazy" width="2600" height="1775"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-37349-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维模型制作</li><li><strong>介绍：</strong> 根据物体表面，生成和修改三维模型的网格。</li><li><strong>输入：</strong> 表面网格（或先由图像转换的表面）、顶点数预算、可选的局部区域</li><li><strong>输出：</strong> 稀疏结构化、适合动画和游戏的三角或四边形艺术家风格网格</li></ul>
-<p><strong>核心idea：</strong> 把网格拆成空间锚点上的小片段，重新生成时只改选中区域、其余原样保留</p>
+<ul><li><strong>输入：</strong> 表面网格（或先由图像转换的表面）、顶点数预算、可选的局部区域</li><li><strong>输出：</strong> 稀疏结构化、适合动画和游戏的三角或四边形艺术家风格网格</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法常出现碎片表面和孔洞，难局部修改，顶点数也难以精确控制</p>
-<p><strong>本文baseline范式：</strong> 连续网格表示上的全局扩散生成，作为原有技术起点</p>
-<p><strong>本文核心范式：</strong> 表面编码器提取形状条件，空间锚点绑定顶点潜变量，由冻结网格VAE解码，异步流匹配只演化选中锚点并合并保留区域</p>
 <p><strong>本文核心工作：</strong> 作者构建空间锚点网格VAE和锚点级异步流匹配模型并验证生成与编辑</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>空间可寻址网格VAE</li><li>锚点级异步流匹配</li><li>显式顶点数控制</li><li>局部编辑与拓扑细化</li></ul>
-<p><strong>图示说明：</strong> 图中展示平滑代理等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者设计了一种网格生成模型，让每个顶点的隐编码对应到一块粗糙的三维位置上，从而把空间区域和隐状态对应起来，同时重建网格的形状和连接关系。</li><li>作者提出了一个异步流匹配框架，把完整网格生成、局部编辑和精修放在同一个框架里完成，同时让指定不动的那部分区域保持原样不被破坏。</li><li>作者展示了该方法在表面还原程度上有竞争力，能准确控制顶点数量，并在三角形网格和四边形网格上都表现出更好的结构完整性，在所评估的基准上始终生成干净、网格划分良好的表面。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.37349/assets/brief-original.jpg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.37349/assets/brief-original.jpg" alt="Kiln流程：形状条件引导下在空间锚点处合成网格潜变量，编辑和细化时只重生成选中锚点，受保护锚点保持干净作为上下文，解码后与保留网格自然衔接。" loading="lazy"></a><span class="image-caption">Kiln流程：形状条件引导下在空间锚点处合成网格潜变量，编辑和细化时只重生成选中锚点，受保护锚点保持干净作为上下文，解码后与保留网格自然衔接。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.37349v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.37349">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.37349">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.37349v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.37349">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.37349">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.37349v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.37349/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="landv-multimodal-world-modeling-for-autonomous-driving-via-modality-aligned-asymmetric-dual-stream-architecture" data-title-in-image="true">LandV: Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.38945/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.38945/assets/overview.svg" alt="" loading="lazy" width="2600" height="1221"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-38945-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 驾驶场景生成</li><li><strong>介绍：</strong> 生成同一驾驶场景的视频和激光雷达数据。</li><li><strong>输入：</strong> 场景条件（HD地图、3D框、传感器标定、文本/物体属性）和首帧六相机视频与LiDAR扫描</li><li><strong>输出：</strong> 后续16帧的六视角视频与LiDAR距离图，视觉和几何同步一致</li></ul>
-<p><strong>核心idea：</strong> 视频和激光雷达分别生成，但按传感器对应关系互相参考，让两者看到的物体和位置一致。</p>
+<ul><li><strong>输入：</strong> 场景条件（HD地图、3D框、传感器标定、文本/物体属性）和首帧六相机视频与LiDAR扫描</li><li><strong>输出：</strong> 后续16帧的六视角视频与LiDAR距离图，视觉和几何同步一致</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法要么牺牲模态专用性，要么跨模态交互弱，导致视频与激光雷达几何不一致。</p>
-<p><strong>本文baseline范式：</strong> 主要对照流程为共享骨干联合建模和中间表示生成；两者在模态专用性和跨模态交互上存在不足。</p>
-<p><strong>本文核心范式：</strong> 视频与LiDAR各自用专用生成流建模，中间用几何引导双向交叉注意力交换信息，并用自适应互对齐损失约束物体级一致性。</p>
 <p><strong>本文核心工作：</strong> 提出非对称双流架构、LGR精化头、几何引导双向交叉注意力和ARA损失，构建统一基准。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>非对称双流架构</li><li>几何引导双向交叉注意力</li><li>自适应互对齐损失</li><li>LandV-Bench统一基准</li></ul>
-<p><strong>图示说明：</strong> 图中展示联合去噪、双向交叉注意力、LGR细化等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出了LandV。这是一个为自动驾驶场景同时生成视频和激光雷达数据而设计的双路结构，两条路分工不对称。它一方面分别学习视频和激光雷达各自的数据特点，另一方面让两种数据之间能有效互相影响。作者称这是首个这样的不对称双路结构。</li><li>为此，LandV给视频和激光雷达各配了一个专门负责生成这类数据的网络主体。它用几何信息引导双向交叉注意力，帮助视频和激光雷达各自学出更好的数据表示。随后，同样由几何信息引导的双向交叉注意力用来让两种数据高效地互相影响。作者还设计了一个自适应相互对齐（ARA）损失，在物体层面核对视频和激光雷达中同一物体的几何位置是否对应，以保证两种数据一致。</li><li>作者在一个统一的视频与激光雷达生成测试基准上做了大量实验。结果显示，LandV对视频和激光雷达这两种数据都达到了很有竞争力的生成质量。在作者设定的指标下，它还在视频中物体的一致性以及两种数据之间的几何对齐上表现出一致性更好。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.38945/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.38945/assets/brief-original.png" alt="LandV采用非对称双流架构：视频流在预训练VAE潜空间生成，LiDAR流用轻量DiT直接建模距离图，两流通过几何引导双向交叉注意力交互并受ARA损失约束；LGR头融合基础预测、骨干特征和局部特征精化LiDAR距离图。" loading="lazy"></a><span class="image-caption">LandV采用非对称双流架构：视频流在预训练VAE潜空间生成，LiDAR流用轻量DiT直接建模距离图，两流通过几何引导双向交叉注意力交互并受ARA损失约束；LGR头融合基础预测、骨干特征和局部特征精化LiDAR距离图。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.38945v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.38945">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.38945">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.38945v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.38945">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.38945">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.38945v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.38945/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="mundo-towards-customizable-world-models" data-title-in-image="true">Mundo: Towards Customizable World Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.37932/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.37932/assets/overview.svg" alt="" loading="lazy" width="3000" height="1204"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-37932-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 根据场景照片生成视频，并控制镜头和物体运动。</li><li><strong>输入：</strong> 少量场景视图、目标相机轨迹、可选的文本指令/动作/物理参数</li><li><strong>输出：</strong> 可编辑场景程序、3D代理世界、沿目标轨迹生成的可控视频</li></ul>
-<p><strong>核心idea：</strong> 把场景的位置和物理属性写成可改的程序，外观用原图来保持，改程序就能控制视频里的运动。</p>
+<ul><li><strong>输入：</strong> 少量场景视图、目标相机轨迹、可选的文本指令/动作/物理参数</li><li><strong>输出：</strong> 可编辑场景程序、3D代理世界、沿目标轨迹生成的可控视频</li></ul>
 <p><strong>本文核心动机：</strong> 现有视频世界模型把场景状态藏在内部，用户无法指定力、摩擦等物理属性，生成结果不可控。</p>
-<p><strong>本文baseline范式：</strong> 现有资料未明确说明主要对照流程。</p>
-<p><strong>本文核心范式：</strong> 场景视图先经视觉语言智能体恢复为可编辑场景程序，物理引擎执行程序得到状态序列，视频扩散模型以代理帧和原图外观为条件渲染最终视频。</p>
 <p><strong>本文核心工作：</strong> 构建可编辑场景程序，用物理引擎仿真，并由视频模型渲染可控视频。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>可编辑场景程序表示物理属性</li><li>代理帧引导视频渲染保留外观</li><li>实现物理参数与相机轨迹可控生成</li></ul>
-<p><strong>图示说明：</strong> 图中展示物理引擎等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者做了一个可以按需要调整的世界模型。它以真实场景的几个视角画面为依据，搭建出一个可以修改、也能在其中运行的虚拟世界。在这个世界里可以四处走动探索，也可以进行物理上的交互，同时还能保持原场景原本的样子。</li><li>作者让一个能看懂图像、也能理解文字的智能程序，负责从多个视角一起判断并装配这个虚拟场景。它把各个检测程序给出的物体建议统合起来，形成一个前后一致的替代场景，然后再通过渲染出来和原图对比、数值拟合的方式把它逐步改得更准确。</li><li>作者微调了一个视频生成器，让它按模拟出的场景画面来生成视频，同时从真实场景的视角画面中取得外观。这样同一个虚拟世界既能用来做空间上的探索，也能支持物理交互。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.37932/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.37932/assets/brief-original.png" alt="从场景多视图出发，组合候选物体框形成场景程序，经检查修正后，按指令设定动作与物理参数，物理引擎模拟出运动状态，最后以代理帧和原图外观为条件生成视频。" loading="lazy"></a><span class="image-caption">从场景多视图出发，组合候选物体框形成场景程序，经检查修正后，按指令设定动作与物理参数，物理引擎模拟出运动状态，最后以代理帧和原图外观为条件生成视频。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.37932v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.37932">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.37932">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.37932v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.37932">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.37932">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.37932v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.37932/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="real2worlds2real-scaling-self-improving-agentic-real2sim2real-for-robot-manipulation" data-title-in-image="true">Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.31098/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.31098/assets/overview.svg" alt="" loading="lazy" width="2600" height="992"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-31098-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人训练</li><li><strong>介绍：</strong> 让机器人在仿真中练习，再到真实环境中操作。</li><li><strong>输入：</strong> 有限视觉观测（RGB图像或视频）和语言任务描述，可选真实交互记录</li><li><strong>输出：</strong> 可交互仿真世界（数字孪生+数字表亲）和经仿真验证的机器人策略</li></ul>
-<p><strong>核心idea：</strong> 按真实场景搭出仿真世界，再生成多样变体，让机器人先在里面练，练好再回真实用</p>
+<ul><li><strong>输入：</strong> 有限视觉观测（RGB图像或视频）和语言任务描述，可选真实交互记录</li><li><strong>输出：</strong> 可交互仿真世界（数字孪生+数字表亲）和经仿真验证的机器人策略</li></ul>
 <p><strong>本文核心动机：</strong> 真实交互数据贵，现有从仿真到真实的方法难扩展到多样任务和物理交互</p>
-<p><strong>本文baseline范式：</strong> 原有技术起点：固定流水线的Real2Sim2Real，重建仿真后迁移策略</p>
-<p><strong>本文核心范式：</strong> 智能体调用工具重建数字孪生→扩展数字表亲→仿真中开发并验证策略→部署真实，并沉淀技能</p>
 <p><strong>本文核心工作：</strong> 提出自改进智能体框架，自动构建仿真世界并编排策略开发与技能复用</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>自动重建数字孪生</li><li>生成数字表亲族</li><li>编排仿真策略开发</li><li>技能可跨任务复用</li></ul>
-<p><strong>图示说明：</strong> 图中展示世界编排、孪生重建、表亲扩展、物理仿真等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出了一套能从真实场景到仿真、再回到真实场景的流程，可以按需扩大规模。它只用有限的实际观察数据，就把真实场景还原成高度相似的数字仿真场景，还会生成一批相似但不同的仿真变体。这些仿真场景用来支持一个能自动安排和执行多个步骤的流程，在这个流程里开发机器人应该怎样操作的方法。</li><li>作者开发了一套能自动安排和调用多种工具的工作流程，既用于搭建仿真场景，也用于开发机器人的操作方法。有了它，搭建和开发都能根据反馈反复改进；在一个任务里学到的技能，还能被用到别的任务上，让后续任务做得更好。</li><li>作者展示了在仿真里开发出的操作方法能迁移到真实机器人上，也就是在仿真里训练好的操作策略可以用到真实机器人上执行。他们还检验了所搭建场景在视觉上和物理上是否与真实情况相符，并发现了场景的多样性和交互数据量随规模变化时的规律。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.31098/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.31098/assets/brief-original.png" alt="智能体自适应选工具重建数字孪生，生成数字表亲，迭代细化物理，反馈指导并提炼技能" loading="lazy"></a><span class="image-caption">智能体自适应选工具重建数字孪生，生成数字表亲，迭代细化物理，反馈指导并提炼技能</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.31098v2">arXiv</a> · <a href="https://huggingface.co/papers/2611.31098">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.31098">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.31098v2">arXiv</a> · <a href="https://huggingface.co/papers/2611.31098">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.31098">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.31098v2#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.31098/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="scaffold3d-sfm-conditioned-pointmap-prediction-for-multi-view-3d-reconstruction" data-title-in-image="true">Scaffold3D: SfM-Conditioned Pointmap Prediction for Multi-View 3D Reconstruction</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.41905/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.41905/assets/overview.svg" alt="" loading="lazy" width="2600" height="1059"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-41905-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 根据多张照片，还原场景形状和拍照位置。</li><li><strong>输入：</strong> 多张未标定RGB图像，以及由SfM得到的相机内参、位姿和部分三角化三维点</li><li><strong>输出：</strong> 统一全局坐标系下的稠密逐像素三维坐标点图/点云，并沿用SfM相机参数</li></ul>
-<p><strong>核心idea：</strong> 用定位得到的部分准确三维点作参照，把稀疏可靠信息扩展到整张图，补出完整几何</p>
+<ul><li><strong>输入：</strong> 多张未标定RGB图像，以及由SfM得到的相机内参、位姿和部分三角化三维点</li><li><strong>输出：</strong> 统一全局坐标系下的稠密逐像素三维坐标点图/点云，并沿用SfM相机参数</li></ul>
 <p><strong>本文核心动机：</strong> 前馈预测密集但局部不准、跨视图不一致；SfM准确但只覆盖部分区域，二者互补</p>
-<p><strong>本文baseline范式：</strong> 以现成两视图点图预测器为基模，接收图像对输出成对稠密点图；SfM与全局对齐作为外部工具</p>
-<p><strong>本文核心范式：</strong> 先用SfM构建部分几何支架，将支架点编码为与图像块对齐的点令牌注入两视图点图预测器，再以SfM相机和点作锚做全局对齐融合成对预测</p>
 <p><strong>本文核心工作：</strong> 提出SfM条件化的成对点图预测器，并设计SfM锚定全局对齐融合多视图预测</p>
-<p><strong>本文核心贡献：</strong></p>
-<ul><li>注入图像块对齐的SfM点令牌</li><li>SfM锚定全局对齐融合</li><li>低重叠区域增益明显</li><li>多来源支架条件化验证</li></ul>
-<p><strong>图示说明：</strong> 图中展示SfM支架、特征融合、SfM锚定对齐等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.41905/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.41905/assets/brief-original.png" alt="流程展示：先运行SfM三角化出部分几何支架，再以图像令牌和点令牌为条件预测视图对的完整点图，最后经SfM锚定全局对齐融合成对点图；下半部分为预测器架构。" loading="lazy"></a><span class="image-caption">流程展示：先运行SfM三角化出部分几何支架，再以图像令牌和点令牌为条件预测视图对的完整点图，最后经SfM锚定全局对齐融合成对点图；下半部分为预测器架构。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.41905v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.41905">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.41905">AlphaXiv</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.41905/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="terrain-grounded-imagination-a-recipe-for-training-perceptive-legged-locomotion-through-a-world-model" data-title-in-image="true">Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.41771/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.41771/assets/overview.svg" alt="" loading="lazy" width="2600" height="1535"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-41771-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人行走控制</li><li><strong>介绍：</strong> 让有腿的机器人在楼梯、沟壑等地形上行走。</li><li><strong>输入：</strong> 机器人本体状态（关节、IMU、位姿）、目标指令、上一动作、地形查询特征</li><li><strong>输出：</strong> 关节目标位置（送给PD控制器生成关节力矩）</li></ul>
-<p><strong>核心idea：</strong> 机器人不必学会预测地形，只学自己在地形上的运动反应；地形信息直接查已知地图，省掉大量模拟。</p>
+<ul><li><strong>输入：</strong> 机器人本体状态（关节、IMU、位姿）、目标指令、上一动作、地形查询特征</li><li><strong>输出：</strong> 关节目标位置（送给PD控制器生成关节力矩）</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法要么仿真查询太多，要么让世界模型额外预测地形和感知，效率低；本工作利用地形已知来省掉这部分。</p>
-<p><strong>本文baseline范式：</strong> 主要对照流程为PPO在仿真中直接训练策略，每一步查询模拟器。</p>
-<p><strong>本文核心范式：</strong> 世界模型只学机器人在已知地形上会怎样动，地形查询给观测、奖励和终止，策略在想象推演中训练。</p>
 <p><strong>本文核心工作：</strong> 提出TGI，实现2.5D/3D地形查询、接触力预测和梯度截断，在G1和ANYmal-D上验证。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出地形接地想象训练范式</li><li>设计2.5D/3D地形查询</li><li>提出预测接触力的世界模型</li><li>在G1人形机器人上部署</li></ul>
-<p><strong>图示说明：</strong> 图中展示可微地形查询、想象环境量等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出一种叫 Terrain-grounded imagination（TGI）的方法，让四足机器人学会看路行走的整个训练都在一个虚拟世界模型里完成。这个模型只学习机器人自身怎么动，而机器人碰到地面、看到周围、得到奖励这些事，都靠直接查询已知地形的形状算出来，不需要真的做物理仿真。</li><li>作者设计了一种查询地形的方式，能处理高低起伏的平面地形和真正的立体地形，让虚拟世界里机器人“看到”的东西和现实中一样。这样一来，双足人形机器人和四足机器人原本在传统仿真里训练的任务，就能搬到这个世界模型里继续训练。</li><li>作者针对具体任务加了两样东西。第一是一个冲量世界模型，它会预测机器人每个身体部位着地时受到的接触力，这样就能在虚拟世界里直接对过大的力做出惩罚。第二是在着地支撑不好的时候不让错误信号继续往回传，以减少机器人摔倒。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.41771/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.41771/assets/brief-original.png" alt="左边从仿真收集转移数据，中间拟合世界模型，右边在想象推演中更新策略；下方列出三种地形查询方式，并在支撑不良触地处截断梯度。" loading="lazy"></a><span class="image-caption">左边从仿真收集转移数据，中间拟合世界模型，右边在想象推演中更新策略；下方列出三种地形查询方式，并在支撑不良触地处截断梯度。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.41771v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.41771">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.41771">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.41771v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.41771">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.41771">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.41771v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.41771/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="terzi-three-dimensional-garment-generation-and-retargeting-via-optimization-free-inference" data-title-in-image="true">TERZI: Three-dimensional Garment Generation and Retargeting via Optimization-free Inference</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.38028/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.38028/assets/overview.svg" alt="" loading="lazy" width="2600" height="1119"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-38028-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维服装重建</li><li><strong>介绍：</strong> 根据一张人物照片，还原能换到别人身上的衣服。</li><li><strong>输入：</strong> 单张人物图、可选服装掩码、估计的人体模型，重定向时另给目标人体</li><li><strong>输出：</strong> 与图像对齐且独立于身体的3D服装网格，可直接生成在新姿态/新体型上</li></ul>
-<p><strong>核心idea：</strong> 看一张照片就把衣服单独做出来，还能直接套到另一个姿势的人身上，不用额外调整。</p>
+<ul><li><strong>输入：</strong> 单张人物图、可选服装掩码、估计的人体模型，重定向时另给目标人体</li><li><strong>输出：</strong> 与图像对齐且独立于身体的3D服装网格，可直接生成在新姿态/新体型上</li></ul>
 <p><strong>本文核心动机：</strong> 现有单图方法要么衣服和身体粘在一起，要么每张图要优化十几分钟还要修碰撞</p>
-<p><strong>本文baseline范式：</strong> 现有方法：将身体与服装合成一个表面，或逐图优化恢复服装，再进行碰撞修复。</p>
-<p><strong>本文核心范式：</strong> 以人体渲染和图像为条件，两阶段流匹配依次生成服装占据单元和表面几何，解码为独立网格；错配训练支持重定向，可微穿透损失减少穿体。</p>
 <p><strong>本文核心工作：</strong> 提出身体条件两阶段生成框架，从单图生成独立服装，并用可微穿透微调免去碰撞后处理</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出免优化前馈服装生成框架</li><li>一个模型同时重建与换装重定向</li><li>碰撞感知微调，免去推理后处理</li><li>仅合成数据训练可泛化真实图</li></ul>
-<p><strong>图示说明：</strong> 用户输入图和可选掩码/目标身体，经人体估计与分割后渲染四视图并编码；第一阶段生成占据单元，第二阶段生成表面并解码为网格，逆映射后输出；换目标身体时重复准备步骤即可重定向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出一个分两步的生成模型，仅凭一张图像、一个身体和一个可选的遮挡区域，一次就能生成单件衣服或整套穿搭。精简版模型每张图约耗时0.1秒，而基于优化的方法需要10到46分钟。</li><li>作者让同一个模型既能把衣服生成出来，也能把衣服穿到别的身体上。训练时让模型参考同一段视频里其他帧的图像，模型因此学会从图像里读取衣服，从身体上读取姿势和体型。这样它就能把衣服转移到新的身体和姿势上，不需要做蒙皮或物理模拟。作者称其精度高于直接让真实衣服模型跟着新姿势动起来的结果（表4）。</li><li>作者在微调时加入了一个防止衣服穿进身体的惩罚项。它作用在生成出的衣服表面上，且以冻结的模型为基准，让生成器学会把衣服保持在身体外面，推理时不用再做额外的防穿插修正（第3.3节）。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.38028/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.38028/assets/brief-original.png" alt="输入图像、估计身体和服装掩码编码为条件，先预测服装占据单元，再预测表面几何，解码为独立服装网格。" loading="lazy"></a><span class="image-caption">输入图像、估计身体和服装掩码编码为条件，先预测服装占据单元，再预测表面几何，解码为独立服装网格。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.38028v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.38028">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.38028">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.38028v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.38028">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.38028">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.38028v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.38028/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h3 id="视频">视频</h3>
 <h4 id="eidetic-code-world-model-2" data-title-in-image="true">Eidetic Code World Model</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.28878/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.28878/assets/overview.svg" alt="" loading="lazy" width="2600" height="1368"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-28878------2"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 让视频中的场景在离开又返回后保持原样。</li><li><strong>输入：</strong> 可执行代码状态、开场图像、文本提示、相机轨迹和探索中生成的RGB帧。</li><li><strong>输出：</strong> 沿轨迹继续生成的视频帧；返回相机处尽量复现首次访问时的外观。</li></ul>
-<p><strong>核心idea：</strong> 把走过地方的样子记下来，回来时照着记忆画，且记忆与读取分开，避免越改越乱。</p>
+<ul><li><strong>输入：</strong> 可执行代码状态、开场图像、文本提示、相机轨迹和探索中生成的RGB帧。</li><li><strong>输出：</strong> 沿轨迹继续生成的视频帧；返回相机处尽量复现首次访问时的外观。</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法只保持布局，视角离开后已访问地点的外观常被改变，需要长期记忆。</p>
-<p><strong>本文baseline范式：</strong> 原有流程：用可执行代码渲染白盒结构，再用视频扩散模型生成画面。</p>
-<p><strong>本文核心范式：</strong> 代码代理渲染结构，3D高斯记忆存外观；读取时细化克隆并渲染条件，视频生成器生成下一窗口，新帧再增量更新记忆。</p>
 <p><strong>本文核心工作：</strong> 将几何代理与3D高斯外观记忆耦合，构建外观保持基准。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出双世界外观记忆方法</li><li>构建Expedition-33基准</li><li>写入与读取分离</li><li>覆盖11场景5路线3时长</li></ul>
-<p><strong>图示说明：</strong> 图中展示白盒代理渲染、副本优化、高斯渲染、记忆融合更新等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出一种叫Paintress的双世界结构。它把一套可以直接算出结果的替身几何模型，和一份用RGB颜色存的3D高斯记忆连在一起：融合时按可靠程度决定哪份记录多用、哪份少用，不额外处理就合并。另外单独整理一份用于呈现的副本。还根据覆盖范围调整参考信息对最终结果的影响强弱。</li><li>作者给出一个叫Expedition-33的诊断测试集，包含165种设置，用来考察系统自己生成的外观能不能在后续保持住。测试从目标不存在时开始，有能恢复到先前状态的不存在分支。评估把外观、细节、时间先后和质量分开算，不混在一起。</li><li>作者做了实际对比分析：让十个系统在1650段视频上比较，分别分析不同时长下的退步情况，还按处理阶段拆开统计各部分运行耗时。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.28878/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.28878/assets/brief-original.png" alt="可执行几何世界与3D高斯记忆共享度量坐标系；reader副本经观测档案细化后渲染外观与覆盖度，与灰色代理一起作为生成条件；新帧经几何预测、对齐、拟合和置信度融合更新持久地图。" loading="lazy"></a><span class="image-caption">可执行几何世界与3D高斯记忆共享度量坐标系；reader副本经观测档案细化后渲染外观与覆盖度，与灰色代理一起作为生成条件；新帧经几何预测、对齐、拟合和置信度融合更新持久地图。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.28878v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.28878">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.28878">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.28878v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.28878">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.28878">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.28878v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.28878/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="landv-multimodal-world-modeling-for-autonomous-driving-via-modality-aligned-asymmetric-dual-stream-architecture-2" data-title-in-image="true">LandV: Multimodal World Modeling for Autonomous Driving via Modality-Aligned Asymmetric Dual-Stream Architecture</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.38945/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.38945/assets/overview.svg" alt="" loading="lazy" width="2600" height="1221"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-38945------2"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 驾驶场景生成</li><li><strong>介绍：</strong> 生成同一驾驶场景的视频和激光雷达数据。</li><li><strong>输入：</strong> 场景条件（HD地图、3D框、传感器标定、文本/物体属性）和首帧六相机视频与LiDAR扫描</li><li><strong>输出：</strong> 后续16帧的六视角视频与LiDAR距离图，视觉和几何同步一致</li></ul>
-<p><strong>核心idea：</strong> 视频和激光雷达分别生成，但按传感器对应关系互相参考，让两者看到的物体和位置一致。</p>
+<ul><li><strong>输入：</strong> 场景条件（HD地图、3D框、传感器标定、文本/物体属性）和首帧六相机视频与LiDAR扫描</li><li><strong>输出：</strong> 后续16帧的六视角视频与LiDAR距离图，视觉和几何同步一致</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法要么牺牲模态专用性，要么跨模态交互弱，导致视频与激光雷达几何不一致。</p>
-<p><strong>本文baseline范式：</strong> 主要对照流程为共享骨干联合建模和中间表示生成；两者在模态专用性和跨模态交互上存在不足。</p>
-<p><strong>本文核心范式：</strong> 视频与LiDAR各自用专用生成流建模，中间用几何引导双向交叉注意力交换信息，并用自适应互对齐损失约束物体级一致性。</p>
 <p><strong>本文核心工作：</strong> 提出非对称双流架构、LGR精化头、几何引导双向交叉注意力和ARA损失，构建统一基准。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>非对称双流架构</li><li>几何引导双向交叉注意力</li><li>自适应互对齐损失</li><li>LandV-Bench统一基准</li></ul>
-<p><strong>图示说明：</strong> 图中展示联合去噪、双向交叉注意力、LGR细化等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出了LandV。这是一个为自动驾驶场景同时生成视频和激光雷达数据而设计的双路结构，两条路分工不对称。它一方面分别学习视频和激光雷达各自的数据特点，另一方面让两种数据之间能有效互相影响。作者称这是首个这样的不对称双路结构。</li><li>为此，LandV给视频和激光雷达各配了一个专门负责生成这类数据的网络主体。它用几何信息引导双向交叉注意力，帮助视频和激光雷达各自学出更好的数据表示。随后，同样由几何信息引导的双向交叉注意力用来让两种数据高效地互相影响。作者还设计了一个自适应相互对齐（ARA）损失，在物体层面核对视频和激光雷达中同一物体的几何位置是否对应，以保证两种数据一致。</li><li>作者在一个统一的视频与激光雷达生成测试基准上做了大量实验。结果显示，LandV对视频和激光雷达这两种数据都达到了很有竞争力的生成质量。在作者设定的指标下，它还在视频中物体的一致性以及两种数据之间的几何对齐上表现出一致性更好。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.38945/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.38945/assets/brief-original.png" alt="LandV采用非对称双流架构：视频流在预训练VAE潜空间生成，LiDAR流用轻量DiT直接建模距离图，两流通过几何引导双向交叉注意力交互并受ARA损失约束；LGR头融合基础预测、骨干特征和局部特征精化LiDAR距离图。" loading="lazy"></a><span class="image-caption">LandV采用非对称双流架构：视频流在预训练VAE潜空间生成，LiDAR流用轻量DiT直接建模距离图，两流通过几何引导双向交叉注意力交互并受ARA损失约束；LGR头融合基础预测、骨干特征和局部特征精化LiDAR距离图。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.38945v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.38945">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.38945">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.38945v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.38945">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.38945">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.38945v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.38945/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="mundo-towards-customizable-world-models-2" data-title-in-image="true">Mundo: Towards Customizable World Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.37932/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.37932/assets/overview.svg" alt="" loading="lazy" width="3000" height="1204"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-37932------2"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 根据场景照片生成视频，并控制镜头和物体运动。</li><li><strong>输入：</strong> 少量场景视图、目标相机轨迹、可选的文本指令/动作/物理参数</li><li><strong>输出：</strong> 可编辑场景程序、3D代理世界、沿目标轨迹生成的可控视频</li></ul>
-<p><strong>核心idea：</strong> 把场景的位置和物理属性写成可改的程序，外观用原图来保持，改程序就能控制视频里的运动。</p>
+<ul><li><strong>输入：</strong> 少量场景视图、目标相机轨迹、可选的文本指令/动作/物理参数</li><li><strong>输出：</strong> 可编辑场景程序、3D代理世界、沿目标轨迹生成的可控视频</li></ul>
 <p><strong>本文核心动机：</strong> 现有视频世界模型把场景状态藏在内部，用户无法指定力、摩擦等物理属性，生成结果不可控。</p>
-<p><strong>本文baseline范式：</strong> 现有资料未明确说明主要对照流程。</p>
-<p><strong>本文核心范式：</strong> 场景视图先经视觉语言智能体恢复为可编辑场景程序，物理引擎执行程序得到状态序列，视频扩散模型以代理帧和原图外观为条件渲染最终视频。</p>
 <p><strong>本文核心工作：</strong> 构建可编辑场景程序，用物理引擎仿真，并由视频模型渲染可控视频。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>可编辑场景程序表示物理属性</li><li>代理帧引导视频渲染保留外观</li><li>实现物理参数与相机轨迹可控生成</li></ul>
-<p><strong>图示说明：</strong> 图中展示物理引擎等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者做了一个可以按需要调整的世界模型。它以真实场景的几个视角画面为依据，搭建出一个可以修改、也能在其中运行的虚拟世界。在这个世界里可以四处走动探索，也可以进行物理上的交互，同时还能保持原场景原本的样子。</li><li>作者让一个能看懂图像、也能理解文字的智能程序，负责从多个视角一起判断并装配这个虚拟场景。它把各个检测程序给出的物体建议统合起来，形成一个前后一致的替代场景，然后再通过渲染出来和原图对比、数值拟合的方式把它逐步改得更准确。</li><li>作者微调了一个视频生成器，让它按模拟出的场景画面来生成视频，同时从真实场景的视角画面中取得外观。这样同一个虚拟世界既能用来做空间上的探索，也能支持物理交互。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.37932/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.37932/assets/brief-original.png" alt="从场景多视图出发，组合候选物体框形成场景程序，经检查修正后，按指令设定动作与物理参数，物理引擎模拟出运动状态，最后以代理帧和原图外观为条件生成视频。" loading="lazy"></a><span class="image-caption">从场景多视图出发，组合候选物体框形成场景程序，经检查修正后，按指令设定动作与物理参数，物理引擎模拟出运动状态，最后以代理帧和原图外观为条件生成视频。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.37932v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.37932">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.37932">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.37932v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.37932">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.37932">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.37932v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.37932/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="pan-2-joint-conceptual-and-perceptual-modeling-enables-world-simulation-and-simulative-reasoning" data-title-in-image="true">PAN 2: Joint Conceptual and Perceptual Modeling Enables World Simulation and Simulative Reasoning</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.38268/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.38268/assets/overview.svg" alt="" loading="lazy" width="2600" height="1112"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-38268-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 环境变化预测</li><li><strong>介绍：</strong> 根据当前画面和动作，预测接下来会发生什么。</li><li><strong>输入：</strong> 当前图像或视频帧（可附文字描述）和动作指令（文字+模拟时长）</li><li><strong>输出：</strong> 下一段可观看视频、结构化文本状态，可串联成多步模拟结果</li></ul>
-<p><strong>核心idea：</strong> 把动作后果先用文字说清楚，再用它画出画面，让每步预测能对照检查</p>
+<ul><li><strong>输入：</strong> 当前图像或视频帧（可附文字描述）和动作指令（文字+模拟时长）</li><li><strong>输出：</strong> 下一段可观看视频、结构化文本状态，可串联成多步模拟结果</li></ul>
 <p><strong>本文核心动机：</strong> 已有方法要么只生成好看视频，要么只做抽象预测，缺少可对照观察的物理模拟</p>
-<p><strong>本文baseline范式：</strong> 现有资料未明确说明主要对照流程。</p>
-<p><strong>本文核心范式：</strong> 观测编码为语义与生成两路；语言模型预测下一状态文本，生成模型据此生成视频潜在，解码输出，并循环作为下一步输入。</p>
 <p><strong>本文核心工作：</strong> 构建开源世界模型，把文本状态预测与视频生成结合，并建立六维评测和多步测试</p>
-<p><strong>本文核心贡献：</strong></p>
-<ul><li>开源世界模型 PAN 2</li><li>概念+感知联合预测</li><li>6D-PI六维评测</li><li>多步计划模拟评测</li></ul>
-<p><strong>图示说明：</strong> 输入当前画面和动作，编码器提取语义与生成特征；语言模型生成下一步文字状态；生成模型按文字状态生成视频潜在；解码后输出下一段画面，并作为下一步输入循环。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.38268/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.38268/assets/brief-original.png" alt="Extended Data Fig. 2：用结构化文本状态标注视频。a，完整流程。初始 VLM 遍历提出按时间顺序的事件和动作槽；VGGT-Ω 在每个事件内计算带时间戳的相机计划；第二次 VLM 遍历写出最终结构化图注，相机计划直接复用。b，相机标注细节。对样本帧计算相机朝向、位置和焦距。通过阈值化这些参数在帧间的变化率，将其转换为纯文本标签（pan、tilt、roll、track、dolly 和 zoom）。更多细节见补充信息 4。" loading="lazy"></a><span class="image-caption">Extended Data Fig. 2：用结构化文本状态标注视频。a，完整流程。初始 VLM 遍历提出按时间顺序的事件和动作槽；VGGT-Ω 在每个事件内计算带时间戳的相机计划；第二次 VLM 遍历写出最终结构化图注，相机计划直接复用。b，相机标注细节。对样本帧计算相机朝向、位置和焦距。通过阈值化这些参数在帧间的变化率，将其转换为纯文本标签（pan、tilt、roll、track、dolly 和 zoom）。更多细节见补充信息 4。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.38268v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.38268">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.38268">AlphaXiv</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.38268/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="ref-renderer-beyond-geometric-proxies-for-appearance-aware-video-worlds" data-title-in-image="true">Ref-Renderer: Beyond Geometric Proxies for Appearance-Aware Video Worlds</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.41277/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.41277/assets/overview.svg" alt="" loading="lazy" width="2600" height="1061"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-41277-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 按要求生成视频，让里面的物体保持原来的样子。</li><li><strong>输入：</strong> 文本提示、开场RGB帧、结构几何流、实例参考图及单帧可见锚点</li><li><strong>输出：</strong> 沿相机轨迹生成的T帧视频，保持实例视觉身份</li></ul>
-<p><strong>核心idea：</strong> 把每个物体的样子单独存成资产，只在某一帧对号入座，之后由几何流带着走</p>
+<ul><li><strong>输入：</strong> 文本提示、开场RGB帧、结构几何流、实例参考图及单帧可见锚点</li><li><strong>输出：</strong> 沿相机轨迹生成的T帧视频，保持实例视觉身份</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法靠首帧和文本定义外观，探索到新区域时无法指定新物体或同类身份</p>
-<p><strong>本文baseline范式：</strong> 原有基线Canvas：把参考图逐帧变形到每帧2D框，合成为整段外观视频画布并编码，作为条件输入生成器。</p>
-<p><strong>本文核心范式：</strong> 几何流负责跨帧运动与遮挡，资产库缓存每个实例外观，单帧锚点绑定身份，联合自注意力去噪生成视频</p>
 <p><strong>本文核心工作：</strong> 将时变结构代理统一为几何流，与缓存外观资产库耦合，实现外观感知渲染</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出几何流与外观资产库解耦表示</li><li>单帧锚定的身份交接机制</li><li>弹性潜变量读出支持推理时按预算调用</li><li>构建真实视频数据管线</li></ul>
-<p><strong>图示说明：</strong> 图中展示资产编码、单帧锚定、条件拼接、迭代去噪等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者把可控的世界画面生成拆成两部分：一部分是连续变化的几何运动，另一部分是一个存外观素材的库，库里的素材不随镜头轨迹变化。这样处理能解决一个场景里多个物体各自身份不清的问题，也能处理物体从画面外进入画面的情况。</li><li>作者只在一个起锚定作用的单帧上，把已缓存的外观素材和对应的几何代理绑定起来，用的是模型原生的三维位置编码空间。过程中不对每一帧做变形，也不额外加注意力模块，这样不用再训练就能按需灵活取出这些缓存的素材表示。</li><li>作者搭了一套自动流程，从真实视频里提取出对齐的几何代理运动、经过筛选的外观素材和锚定帧。用这套数据和流程，作者在逐帧画面细节上达到与对照方法相当的水平，同时外观相关的标记数量只有对照的约三十八分之一。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.41277/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.41277/assets/brief-original.png" alt="Ref-Renderer 概览。(a) 几何流指定跨帧场景演化，并与首帧、文本提示和实例资产库一同输入。(b) 每个资产仅编码一次，并通过将其 token 坐标映射到原生 3D 旋转位置嵌入（RoPE）空间，绑定到单个可见锚点；虚线路径表示可选的推理时潜变量下采样，其保留锚点位置和范围。(c) 未经修改的联合自注意力融合几何、上下文、已绑定资产和噪声视频 token 以渲染片段（token 网格和块大小仅为示意）。" loading="lazy"></a><span class="image-caption">Ref-Renderer 概览。(a) 几何流指定跨帧场景演化，并与首帧、文本提示和实例资产库一同输入。(b) 每个资产仅编码一次，并通过将其 token 坐标映射到原生 3D 旋转位置嵌入（RoPE）空间，绑定到单个可见锚点；虚线路径表示可选的推理时潜变量下采样，其保留锚点位置和范围。(c) 未经修改的联合自注意力融合几何、上下文、已绑定资产和噪声视频 token 以渲染片段（token 网格和块大小仅为示意）。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.41277v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.41277">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.41277">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.41277v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.41277">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.41277">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.41277v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.41277/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="se-jepa-self-evolving-latent-world-models" data-title-in-image="true">SE-JEPA: Self-Evolving Latent World Models</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.39434/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.39434/assets/overview.svg" alt="" loading="lazy" width="2600" height="1305"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-39434-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人控制</li><li><strong>介绍：</strong> 让机器人根据画面和目标，把物体推到指定位置。</li><li><strong>输入：</strong> 视觉观测、目标（位姿或图像）、动作预算</li><li><strong>输出：</strong> 动作块序列（执行到成功或预算耗尽）</li></ul>
-<p><strong>核心idea：</strong> 把每次操作经验分类存档，下次遇到相似情况就调用对应经验来预测，不沿用上轮临时调整。</p>
+<ul><li><strong>输入：</strong> 视觉观测、目标（位姿或图像）、动作预算</li><li><strong>输出：</strong> 动作块序列（执行到成功或预算耗尽）</li></ul>
 <p><strong>本文核心动机：</strong> 环境变化时模型预测不准，临时调整只对本回合有效，无法积累可复用经验。</p>
-<p><strong>本文baseline范式：</strong> 基线AdaJEPA：每回合内用观测快速校正模型，回合结束便丢弃这些校正。</p>
-<p><strong>本文核心范式：</strong> 回合内快速适应，回合后按预测兼容性给轨迹分组，每组训练慢预测器，下次按预测误差检索使用。</p>
 <p><strong>本文核心工作：</strong> 提出SE-JEPA，解耦回合内快速适应与跨回合慢整合，用回放轨迹分域训练预测器。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>自动划分预测域，无需域标签</li><li>回放轨迹整合可复用预测器</li><li>预测误差指导验证与检索</li></ul>
-<p><strong>图示说明：</strong> 图中展示预测器检索、MPC规划、快速适应、冻结重编码等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出一种叫 SE-JEPA 的方法，把同一段任务中很快发生的适应与跨不同任务片段较慢的积累分开处理。它从实际执行过程中产生的轨迹里学习可以反复使用的预测器，而不是每次遇到新片段就单独改一遍模型参数并把这些改动攒起来。</li><li>作者做了一个不需要人工标注的记忆库，把可以互相配合的轨迹归到一起，形成一个个预测域。它用预测出错的情况来决定挑哪些经验来用；对新的轨迹，先检验预测器在这条轨迹上准不准，再决定要不要从它身上学；同时还会判断当前规划该复用哪个预测器。</li><li>作者做了大量实验，结果显示：这个方法能跨不同任务片段复用学到的知识；在数据分布发生变化时规划效果更好；并且在实际部署过程中持续获得性能提升。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.39434/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.39434/assets/brief-original.png" alt="SE-JEPA 概览。给定测试时观测和目标（左），潜在世界模型利用观测到的转移进行 MPC 规划和快速适应（中）。每个回合后，轨迹由冻结编码器重新编码，并通过无标签路由组织为预测兼容的域，其中慢速预测器通过回放学习可复用动力学（右）。成熟度门控在新轨迹上验证慢速预测器后才允许复用。在后续回合中，早期交互的预测误差决定是检索已验证预测器还是保留冻结基座进行规划。快速适应在每个回合后重置，而预测记忆跨回合持续存在。" loading="lazy"></a><span class="image-caption">SE-JEPA 概览。给定测试时观测和目标（左），潜在世界模型利用观测到的转移进行 MPC 规划和快速适应（中）。每个回合后，轨迹由冻结编码器重新编码，并通过无标签路由组织为预测兼容的域，其中慢速预测器通过回放学习可复用动力学（右）。成熟度门控在新轨迹上验证慢速预测器后才允许复用。在后续回合中，早期交互的预测误差决定是检索已验证预测器还是保留冻结基座进行规划。快速适应在每个回合后重置，而预测记忆跨回合持续存在。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.39434v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.39434">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.39434">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.39434v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.39434">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.39434">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.39434v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.39434/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="semantic-forcing-unfolding-semantic-evolution-for-streaming-interactive-video-generation" data-title-in-image="true">Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.41909/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.41909/assets/overview.svg" alt="" loading="lazy" width="2600" height="1172"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-41909-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 交互视频生成</li><li><strong>介绍：</strong> 根据文字生成视频，并允许用户中途改变要求。</li><li><strong>输入：</strong> 初始文本提示和播放中用户断续给出的文本指令</li><li><strong>输出：</strong> 随指令演化、按视频块持续生成的连续视频流</li></ul>
-<p><strong>核心idea：</strong> 先让语言模型规划后续剧情，再按规划生成视频，保持事件连贯</p>
+<ul><li><strong>输入：</strong> 初始文本提示和播放中用户断续给出的文本指令</li><li><strong>输出：</strong> 随指令演化、按视频块持续生成的连续视频流</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法逐块生成时缺乏语义规划，跨事件易突变、事件内易重复</p>
-<p><strong>本文baseline范式：</strong> 现有因果视频扩散模型：逐块生成，收到新指令时更新历史上下文，无显式语义规划</p>
-<p><strong>本文核心范式：</strong> 语言模型规划器预测时空语义token，因果扩散渲染器据此检索历史记忆并逐块生成视频</p>
 <p><strong>本文核心工作：</strong> 提出Semantic Forcing，耦合LM规划器与因果视频DiT，构建EventVid数据集</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>语义强制流式框架</li><li>上下文感知链式推理</li><li>语义引导记忆检索</li><li>EventVid数据集</li></ul>
-<p><strong>图示说明：</strong> 图中展示提示重写器、记忆检索与上下文组装等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出了一种叫Semantic Forcing的生成框架，用来一边播放一边交互地生成视频。它把两部分配合起来：一部分是能根据已有内容继续往下写出提示的语言模型策划器，另一部分是直接逐段生成画面的渲染器，从而让故事前后连贯、画面也清晰逼真。</li><li>作者设计了一种让策划过程参考已有上下文的推理方式，用它明确判断事件之间怎么衔接，并对较长时间跨度上的内容做安排。同时，作者配合使用了一种按语义从以往画面里取回相关信息的记忆机制，以保持前后画面一致。</li><li>作者构建了一个叫EventVid的大规模数据集，内容以事件为中心，并标注了每个事件级别的细粒度信息，用于生成包含多个事件的交互式视频。</li><li>作者做了大量实验，结果显示Semantic Forcing在故事叙述的语义连贯性和整体生成质量上都明显好于现有方法。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.41909/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.41909/assets/brief-original.png" alt="EventVid 数据整理流程与数据集统计概览。(a) 我们首先收集并筛选高质量、无剪辑视频，整理为单事件和多事件片段。随后将多事件视频划分为连续事件段并配以简洁指令，接着进行链式标注以生成自包含的结构化图注和依赖上下文的事件变化描述，并通过全局自动校验与人工修订确保最终质量。(b) 事件数量、视频时长和事件时长的数据集统计。" loading="lazy"></a><span class="image-caption">EventVid 数据整理流程与数据集统计概览。(a) 我们首先收集并筛选高质量、无剪辑视频，整理为单事件和多事件片段。随后将多事件视频划分为连续事件段并配以简洁指令，接着进行链式标注以生成自包含的结构化图注和依赖上下文的事件变化描述，并通过全局自动校验与人工修订确保最终质量。(b) 事件数量、视频时长和事件时长的数据集统计。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.41909v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.41909">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.41909">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.41909v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.41909">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.41909">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.41909v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.41909/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="will-it-render-learned-attention-steering-for-object-presence-in-text-to-video" data-title-in-image="true">Will It Render? Learned Attention Steering for Object Presence in Text-to-Video</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40949/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40949/assets/overview.svg" alt="" loading="lazy" width="2600" height="969"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-40949-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 根据文字生成视频，让要求出现的物体都出现。</li><li><strong>输入：</strong> 文本提示，可含多个物体及物体出现时间段</li><li><strong>输出：</strong> 包含提示中所有物体的视频</li></ul>
-<p><strong>核心idea：</strong> 训练一个小模型从内部注意力预判物体是否会被渲染，再用这个判断引导视频生成，把漏掉的物体补上。</p>
+<ul><li><strong>输入：</strong> 文本提示，可含多个物体及物体出现时间段</li><li><strong>输出：</strong> 包含提示中所有物体的视频</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法用手写注意力统计，不能直接反映物体是否出现，导致漏渲染。</p>
-<p><strong>本文baseline范式：</strong> 基线如Attend-and-Excite用手写交叉注意力目标，在采样中引导潜变量。</p>
-<p><strong>本文核心范式：</strong> 训练小预测器从交叉注意力预测渲染分数，推理时对潜变量求梯度迭代更新，多对象用冲突感知梯度聚合。</p>
 <p><strong>本文核心工作：</strong> 提出AttnSteer，37k参数预测器，用检测器标签自监督训练，推理时引导物体出现。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>学习式注意力引导目标</li><li>自生成监督训练数据</li><li>冲突感知多对象聚合</li><li>帧级时间控制扩展</li></ul>
-<p><strong>图示说明：</strong> 图中展示渲染损失、冲突感知聚合、潜变量更新等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出了 AttnSteer。这是一种在生成过程中引导结果的方法，它关注的不是中间步骤，而是最终是否把要求的物体画出来。它通过查看注意力信息来学习：把文字里要求的物体和画面对应起来的那种内部关系，判断这个物体最后会不会真的出现。</li><li>作者设计了一种自动生成训练数据的办法。训练引导模型所用的素材全部来自生成器自己生成的过程记录，结果的标签也是自动打上的，不需要另外收集或人工标注视频来监督训练。</li><li>作者提出了一种同时引导多个物体的方法，能处理这些物体之间的冲突。它把每个物体给出的调整各自统一尺度，再在局部把相互抵消或相反的调整压下去，避免它们互相干扰。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.40949/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.40949/assets/brief-original.svg" alt="LTX-2 结果。(a) 多对象存在性：随着请求对象数量 k 增加，全对象准确率；我们的方法始终更优。(b) 用户研究：人类标注者也更偏好我们的方法而非 Attend-and-Excite 基线。(c) 定量质量：各维度的 VBench 质量显示引导几乎未造成质量权衡——除动态程度外，我们的方法在每个维度上都与基线相当。四种方法在各面板中颜色一致；带状区域和误差条表示 ±1 标准误。Wan 2.1 和 CogVideoX 见附录 E。" loading="lazy"></a><span class="image-caption">LTX-2 结果。(a) 多对象存在性：随着请求对象数量 k 增加，全对象准确率；我们的方法始终更优。(b) 用户研究：人类标注者也更偏好我们的方法而非 Attend-and-Excite 基线。(c) 定量质量：各维度的 VBench 质量显示引导几乎未造成质量权衡——除动态程度外，我们的方法在每个维度上都与基线相当。四种方法在各面板中颜色一致；带状区域和误差条表示 ±1 标准误。Wan 2.1 和 CogVideoX 见附录 E。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.40949v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.40949">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.40949">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.40949v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.40949">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.40949">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.40949v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.40949/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
   </div>
   <script>/*!

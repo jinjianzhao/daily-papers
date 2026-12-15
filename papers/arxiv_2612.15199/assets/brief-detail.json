@@ -9,10 +9,9 @@
   "core_paradigm": "用挑选出的历史片段作上下文，让模型预测动作后的画面，训练与推理共用同一选择机制。",
   "core_work": "提出DejaWorld，学习挑选相关历史片段作上下文，并接入策略预览动作。",
   "contributions": [
-    "提出上下文选择框架",
-    "无需更新参数即可适应",
-    "预测随经验积累提升",
-    "策略预览提升任务成功率"
+    "让模型从过去的机器人视频和动作中挑选相关经历，学会当前设备下动作会让画面怎样变化，从而把不同机器人的数据放在一起训练。",
+    "换到没见过的设备配置时，不用更新模型或专门校准，只需提供过去的交互经历；经历越多，预测质量越好。",
+    "让负责决策的模型先查看动作计划可能带来的视频，再评估并选择计划，从而提高机器人操作任务的成功率。"
   ],
   "original_figure_index": 1,
   "original_caption": "部署时冻结选择器从经验库检索至多K−1个历史片段，与紧邻当前状态的片段组成上下文供世界模型预测；训练时交替更新选择器和世界模型。",
@@ -34,5 +33,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.15199/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.15199/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.15199v1#S1.I1",
+    "source_hash": "c0eccbd84924fee3feebda4dd87d54d32df5079b3b380789aaa4bc51ff84ad6a",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

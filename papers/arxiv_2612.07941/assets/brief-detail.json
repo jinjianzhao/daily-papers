@@ -8,12 +8,7 @@
   "baseline_paradigm": "以冻结的、面向重建的VAE特征作为预测空间，并在其上训练世界模型",
   "core_paradigm": "编码器端到端可调，但梯度只经更早干净历史回传；含噪未来块断开自身梯度，去噪器按块滚动预测并规划",
   "core_work": "提出仅上下文梯度的去噪预测编码，并训练1.5B参数的世界-动作模型",
-  "contributions": [
-    "仅用干净历史梯度训练编码器",
-    "统一预测、动作条件与WAM",
-    "4500小时数据从头训练DPC-WAM",
-    "在驾驶、导航和机器人任务验证"
-  ],
+  "contributions": [],
   "original_figure_index": 2,
   "original_caption": "统一框架的三种情形。每种情形我们画出一个含噪块；更早的干净块（式 2）在存在干净 actions 时也包含它们。K 是我们评估设置的 chunk 长度，不是该情形定义的一部分。",
   "diagram_caption": "多视角图像与指令经编码器得到历史干净latent，采样候选动作和初始噪声组成含噪未来块，MoT去噪器联合去噪出未来latent与动作块，按目标latent距离评分选动作，执行后回写新观测滚动重规划",
@@ -32,5 +27,12 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "task_style": "plain-sentence-v1"
+  "task_style": "plain-sentence-v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.07941v1",
+    "source_hash": "feed376512b099ea359a1e30d6e3d3d62be256394f01dae6746003cba459c68b",
+    "item_ids": []
+  }
 }

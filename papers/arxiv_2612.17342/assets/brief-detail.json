@@ -9,10 +9,9 @@
   "core_paradigm": "用视觉语言智能体在图像里找尺寸已知的物体、标注端点、联网查其真实尺寸，据此估出场景尺度并生成带标注的深度数据，再训练只看单张图就能预测尺度的模型",
   "core_work": "自动找图中已知尺寸物体，建成10万帧数据集并训练深度模型",
   "contributions": [
-    "提出用图中现成物体当尺子的思路",
-    "自动找标尺并估全局尺度的流程",
-    "建成100K帧度量深度数据集",
-    "推理时只输入单张图就出尺度"
+    "让程序在照片中寻找常见物体，查找它们在现实中的尺寸范围，再综合这些线索，选出最可能的场景真实尺寸。",
+    "从230万个未标注视频中筛选并整理出10万张真实照片，准确标出画面各处的真实距离，并覆盖多种不同场景。",
+    "把上述自动流程得到的答案用于训练，让一个模型只看单张照片就能直接估计真实距离。它在多种室内外测试集上的平均表现，超过已有最好方法。"
   ],
   "original_figure_index": 0,
   "original_caption": "给定图像或视频，先估计相对深度和相机内参；再由智能体找出可用作尺子的物体、在轮廓候选点上选端点并复核，反投影测出其相对三维尺寸；同时检索这些物体的真实尺寸分布，最后合并求出全局尺度，把相对几何换算为真实尺度。",
@@ -32,5 +31,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.17342/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.17342/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.17342v1#S1.I1",
+    "source_hash": "7ebfa1cf909b30934bf616086e8b6f5c4d6a25fc94d45cdac0df8d5f2a4fd0b2",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

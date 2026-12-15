@@ -9,10 +9,9 @@
   "core_paradigm": "内循环按当前技能装配并实时检查；外循环用真值诊断错误并改写技能，验证通过才更新技能库。",
   "core_work": "提出双层自改进框架，构建300对象基准及配套仿真渲染引擎",
   "contributions": [
-    "双层自改进装配框架",
-    "ArtiAssembly基准含300对象",
-    "轻量仿真渲染引擎",
-    "技能可迁移至其他执行器"
+    "作者提出一套能自己改进的组装流程，这个流程能自动安排和执行多个步骤。在里面，一个负责执行的部分会把分开的零件网格和一张参考图片变成一个有效的机器人描述文件（URDF）。它遵循的操作方法，连同其中的检查步骤和辅助工具，会根据它自己每次尝试运行后得到的反馈被重写。",
+    "作者设计了一个基于正确结果的评估器，以及一套两层筛选的改进办法，让上面那种自我改进更可靠。评估器会给出一个分档的质量分数，还会按每个关节给出诊断信息。两层筛选的办法是先在训练物体上试一遍，再经过一道验证关口，只保留确实让操作方法变得更好的修改。",
+    "作者建了一个叫 ArtiAssembly 的测试基准，配套一套专门给自动流程使用的仿真和渲染引擎。在这上面，改进后的操作方法能用到此前没见过的物体类别上，也能换到其他执行模型上继续使用。"
   ],
   "original_figure_index": 1,
   "original_caption": "AgentAssemble 概览。Runtime Assembly Loop（上）：Executor agent 读取当前 Skill，并在仿真与渲染引擎中装配部件；Runtime Validator 脚本在无 ground truth 的情况下检查其中间结果，直到 URDF 被接受。Self-Improvement Loop（下）：GT-based Evaluator 脚本将每个预测 URDF 与 ground truth 比较，输出通过决策、fitness 和逐关节诊断，Skill Evolver agent 据此重写 Skill S_t。仅当重写后的 Skill 通过 two-layer regression strategy 时，才以 S_{t+1} 进入 Skill Library。",
@@ -31,5 +30,16 @@
     "core_idea": []
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "task_style": "plain-sentence-v1"
+  "task_style": "plain-sentence-v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2611.40798v1#S1.I1",
+    "source_hash": "eb086c6261114a03bb1def4ae5ae955fdd0f95c63dfe93dee18cce04a0785601",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

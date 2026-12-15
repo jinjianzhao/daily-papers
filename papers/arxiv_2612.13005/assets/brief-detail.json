@@ -9,10 +9,9 @@
   "core_paradigm": "分块联合去噪，体素补全后生成网格和纹理，再拼装成城市",
   "core_work": "提出MetroMesh，用掩码体素补全和几何锚定从稀疏视图生成城市网格",
   "contributions": [
-    "提出掩码体素补全",
-    "几何-语义条件注入",
-    "构建分块拼接城市网格系统",
-    "三城验证Chamfer降26-66%"
+    "作者用真实城市和合成城市的数据训练了一个生成三维内容的模型，让它能根据数量很少的航拍照片生成按真实尺度衡量的大小正确、形状完整的三维城市模型。",
+    "作者提出了一种叫 Masked Voxel Completion 的方法，用来补全没有被照片看到的区域。这个方法借助一个以几何信息为参照的捷径来完成补全。",
+    "在三个没见过的城市上、航拍照片极其稀疏的情况下，MetroMesh 的 Chamfer 距离和 Hausdorff 距离都比所有对比方法更低。它经精简处理后的版本运行速度比 2DGS 更快，结果见论文表 1。"
   ],
   "original_figure_index": 2,
   "original_caption": "体素模型训练时，部分体素被掩蔽，编码器只处理可见部分，解码器借助几何信息恢复被掩蔽部分，实现遮挡区域补全。",
@@ -30,5 +29,16 @@
     "core_idea": []
   },
   "diagram_legend": "虚线表示条件或可选先验。",
-  "task_style": "plain-sentence-v1"
+  "task_style": "plain-sentence-v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.13005v1#S1.I1",
+    "source_hash": "263d6fc9ef26b14dd9d35243fc895c6c6099944295db8a21a572cae2d9778c1a",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

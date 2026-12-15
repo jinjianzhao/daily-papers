@@ -520,7 +520,8 @@ div.pswp__img--placeholder,
     }
 
     h3 { font-size: 20px; }
-    h4 { font-size: 18px; }
+    h4 { font-size: 17px; }
+    h5 { font-size: 18px; }
 
 
     .markdown-collapse { margin: 24px 0; border: 1px solid #d8e2eb; border-left: 3px solid #91abc2; border-radius: 8px; background: #fbfdff; overflow: clip; }
@@ -582,34 +583,24 @@ div.pswp__img--placeholder,
 <h4 id="physhow-grounding-procedural-knowledge-into-physical-experience" data-title-in-image="true">PhysHow: Grounding Procedural Knowledge into Physical Experience</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.17324/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.17324/assets/overview.svg" alt="" loading="lazy" width="2600" height="1059"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-17324-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 机器人操作仿真</li><li><strong>介绍：</strong> 把书面操作指南变成可练习的机器人仿真任务。</li><li><strong>输入：</strong> 书面操作指南（如wikiHow步骤）和任务目标；仿真器或机器人的状态、相机图像等观测反馈。</li><li><strong>输出：</strong> 仿真中可执行的初始场景分布、物体与交互规则、目标与安全约束，以及经自动验证的闭环专家生成的示范。</li></ul>
-<p><strong>核心idea：</strong> 让程序把文字指南补成能运行的物理仿真环境，并自动检查任务确实可以成功完成。</p>
+<ul><li><strong>输入：</strong> 书面操作指南（如wikiHow步骤）和任务目标；仿真器或机器人的状态、相机图像等观测反馈。</li><li><strong>输出：</strong> 仿真中可执行的初始场景分布、物体与交互规则、目标与安全约束，以及经自动验证的闭环专家生成的示范。</li></ul>
 <p><strong>本文核心动机：</strong> 书面指南缺少关键物理细节，也没有现成办法检查机器人是否真的完成了操作。</p>
-<p><strong>本文baseline范式：</strong> 既有仿真任务生成器多依赖已有资产、固定交互机制和手工编写判定条件，换新流程需人工补资产和检查。</p>
-<p><strong>本文核心范式：</strong> 编码智能体按指南编写物体、场景分布、转移规则、目标与安全约束及专家策略，再依据仿真诊断反复修订，直到机器人不动时目标不成立、且专家在每个采样场景都能成功。</p>
 <p><strong>本文核心工作：</strong> 提出自动构建并验证仿真环境的系统，建成含500个已验证物理环境的数据集。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出可自动验证的物理环境构建方法</li><li>建成500个已验证仿真环境集</li><li>在仿真中练习提升未见任务成功率</li><li>用专家示范训练策略并迁移到真机</li></ul>
-<p><strong>图示说明：</strong> 系统把任务文本与初始观测组成上下文，由多模态大模型选择一次机器人工具调用；工具接口在仿真或真实机器人上执行并返回新状态与图像，系统再加入相关的文本经验条目，由大模型判断继续、重试还是结束，最后输出执行记录与判定结果。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>把文字操作指南变成机器人可以练习的仿真环境，规定哪些步骤必须满足物理条件才能继续，并生成不同场景；再用会根据反馈调整动作的程序，确认任务能从失败做到成功。</li><li>提供500个已经验证的操作环境，每个都配有能根据反馈完成操作的控制程序，可用于测试机器人、反复试错和生成操作示范。</li><li>在这些环境中练习得到的经验，能用于没见过的任务和真实机器人，把试管放进试管架的任务上，效果还超过人类实时指导；经过验证的示范也能训练根据画面和指令执行动作的模型，不需要人遥控采集。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.17324v1/pipeline.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.17324v1/pipeline.png" alt="上半部分以软件任务的单元测试类比，下半部分展示编码智能体依据书面指南编写物体与场景分布、目标与安全约束、转移规则和闭环专家，并借仿真诊断反复修订，直到机器人不动时目标仍不成立、且专家在五个采样场景中都成功，最终生成可检查的环境。" loading="lazy"></a><span class="image-caption">上半部分以软件任务的单元测试类比，下半部分展示编码智能体依据书面指南编写物体与场景分布、目标与安全约束、转移规则和闭环专家，并借仿真诊断反复修订，直到机器人不动时目标仍不成立、且专家在五个采样场景中都成功，最终生成可检查的环境。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17324v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17324">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17324">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17324v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17324">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17324">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.17324v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.17324/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h3 id="视频">视频</h3>
 <h4 id="mtvedit-bench-benchmarking-editability-and-audio-visual-quality-in-multi-turn-video-editing" data-title-in-image="true">MTVEdit-Bench: Benchmarking Editability and Audio-Visual Quality in Multi-Turn Video Editing</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.20174/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.20174/assets/overview.svg" alt="" loading="lazy" width="2600" height="1134"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-20174-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频编辑评测</li><li><strong>介绍：</strong> 评估并改善多轮视频编辑中的累积画质退化。</li><li><strong>输入：</strong> 源视频及音轨、多轮文本编辑指令，部分轮次附带静态参考图。</li><li><strong>输出：</strong> 每轮编辑后的视频和音频、逐轮编辑是否成功，以及技术画质、帧质量和音频制作质量得分。</li></ul>
-<p><strong>核心idea：</strong> 把编辑成功和质量分开测，并让模型用自己多轮的结果练习，只改该改的地方、保护其他画面和声音。</p>
+<ul><li><strong>输入：</strong> 源视频及音轨、多轮文本编辑指令，部分轮次附带静态参考图。</li><li><strong>输出：</strong> 每轮编辑后的视频和音频、逐轮编辑是否成功，以及技术画质、帧质量和音频制作质量得分。</li></ul>
 <p><strong>本文核心动机：</strong> 多轮编辑会累积画质和音频退化，单轮评测看不出来，需要跟踪整条链。</p>
-<p><strong>本文baseline范式：</strong> 主要以MiniMax-H3和H3-Pika作为对照编辑系统，直接进行多轮编辑并评估。</p>
-<p><strong>本文核心范式：</strong> 学生在自己生成的多轮编辑链上采样，教师和评论器只在估计的编辑区域给出修正，并在区域外和音轨上做保留监督。</p>
 <p><strong>本文核心工作：</strong> 构建350条五轮和十轮编辑链的基准，并提出减少累积漂移的MTVEdit模型。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>分析多轮视听退化来源</li><li>构建多轮视频编辑基准</li><li>提出抗漂移编辑模型</li><li>公开快速评测配套集</li></ul>
-<p><strong>图示说明：</strong> 流程从源视频、音轨和多轮指令开始，编辑模型逐轮产出新的视频和音频；每轮结果解码保存后，直接把内部表示交给下一轮，最后用评分工具计算编辑成功率和各项质量得分。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.20174v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.20174">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.20174">AlphaXiv</a></p>
+<ul><li>作者把几种可能让效果越改越偏的原因分开做受控测试，看它们各自会带来什么累积偏差。这些原因是：视频生成模型还原画面（VAE重建）、扩散模型改画面（DiT编辑）、以及有损转码。</li><li>作者推出了一个叫MTVEdit-Bench的测试集，里面有350条编辑链，每条链有5轮或10轮连续编辑，一共包含2,375次带标注的编辑。他们的评测方法会看每一轮编辑成不成功、每一轮画面和声音的质量如何，还会看有多少条链做到每一轮都编辑成功。为了让人能快速试跑，作者还放出一个配套的小测试集MTVEdit-Bench-H3，包含200条针对画面局部的连续编辑链；这些链的原始片段由H3生成，指令只有文字。</li><li>作者提出了一种训练方法MTVEdit。它让视频编辑模型反复编辑自己先前输出的结果，并在训练时对不同区域分别加以监督，让模型只在想改的地方改，从而减少无意改动其他区域的情况。</li></ul>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.20174v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.20174">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.20174">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.20174v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.20174/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
   </div>
   <script>/*!

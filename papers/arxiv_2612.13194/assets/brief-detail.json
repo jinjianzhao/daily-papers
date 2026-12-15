@@ -9,10 +9,9 @@
   "core_paradigm": "冻结编码器把人物压成内容令牌，学习到的风格令牌逐层调制解码器，重新生成风格化三维高斯。",
   "core_work": "构建生成式成对数据，并训练风格令牌调制的前馈解码模型。",
   "contributions": [
-    "生成式成对风格数据引擎",
-    "前馈单次完成人物风格重画",
-    "支持强度、混合和逐区域控制",
-    "四种风格优于优化和前馈基线"
+    "作者提出一个叫 TokenBrush 的模型，能把一个三维高斯头像按选定的风格重新画出来，而且一次计算就能得出结果，不需要反复迭代。它把内容信息和风格信息分开处理，所以同一个模型就能应付所有风格；不用重新训练，也能调节风格强弱、混合多种风格，或者只给头像的某些区域换风格。",
+    "作者做了一个用来生成训练和测试数据的工具，它把真实人物头像变成风格化后的样本。这些样本成对出现，也就是每个样本都配有一个对应的原头像，一共两千多对，并且同一对里不同视角看到的画面基本一致。",
+    "作者在没见过的人身上测试了四种风格，发现 TokenBrush 的风格还原程度整体明显更高，人物身份也保持得更好，比近期的三种三维风格转换方法（文献 15、36、32）都强。就算给这三种方法各提供被测者的风格化正脸图，结果也是如此。另外，TokenBrush 的运行速度快得多，比其中那些靠反复迭代优化的方法快很多。在用户调研中，参与者每次都在 TokenBrush 和各个对比方法之间更偏向 TokenBrush。"
   ],
   "original_figure_index": 0,
   "original_caption": "(a)用图像和视频编辑模型把输入三维人物扩成成对风格化样本；(b)内容令牌与风格令牌送入解码器，风格令牌调制每一层后解码出风格化三维高斯。",
@@ -28,5 +27,16 @@
     "core_idea": []
   },
   "diagram_legend": "虚线表示条件或可选先验。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.13194/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.13194/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.13194v1#S1.I1",
+    "source_hash": "9cacaedaccfb0633af579749da63d3ce3c09c6f69a881fa8373295d571ad5e07",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

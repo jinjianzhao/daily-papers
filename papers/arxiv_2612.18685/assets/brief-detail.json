@@ -9,10 +9,9 @@
   "core_paradigm": "每帧在沿相机射线锚定的紧框中生成，用框标记联合预测相对尺度并跨帧交换信息，再生成网格。",
   "core_work": "作者提出Mosaic4D，逐帧射线锚定紧框联合求解并支持场景分解组合。",
   "contributions": [
-    "射线锚定的逐帧紧框生成",
-    "框标记预测相对尺度与深度",
-    "统一支持单图多视角和动态",
-    "可分解视频生成4D场景"
+    "给视频中的每帧画面设置各自的三维生成范围，让生成结果贴合这一帧看到的物体，同时让不同帧共享、汇总信息。",
+    "增加一个表示物体范围的标记，帮助模型判断每帧物体的相对大小和远近；使用时再把这个范围调整得更贴合物体，以应对真实视频中的大幅运动和形变。",
+    "即使物体大幅运动、各部分的连接关系发生变化，生成的动态三维模型也能保持连贯，效果优于已有方法；还能从一段视频生成完整的动态三维场景。"
   ],
   "original_figure_index": 0,
   "original_caption": "展示把移动对象分割补全、逐对象生成并与静态背景组合成场景，以及联合优化每帧框并生成网格的流程。",
@@ -34,5 +33,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.18685/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.18685/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.18685v1#S1.I1",
+    "source_hash": "5668da6d8dab1d14de3bdd0c17c4feb6714b56199e108978021dd3e77971cf78",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

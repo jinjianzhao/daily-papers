@@ -9,10 +9,9 @@
   "core_paradigm": "对源流和目标流分别独立决定何时复用缓存特征、何时重算并削减时序令牌，再按预算搜索配置并接入编辑器推理。",
   "core_work": "观察源和目标特征冗余差异，设计分离加速机制并搜索各预算档配置。",
   "contributions": [
-    "揭示源比目标更冗余",
-    "源目标分开控制加速",
-    "按预算搜索配置",
-    "不改参数即插即用"
+    "作者发现在视频编辑的计算过程中，源素材和目标结果有不同的变化方式，而且这种差别在不同去噪步骤和视频帧之间都稳定出现。",
+    "作者提出了一种不需要重新训练、并且会根据各自角色区别对待的加速方法，名叫DnA。它把源素材和目标结果分开缓存，减少需要计算的部分，同时搜索一个在给定计算预算下怎么分配更合适的策略。",
+    "作者展示了这种加速在编辑架构、编辑任务和缓存方法上都能稳定带来质量与计算量之间更好的权衡，在加速幅度很大时尤其明显。"
   ],
   "original_figure_index": 1,
   "original_caption": "我们的 role-aware 加速框架概览。在每个去噪步骤 t 中，源流和目标流分别独立检查各自的缓存决策，以复用缓存特征或通过时序 token 削减重新计算特征。对于每个给定计算预算，流特定的缓存控制和 token 削减设置均由我们的 budget-aware 策略搜索确定。",
@@ -31,5 +30,16 @@
     "core_idea": []
   },
   "diagram_legend": "虚线表示条件或可选先验。",
-  "task_style": "plain-sentence-v1"
+  "task_style": "plain-sentence-v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.06310v1#S1.I1",
+    "source_hash": "fe41674f18a3795ddc348437d90b26c9badc7ef447b0fa24ddeac1101e28c436",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

@@ -9,10 +9,9 @@
   "core_paradigm": "机器人执行已提交动作期间，世界模型先预测执行时刻画面，再由VLA据此规划下一动作块，并循环调度。",
   "core_work": "做了先预测执行时刻画面的实时VLA框架并加速到毫秒级。",
   "contributions": [
-    "按执行时刻预测画面的调度",
-    "直接预测指定时域的世界模型",
-    "单卡时延降至31.3毫秒",
-    "在预测画面上适应策略"
+    "作者提出了一种叫 WM4VLA 的方法，专门用来运行一类能看画面、再据此控制机器人的AI模型。它要解决的是“看到的情况”和“动手执行时的情况”对不上的问题，办法是提前预测真正执行那一刻会看到什么。",
+    "作者用两部分来实现这个想法。一部分是一个会按“往后多久”这个条件来直接预测指定未来时刻画面的模型；另一部分是一套端到端的加速方案，让这种预测快到能跟上实时控制的速度。作者还提出了改进版 WM4VLA+，让机器人原有的操作方法去适应这种预测出来的画面。",
+    "作者在 Kinetix、Meta-World MT50 两个测试环境，以及用 Franka Research 3 机器人做的一个真实传送带取物任务上做了实验。结果显示，不管机器人原来的操作方法是保持不动，还是按预测画面做了调整，对延迟的抵抗能力都稳定变好。"
   ],
   "original_figure_index": 1,
   "original_caption": "在已提交动作执行期间，世界模型根据较早画面和已提交动作前缀预测执行时刻的画面，随后VLA据此规划下一动作块。",
@@ -34,5 +33,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.17132/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.17132/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.17132v1#S1.I1",
+    "source_hash": "bfac2e80b303c340a830f53eb2995665a641556d6b96fc1309eb363ec99cf4cc",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

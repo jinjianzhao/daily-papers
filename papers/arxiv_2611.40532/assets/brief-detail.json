@@ -9,10 +9,10 @@
   "core_paradigm": "视频先被分割重建为带标签的3D点云变量，多模态大模型选择变量生成程序，外部执行器执行并反馈几何结果。",
   "core_work": "提出WRAP框架，将视频物体绑定为3D点云变量，让大模型选变量并生成可执行3D程序。",
   "contributions": [
-    "提出WRAP框架：视频转可编程3D场景",
-    "物体点云绑定符号变量",
-    "构建27K程序推理训练样本",
-    "两阶段训练获得编程选择能力"
+    "作者提出了一个叫 WRAP 的空间推理框架，它把从视频里看到的内容和一份可以被程序执行的三维场景状态对应起来。它把场景里的物体当作一个个有明确位置的变量暴露出来，因此程序能直接拿到这些物体在三维空间中的位置和形状等信息；同时，模型仍然像原来那样直接处理视频输入。",
+    "作者设计了一种把画面里的物体和它在三维场景中对应的可寻址变量连起来的做法，这些变量就是前面说的“有明确位置的变量”。作者还让模型能针对这些变量写出可以运行的程序，并把具体的计算交给外部的执行器去确定地算出结果。",
+    "作者构建了一个包含 2.7 万条样本的训练数据集，用来训练模型完成三维场景的程序推理，内容涵盖三方面：理解这些有明确位置的变量、在需要时判断哪些三维信息要启用、以及生成可以执行的空间程序。作者还设计了两阶段的学习方法，让模型分步骤逐步掌握这些能力。",
+    "作者通过实验验证了 WRAP 的效果，在视频空间推理和三维场景编辑两个任务上都做了测试，并取得了当前最优的表现：在 ReVSI 上相对提升 8.5%，在 EditRoom-DB 测试集上 IoU 最多提升 35.3%。"
   ],
   "original_figure_index": 1,
   "original_caption": "我们提出的 WRAP 框架的详细示意图。给定输入视频和查询，WRAP 执行 Visual-Geometric Entity Binding，将视觉对象实例与其对应的 3D 点云关联为 grounded variables（例如 OBJECT_1）。随后，WRAP 分三步执行 MLLM-Native Spatial Reasoning：➊ Adaptive 3D Activation 判断是否需要显式 3D 推理；➋ 3D Program Reasoning 在 grounded variables 上构建可执行的几何程序；➌ 执行该程序以获得几何结果，再将其反馈给同一 MLLM 以生成最终答案。",
@@ -34,5 +34,17 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。",
-  "task_style": "plain-sentence-v1"
+  "task_style": "plain-sentence-v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2611.40532v1#S1.I1",
+    "source_hash": "5b7f1260b1105edbb8f0c6980970e69533b281a4c75a78921cfef1ebeb52cf55",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3",
+      "S1.I1.i4"
+    ]
+  }
 }

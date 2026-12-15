@@ -9,10 +9,9 @@
   "core_paradigm": "规划器选工具并定事件规格，PhyHarness执行验证后把控制信号给冻结生成器",
   "core_work": "构建训练数据集并用监督学习和强化学习训练规划器，验证多阶段因果链",
   "contributions": [
-    "构造可验证工具轨迹数据集",
-    "提出DominoChainBench基准",
-    "训练规划器组合代码工具",
-    "提升生成视频物理一致性"
+    "作者提出了一个叫 DominoPlanner 的规划器，它用 DominoPlanner-100K 这份数据训练，训练时用了 PairSFT 和 LazyRL 两种方法。它负责决定每一步算什么、把多个代码工具组合起来完成计算，并从画面呈现方式中挑出能忠实反映结果的那一种。",
+    "作者基于十一个代码工具搭建了 PhyHarness，用来执行、检查和修正程序，同时不改变规划器做出的决定。它把数值、结构和外观这三类控制分别交给不参与训练、参数固定的生成模型去处理。",
+    "作者提出了一个叫 DominoChainBench 的评测集，专门测多阶段因果链条。在这个评测上，使用同一个生成模型时，DominoPlanner 的因果链得分是直接生成方式的 3.7 倍到 15 倍。在三个参数固定的视频生成模型上，它在 PhyGenBench、VideoPhy-2 和 VBench-2.0 Physics 这三个评测上也都有稳定的提升。"
   ],
   "original_figure_index": 2,
   "original_caption": "给定请求，规划器输出决策，PhyHarness执行并验证证据，失败则修订或回退；通过后为冻结生成器准备图注和视觉控制。",
@@ -33,5 +32,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "task_style": "plain-sentence-v1"
+  "task_style": "plain-sentence-v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.02403v1#S1.I1",
+    "source_hash": "346dd36eb0984f4eb8d59ee67b1d6aa19f84426ca542b5dfcf46cbe9b8548851",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

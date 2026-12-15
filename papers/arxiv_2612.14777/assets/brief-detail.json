@@ -9,9 +9,9 @@
   "core_paradigm": "以物体的固定世界锚点为共同参考，把物体身份和相机相对该锚点的投影编进位置编码，再通过并行的残差注意力接入冻结的视频生成模型。",
   "core_work": "做物体锚点位置编码，建室内场景数据集，在两种视频模型上验证。",
   "contributions": [
-    "提出实例锚点位置编码",
-    "构建室内实例级数据集",
-    "提升物体一致与相机跟随"
+    "作者提出一种新的位置编码方法 InstRoPE。它把每个物体是哪一件、相机以六个自由度的位置和朝向相对这个物体参考位置如何变化，这两类信息一起放进 Transformer 的自注意力模块里。这样就能在不同画面之间把同一个物体对上号，让生成的视频里同一件物体看起来更一致。",
+    "作者构建了一个数据集 HyperScene，里面是真实的室内场景，由艺术家建模。每个场景里的物体都有完整的网格模型和标注，精确到单个物体。作者希望它为以后研究世界建模和用生成方式渲染视频打下基础。",
+    "作者提出一种以单个物体为中心的生成式渲染方法，叫 Object Anchor。在 PROWBench 上，它的表现在开源模型里达到了当时最好的水平。"
   ],
   "original_figure_index": 0,
   "original_caption": "原生注意力块与实例锚点注意力块并行，投影层用LoRA适配并冻结原权重；实例锚点块使用独立QKV投影和初始为零的门控调制，两个输出一起送入共享前馈层。",
@@ -33,5 +33,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.14777/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.14777/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.14777v1#S1.I1",
+    "source_hash": "24d7448ada014e5ed9419e1a8560dc6f7bca5767bf95a745346ea2dec4f445a9",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

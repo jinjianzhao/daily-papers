@@ -9,10 +9,9 @@
   "core_paradigm": "网格→基元检测→组合CSG候选→遗传算法搜结构+梯度下降修参数→后处理导出CadQuery。",
   "core_work": "提出多阶段搜索框架，结合基元检测、遗传算法与梯度优化，输出CadQuery程序。",
   "contributions": [
-    "可微CSG/SDF内核",
-    "基元检测与假设组合",
-    "遗传+梯度程序优化",
-    "后处理简化并导出CadQuery"
+    "作者提出了一种基于符号距离函数的计算方法，它和 CadQuery 这类建模写法很接近，因此可以让 CAD 程序支持求导。求导的意思是程序输出能反过来告诉程序里哪些数值该往哪个方向调。",
+    "作者加入了生成候选程序的办法：先在目标三维网格里找出不同的基本形状，再把它们组合成完整的程序，用这些程序作为后续搜索的起点。",
+    "作者让程序在进化式搜索中不断改进：用类似基因操作的方式改动程序的结构，再借助一个能对构造实体几何求导的计算器，通过梯度下降调整程序里的连续数值。"
   ],
   "original_figure_index": 0,
   "original_caption": "多个基元检测器从目标网格提取基元入池，组合器生成CSG候选作为遗传算法初始种群，每代做梯度下降精修和评估，停止后对最优候选后处理并导出CAD程序。",
@@ -34,5 +33,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
-  "task_style": "plain-sentence-v1"
+  "task_style": "plain-sentence-v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2611.37246v1#S1.I1",
+    "source_hash": "2e3cf758373a62170fca70f48933485b94b71663d821c3b6085f828e02ec8a84",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

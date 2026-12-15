@@ -9,10 +9,9 @@
   "core_paradigm": "先用一次前馈预测跨状态共享的几何基元和运动分组，再由共享关节轴生成各状态姿态，可选地用多状态观测精修。",
   "core_work": "提出前馈框架，从多状态点云联合预测共享基元、运动分组和关节运动。",
   "contributions": [
-    "共享基元分解的任务设定",
-    "状态一致的前馈分解框架",
-    "用分解辅助关节运动估计",
-    "机器人操作与资产生成演示"
+    "提出一种物体拆分方式：输入物体不同姿态下的三维点，不要求这些姿态按顺序排列；把它们分成同一组简单几何形状，让部件在不同姿态下保持同样形状，并把一起运动的部分归组。",
+    "提出一个模型，交替比较同一姿态内部和不同姿态之间的信息，直接预测这套部件形状，以及每组部件如何旋转和平移；使用时还会联合多个姿态进一步修正结果。",
+    "这种描述物体形状和运动的方式，既能帮助机器人操作，也能用于生成各个部件可以重新活动的物体模型。"
   ],
   "original_figure_index": 3,
   "original_caption": "每个状态的点云先编码成几何基元特征和运动特征，跨状态交换信息后预测共享基元、运动组和螺旋运动，再生成各状态下的物体分解。",
@@ -33,5 +32,16 @@
     ]
   },
   "diagram_legend": "虚线表示条件或可选先验。",
-  "diagram_image": "/daily-papers/papers/arxiv_2612.10413/assets/overview.svg"
+  "diagram_image": "/daily-papers/papers/arxiv_2612.10413/assets/overview.svg",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.10413v1#S1.I1",
+    "source_hash": "5ae37385db85ae3c38bbac8c6d904e069383106c64b1869bebda20f466783839",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  }
 }

@@ -583,291 +583,197 @@ div.pswp__img--placeholder,
 <h4 id="agentic-geometric-perception" data-title-in-image="true">Agentic Geometric Perception</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06322/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06322/assets/overview.svg" alt="" loading="lazy" width="2600" height="1367"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-06322-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维场景理解</li><li><strong>介绍：</strong> 根据照片或视频，还原场景形状和物体运动。</li><li><strong>输入：</strong> 图像或视频，以及说明目标、格式、坐标约定、指标、工具和时间预算的自然语言任务描述</li><li><strong>输出：</strong> 相机或物体位姿、点轨迹、深度、视差或光流、新视角图像等结果文件</li></ul>
-<p><strong>核心idea：</strong> 让AI按每个样本自己写代码调用现成方法，并检查结果，不行就换办法重试</p>
+<ul><li><strong>输入：</strong> 图像或视频，以及说明目标、格式、坐标约定、指标、工具和时间预算的自然语言任务描述</li><li><strong>输出：</strong> 相机或物体位姿、点轨迹、深度、视差或光流、新视角图像等结果文件</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法推理流程预先固定，难处理少见输入且无法自查纠错</p>
-<p><strong>本文baseline范式：</strong> 前馈预测和测试时优化等现有方法按预设计流程对每个输入执行；智能体逐样本编写的程序作为新方法</p>
-<p><strong>本文核心范式：</strong> 编码智能体在隔离容器中按任务描述反复写程序调用现有几何工具，可视化检查中间结果，不可靠就换工具或证据重试，最终校验输出</p>
 <p><strong>本文核心工作：</strong> 把现有几何方法当工具，让编码智能体为每个样本编写并执行程序</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>把推理流程本身作为搜索对象</li><li>16个设置中15个超最强基线</li><li>多数设置超逐个选优的上限</li><li>分析程序揭示可用组合方式</li></ul>
-<p><strong>图示说明：</strong> 图像或视频与任务描述进入系统，智能体查看输入和工具文档，编写程序调用几何工具，检查中间输出，修改重试，最后按格式写出并校验几何结果文件。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>提出一种用程序处理几何问题的方式：拿到一个输入后，用额外计算搜索适合它的处理程序，而不是只在固定目标下调整预先定义好的变量。</li><li>用现成的自动编程系统，把已有方法作为可调用工具，做了一个简化实现。在16种测试设置中，有15种优于现有最强方法，最大优势达到5.8倍。</li><li>分析生成的程序后发现，提升来自针对每个样本选择不同的处理步骤，固定流程做不到。与逐个样本挑出的现成方法最优结果相比，在15项设置中赢了12项；与自动编程系统写好后固定使用的程序相比，赢了13项。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06322/assets/brief-original.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06322/assets/brief-original.svg" alt="固定推理流程与搜索式推理流程。(a) 前馈模型（Feed-forward models）在单次网络评估中由输入 x 预测输出 y。(b) 测试时优化（Test-time optimization）通过最小化预定义目标 ℒ 将变量 θ 拟合到每个输入，并通过 g 从拟合变量读取输出。两种情况下，推理流程均预先设计，并对每个输入以相同方式应用。(c) 智能体几何感知（Agentic geometric perception）则利用测试时计算搜索推理流程本身：智能体 π 为每个输入编写并执行定制程序 p\_x，并将现有方法作为工具 𝒯。所示程序仅为一例。" loading="lazy"></a><span class="image-caption">固定推理流程与搜索式推理流程。(a) 前馈模型（Feed-forward models）在单次网络评估中由输入 x 预测输出 y。(b) 测试时优化（Test-time optimization）通过最小化预定义目标 ℒ 将变量 θ 拟合到每个输入，并通过 g 从拟合变量读取输出。两种情况下，推理流程均预先设计，并对每个输入以相同方式应用。(c) 智能体几何感知（Agentic geometric perception）则利用测试时计算搜索推理流程本身：智能体 π 为每个输入编写并执行定制程序 p\_x，并将现有方法作为工具 𝒯。所示程序仅为一例。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06322v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06322">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06322">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06322v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06322">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06322">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.06322v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.06322/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="arc3d-agentic-reconstruction-of-complete-and-decomposable-3d-environments" data-title-in-image="true">ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.02599/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.02599/assets/overview.svg" alt="" loading="lazy" width="3000" height="767"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-02599-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 驾驶场景重建</li><li><strong>介绍：</strong> 根据驾驶视频和激光雷达数据，重建道路场景。</li><li><strong>输入：</strong> 标定多视角RGB视频、LiDAR扫描、设备日志（自车位姿与相机标定）。</li><li><strong>输出：</strong> 完整可分解的3D场景：各对象独立网格与规格，附渲染视频与场景文件。</li></ul>
-<p><strong>核心idea：</strong> 每个物体用少量可测参数描述并生成完整网格，所以没看到的部分也能补出来。</p>
+<ul><li><strong>输入：</strong> 标定多视角RGB视频、LiDAR扫描、设备日志（自车位姿与相机标定）。</li><li><strong>输出：</strong> 完整可分解的3D场景：各对象独立网格与规格，附渲染视频与场景文件。</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法只重建可见表面，未观测区域留空，输出融合网格难检查，故需要完整可分解重建。</p>
-<p><strong>本文baseline范式：</strong> 对照：神经渲染、Gaussian Splatting等方法拟合可见表面，输出单一融合网格。</p>
-<p><strong>本文核心范式：</strong> LLM智能体识别并测量对象写入参数规格，确定性构建器生成独立网格，经构建-审计-修复循环直至通过后交付。</p>
 <p><strong>本文核心工作：</strong> 提出ARC3D：LLM智能体在构建-审计-修复循环中测量对象并写规格，生成完整可分解场景。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>提出构建-审计-修复循环</li><li>参数化规格补全未观测几何</li><li>构建建筑布局参考数据集</li><li>完整可分解实例级场景输出</li></ul>
-<p><strong>图示说明：</strong> 输入多视角视频、LiDAR与日志；场景感知列出对象并写初始规格；构建-审计-修复循环修订规格；最终交付完整可分解实例级3D场景。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出了一套混合重建框架。在这套框架里，一个能自动安排和执行多个步骤的大语言模型程序，会借助结构化的物体描述，协调专门做视觉和几何处理的工具，从而生成完整、而且可以拆开分别查看和使用的驾驶场景。</li><li>作者提出了一套“先搭建、再检查、后修正”的流程。它用测量数据、明确的物理规则检查，以及和输入画面做对比，来改进物体的几何形状和摆放位置。</li><li>作者根据公开地图数据，为 nuScenes 和 KITTI-360 两个数据集整理出了建筑物布局参考。有了这些参考，就能评估建筑物在可见表面之外有多大、延伸到哪。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.02599/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.02599/assets/brief-original.png" alt="工具包支持智能体测量对象并写规格，经构建-审计-修复循环后交付最终场景。" loading="lazy"></a><span class="image-caption">工具包支持智能体测量对象并写规格，经构建-审计-修复循环后交付最终场景。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.02599v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.02599">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.02599">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.02599v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.02599">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.02599">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.02599v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.02599/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="complete3d-unified-3d-scene-reconstruction-and-completion" data-title-in-image="true">Complete3D: Unified 3D Scene Reconstruction and Completion</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03578/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03578/assets/overview.svg" alt="" loading="lazy" width="3000" height="988"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-03578-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 补全不完整的空间测量，重建室内三维场景。</li><li><strong>输入：</strong> 部分点云（传感器或图像预测），可选带位姿图像与布局框</li><li><strong>输出：</strong> 完整带纹理材质的室内场景网格，可导入仿真器</li></ul>
-<p><strong>核心idea：</strong> 先分清已看到、已知为空和没看到的地方，已看到处保持原样，没看到处参考经验补全</p>
+<ul><li><strong>输入：</strong> 部分点云（传感器或图像预测），可选带位姿图像与布局框</li><li><strong>输出：</strong> 完整带纹理材质的室内场景网格，可导入仿真器</li></ul>
 <p><strong>本文核心动机：</strong> 重建能恢复已见表面但补全有限，补全可能改动已见几何，需统一二者</p>
-<p><strong>本文baseline范式：</strong> 对照基线为GenRecon，其场景生成路线继承TRELLIS.2，用于重建场景网格并与Complete3D比较。</p>
-<p><strong>本文核心范式：</strong> 多模态证据区分观测表面、自由空间与未知区域，条件化生成补全未知区；训练时在观测支持区加保持约束，未知区自由生成。</p>
 <p><strong>本文核心工作：</strong> 提出Complete3D，融合多模态证据、保持学习和教师-学生适配，统一重建与补全</p>
-<p><strong>本文核心贡献：</strong></p>
-<ul><li>统一重建与补全框架</li><li>区分观测/自由/未知空间证据</li><li>观测保持学习</li><li>特权教师-学生适配</li></ul>
-<p><strong>图示说明：</strong> 部分点云（扫描或图像预测）与可选位姿图像、布局框 → 空间证据（占用/自由/未知）与条件融合 → 结构生成 → 几何材质生成 → 冻结解码器输出带纹理网格块 → 融合拼接为完整场景 → 供仿真导航评估。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03578/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03578/assets/brief-original.png" alt="部分点云、带位姿图像和布局框编码为空间对齐特征并融合以条件化场景生成；训练时冻结解码器在观测支持区施加保持监督，未知区域自由补全；推理时从噪声生成带纹理场景块。" loading="lazy"></a><span class="image-caption">部分点云、带位姿图像和布局框编码为空间对齐特征并融合以条件化场景生成；训练时冻结解码器在观测支持区施加保持监督，未知区域自由补全；推理时从噪声生成带纹理场景块。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03578v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.03578">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03578">AlphaXiv</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.03578/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="ttt-drive-test-time-scene-memory-for-feed-forward-dynamic-urban-reconstruction" data-title-in-image="true">TTT-Drive: Test-Time Scene Memory for Feed-Forward Dynamic Urban Reconstruction</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04347/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04347/assets/overview.svg" alt="" loading="lazy" width="3000" height="1190"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-04347-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 驾驶场景重建</li><li><strong>介绍：</strong> 根据驾驶视频重建场景，生成不同位置的画面。</li><li><strong>输入：</strong> 同步多相机驾驶图像、相机标定、时间戳，可选的物体运动线索。</li><li><strong>输出：</strong> 在目标位姿与目标时刻可渲染的高斯场景表示，输出RGB/深度视图。</li></ul>
-<p><strong>核心idea：</strong> 同一时刻的相机先互相参照，再把长时间看到的内容压缩记住；车辆按运动线索单独移动，避免重影。</p>
+<ul><li><strong>输入：</strong> 同步多相机驾驶图像、相机标定、时间戳，可选的物体运动线索。</li><li><strong>输出：</strong> 在目标位姿与目标时刻可渲染的高斯场景表示，输出RGB/深度视图。</li></ul>
 <p><strong>本文核心动机：</strong> 长片段全局跨视角计算开销大，运动车辆直接叠加会有重影。</p>
-<p><strong>本文baseline范式：</strong> 现有前馈方法（基线）通常用全局跨视图注意力一次聚合所有视角和时间信息。</p>
-<p><strong>本文核心范式：</strong> 同一时间步多相机先局部交互，再将结果写入快速权重记忆做长时聚合；生成动静高斯，动态实例按运动线索传播。</p>
 <p><strong>本文核心工作：</strong> 提出局部到全局框架：步内跨相机交互+快速权重记忆长时聚合，动静高斯分离并传播，动态区域监督训练。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>局部到全局场景记忆架构</li><li>运动感知动态高斯建模</li><li>长时程重建与跨数据集评测</li></ul>
-<p><strong>图示说明：</strong> 多相机片段按时间分组，步内跨相机交互后写入快速权重记忆；目标射线读取记忆生成高斯，用运动线索传播动态实例，渲染目标视图。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出了一种用于长时间、多相机重建的场景记忆结构，先让同一时刻的各个相机画面互相参考整理，形成当前场景的记录。随着时间推移，再用一种能在运行中快速更新记忆的机制，把这些记录不断积累下来。</li><li>作者提出一种考虑物体运动的时间相关三维表示方法。它借助粗略的物体运动信息，对画面中运动变化的区域以及不同相机之间的时间一致性加以约束，从而减少重建画面中的运动拖影等失真。</li><li>作者在nuScenes数据集上建立了长时间动态城市场景的评测，并在Waymo和Argoverse 2数据集上做了零样本测试，即不在这些数据集上训练就直接使用。其中还包括在推理时不使用数据集给出的物体标注，用来衡量方法在实际条件下的稳健程度。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04347/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04347/assets/brief-original.png" alt="同步相机先交换证据，再更新场景记忆；目标射线从记忆读取并解码高斯基元，动态高斯按运动线索传播。" loading="lazy"></a><span class="image-caption">同步相机先交换证据，再更新场景记忆；目标射线从记忆读取并解码高斯基元，动态高斯按运动线索传播。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04347v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04347">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04347">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04347v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04347">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04347">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.04347v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.04347/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="usdcraft-v2-self-improving-physics-typed-programmatic-modeling-of-everyday-objects-for-simulation" data-title-in-image="true">USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03411/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03411/assets/overview.svg" alt="" loading="lazy" width="2600" height="1061"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-03411-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 物体仿真建模</li><li><strong>介绍：</strong> 根据物体资料，生成可以在仿真中使用的模型。</li><li><strong>输入：</strong> 照片、文本或网格，以及使用方式说明</li><li><strong>输出：</strong> 物理类型化部件程序、OpenUSD资产和动作验证结果</li></ul>
-<p><strong>核心idea：</strong> 给每个零件按日常行为定物理类型，一次修复可造福后续所有物体。</p>
+<ul><li><strong>输入：</strong> 照片、文本或网格，以及使用方式说明</li><li><strong>输出：</strong> 物理类型化部件程序、OpenUSD资产和动作验证结果</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法不能给每个零件独立物理属性，修好一个对象对其他无效。</p>
-<p><strong>本文baseline范式：</strong> 先前方法：逐个物体仿真并单独修复，修复不迁移到其他物体。</p>
-<p><strong>本文核心范式：</strong> 编码智能体写部件程序，harness编译并静态检查，仿真失败写回共享框架改进后续生成。</p>
 <p><strong>本文核心工作：</strong> 构建自改进物理类型程序化建模流程和DailyAct基准，生成稳定可仿真物体。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>harness自我改进循环</li><li>稳定性规则与无仿真验证</li><li>DailyAct基准60个日常物体</li></ul>
-<p><strong>图示说明：</strong> 图中展示约束编译器、离线校验、仿真校验、harness更新等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者搭建了一个让系统自己越改越好的循环。当仿真里出现失败时，这个循环会把针对失败的修改写进所有物体共用的那套仿真框架和约束系统里。</li><li>作者加入了一组稳定性规则，还让系统不用真的做仿真就能检查结果。这两样东西把上一个循环带来的改进保留下来，并让系统在不仿真时也能稳定地生成物体。</li><li>作者展示了 USDCraft v2 的效果：它生成的柔性、可形变物体最稳定；面对没见过的物体，它自己也能表现得更好；用它训练出的操作方法，还能用到真实的机器人上。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.03411/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.03411/assets/brief-original.png" alt="USDCraft v2 概览。一个编程智能体编写物理类型化部件程序，harness 系统依据稳定性规则进行编译，并通过无仿真的验证进行检查，而无需启动仿真器。自我改进循环在仿真中运行开发资产，并将每次失败的修复写回 harness。蓝色：生成；绿色：自我改进。" loading="lazy"></a><span class="image-caption">USDCraft v2 概览。一个编程智能体编写物理类型化部件程序，harness 系统依据稳定性规则进行编译，并通过无仿真的验证进行检查，而无需启动仿真器。自我改进循环在仿真中运行开发资产，并将每次失败的修复写回 harness。蓝色：生成；绿色：自我改进。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03411v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.03411">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03411">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.03411v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.03411">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.03411">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.03411v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.03411/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h3 id="视频">视频</h3>
 <h4 id="abot-world-0-5-reliable-physical-intelligence-via-scaling" data-title-in-image="true">ABot-World-0.5: Reliable Physical Intelligence via Scaling</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05986/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05986/assets/overview.svg" alt="" loading="lazy" width="2600" height="1575"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-05986-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 交互视频生成</li><li><strong>介绍：</strong> 根据动作和事件要求，连续生成带声音的视频。</li><li><strong>输入：</strong> 初始帧或历史音视频、逐帧控制、全局场景描述、带时间区间的局部事件提示、参考图</li><li><strong>输出：</strong> 可连续交互的视频；Halo另输出同步音频</li></ul>
-<p><strong>核心idea：</strong> 动作做了什么、随后发生什么都能如实接上，让人能预判下一步</p>
+<ul><li><strong>输入：</strong> 初始帧或历史音视频、逐帧控制、全局场景描述、带时间区间的局部事件提示、参考图</li><li><strong>输出：</strong> 可连续交互的视频；Halo另输出同步音频</li></ul>
 <p><strong>本文核心动机：</strong> 现有系统出现穿模、接触后运动不合理、音画不同步，后果不可靠</p>
-<p><strong>本文baseline范式：</strong> 以Iris-5B作为动作条件视频生成起点，Halo-30B在其基础上扩展</p>
-<p><strong>本文核心范式：</strong> 双向音视频教师用事件对齐条件训练，经渐进蒸馏成少步因果学生，流式解码输出媒体块并回流历史</p>
 <p><strong>本文核心工作：</strong> 提出Iris-5B与Halo-30B双模型，配数据筛选、事件对齐与自改进训练</p>
-<p><strong>本文核心贡献：</strong></p>
-<ul><li>数据从15万扩到120万样本</li><li>音视频事件区间对齐条件</li><li>自改进循环补针对性数据</li><li>实时流式音视频生成</li></ul>
-<p><strong>图示说明：</strong> 图中展示事件对齐等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05986/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05986/assets/brief-original.png" alt="Halo 的双向音视频教师模型。在示例序列中，跳跃、施法和骑马事件分别与提示 P1–P3 及对应的潜在组关联。该教师模型联合处理带噪视频和音频 token、全局与局部提示以及视觉条件。Action AdaLN 调制视频 token，而独立的 flow heads 预测视频和音频更新。EventAlign 掩码限制对局部事件提示的直接访问，同时保留对全局描述、视觉条件和双向媒体上下文的访问。" loading="lazy"></a><span class="image-caption">Halo 的双向音视频教师模型。在示例序列中，跳跃、施法和骑马事件分别与提示 P1–P3 及对应的潜在组关联。该教师模型联合处理带噪视频和音频 token、全局与局部提示以及视觉条件。Action AdaLN 调制视频 token，而独立的 flow heads 预测视频和音频更新。EventAlign 掩码限制对局部事件提示的直接访问，同时保留对全局描述、视觉条件和双向媒体上下文的访问。</span></span></p>
 <p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05986v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05986">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05986">AlphaXiv</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.05986/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="anyflow-2-0-large-scale-video-diffusion-distillation-with-distributional-trajectory-regression" data-title-in-image="true">AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05524/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05524/assets/overview.svg" alt="" loading="lazy" width="3000" height="930"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-05524-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 图像与视频生成</li><li><strong>介绍：</strong> 让模型用更少的计算步骤，生成图像、视频和声音。</li><li><strong>输入：</strong> 已训练的扩散/流匹配教师模型，以及文本、参考图/视频、首帧、相机轨迹等任务条件</li><li><strong>输出：</strong> 约4次主干评估即可采样的少步学生生成器及其生成的图像、视频、音频或流媒体</li></ul>
-<p><strong>核心idea：</strong> 让两条都作用在学生实际走到的同一状态上的教学信号互相配合，既守住多样性又稳住质量</p>
+<ul><li><strong>输入：</strong> 已训练的扩散/流匹配教师模型，以及文本、参考图/视频、首帧、相机轨迹等任务条件</li><li><strong>输出：</strong> 约4次主干评估即可采样的少步学生生成器及其生成的图像、视频、音频或流媒体</li></ul>
 <p><strong>本文核心动机：</strong> 少步学生模拟教师轨迹时易偏离分布，纯分布对齐又会丢失多样性</p>
-<p><strong>本文baseline范式：</strong> 原有做法是联合轨迹与分布蒸馏的AnyFlow，两类监督作用在不同状态</p>
-<p><strong>本文核心范式：</strong> 单次主干评估经曲率头把每步展开为可连续查询的轨迹，在同一学生中间状态上同时回归教师速度并对齐教师分布，另用参数化伪分数提供分布监督</p>
 <p><strong>本文核心工作：</strong> 提出单阶段少步蒸馏框架，把轨迹监督与分布监督统一到同一学生状态上</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>步内连续查询的曲率头</li><li>分布轨迹回归训练目标</li><li>参数化伪分数与局部重加噪</li><li>用于自回归视频轨迹初始化</li></ul>
-<p><strong>图示说明：</strong> 任务条件与初始噪声进入学生主干，在单次评估中经曲率头得到可连续查询的轨迹和中间状态；少步推进后得到媒体表示，再解码封装为图像、视频或音频并交付</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出了 AnyFlow 2.0，这是一个只用一个阶段训练的扩散蒸馏框架，训练时采用分布轨迹回归。具体来说，在学生模型自己实际走到的状态上，同时监督两件事：它每一步该往哪里走，以及它产生的整体分布该是什么样。这两类监督由一个连续的曲率头来完成。</li><li>为了让分布上的监督更准确，作者引入了一种带参数的假分数。在原来估计假分数时会出现向外推算出错、不同分布混在一起的问题，这种带参数的版本能减轻这两类问题。</li><li>作者说，AnyFlow 2.0 在两种场景下都表现更好：一是在没有数据的情况下做双向扩散蒸馏；二是对自回归视频扩散模型做后续训练。这一结果在论文的图中给出。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05524/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05524/assets/brief-original.png" alt="AnyFlow 2.0 范式概览。与 (a) 中的 on-policy velocity regression 基线相比，(b) 中的 curvature head 将每个 student step 参数化为连续轨迹，使得可从单次 backbone evaluation 中解码中间状态和速度。在 student step 内的每个 query 处，(c) DTR 联合匹配 student 状态分布与 teacher 分布，并将预测速度回归到在相同状态上评估的 teacher 速度。" loading="lazy"></a><span class="image-caption">AnyFlow 2.0 范式概览。与 (a) 中的 on-policy velocity regression 基线相比，(b) 中的 curvature head 将每个 student step 参数化为连续轨迹，使得可从单次 backbone evaluation 中解码中间状态和速度。在 student step 内的每个 query 处，(c) DTR 联合匹配 student 状态分布与 teacher 分布，并将预测速度回归到在相同状态上评估的 teacher 速度。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05524v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05524">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05524">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05524v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05524">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05524">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.05524v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.05524/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="ddmd-v-distilling-uniform-discrete-diffusion-models-into-a-one-step-video-generator" data-title-in-image="true">DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06298/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06298/assets/overview.svg" alt="" loading="lazy" width="2600" height="994"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-06298-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 根据文字要求，用更少的计算步骤生成视频。</li><li><strong>输入：</strong> 文本提示；均匀随机类别源网格；离散视频token词表。</li><li><strong>输出：</strong> 49帧、320×512像素视频。</li></ul>
-<p><strong>核心idea：</strong> 让学生只走一步，却能在老师逐级去噪的各个阶段上对齐分布，使一步生成的视频接近几十步的效果。</p>
+<ul><li><strong>输入：</strong> 文本提示；均匀随机类别源网格；离散视频token词表。</li><li><strong>输出：</strong> 49帧、320×512像素视频。</li></ul>
 <p><strong>本文核心动机：</strong> 离散扩散视频需多步迭代，延迟高，减少步数质量骤降。</p>
-<p><strong>本文baseline范式：</strong> 以50步URSA-1.7B教师加条件/无条件引导共100次函数评估为对照。</p>
-<p><strong>本文核心范式：</strong> 学生一次前向生成全部token分布；训练时用学生样本沿教师破坏路径加噪，做类别分布匹配，并在FSQ嵌入空间加时空对抗约束；推理只保留学生和FSQ解码器。</p>
 <p><strong>本文核心工作：</strong> 将离散扩散教师蒸馏为单步视频生成学生Mei。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>首套均匀离散扩散一步视频蒸馏框架</li><li>学生诱导状态的分布匹配</li><li>FSQ空间时空对抗正则</li><li>1次评估达82.25 VBench</li></ul>
-<p><strong>图示说明：</strong> 文本提示经编码器得条件表示，与逐位置均匀采样的类别源一起输入一步学生；学生一次前向输出全部位置类别分布，采样得离散token网格，再由FSQ解码器还原为49帧320×512视频返回用户。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出了一种叫 DDMD-V 的方法。据作者所知，这是第一个专门用于均匀离散扩散视频生成的一步蒸馏方法。它只需一次前向计算就能生成整段视频的全部词元网格，在视觉质量上可以达到与多步方法相当的表现。</li><li>作者设计了一个训练目标，让模型自己生成的每一步结果都去对齐该步真实的类别概率分布。同时，作者在 FSQ 嵌入空间里加入了时空对抗正则。前者在单个词元层面提供监督，后者在多个词元组成的整体层面提供监督，两者互补，共同服务于一步生成视频。</li><li>作者把方法蒸馏到 URSA 上做实验，在 VBench 上得到 82.25 分，而需要 50 步的教师模型是 81.75 分。同时，模型评估所需的函数调用次数（NFEs）减少到原来的 100 分之一。这个结果说明，作者提出的一步蒸馏方法对均匀离散视频扩散模型是可行的。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06298/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06298/assets/brief-original.png" alt="教师50、16、8个采样步与学生1次评估在相同提示词和种子下的视频帧对比，教师步数减少时结构与时序一致性下降，一步学生仍接近完整50步参考。" loading="lazy"></a><span class="image-caption">教师50、16、8个采样步与学生1次评估在相同提示词和种子下的视频帧对比，教师步数减少时结构与时序一致性下降，一步学生仍接近完整50步参考。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06298v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06298">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06298">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06298v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06298">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06298">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.06298v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.06298/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="diffusion-based-view-synthesis-revisited" data-title-in-image="true">Diffusion-Based View Synthesis Revisited</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06207/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06207/assets/overview.svg" alt="" loading="lazy" width="2600" height="1255"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-06207-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 新视角画面生成</li><li><strong>介绍：</strong> 根据参考照片，生成从指定拍摄位置看到的画面。</li><li><strong>输入：</strong> 带内参和外参的参考图、目标相机、可选文本；目标相机可为稀疏视角或连续轨迹。</li><li><strong>输出：</strong> 目标相机下的静态场景新视图图像，或沿连续轨迹的相机可控视频。</li></ul>
-<p><strong>核心idea：</strong> 冻结视频模型原有本领，只教它听准相机位置，一个模型完成两种拍摄轨迹。</p>
+<ul><li><strong>输入：</strong> 带内参和外参的参考图、目标相机、可选文本；目标相机可为稀疏视角或连续轨迹。</li><li><strong>输出：</strong> 目标相机下的静态场景新视图图像，或沿连续轨迹的相机可控视频。</li></ul>
 <p><strong>本文核心动机：</strong> 原有方法靠显式几何或多视图监督，受重建误差限制、易改变原视频模型表示。</p>
-<p><strong>本文baseline范式：</strong> 对照基线为依赖显式三维几何条件或任务特定多视图监督的视频扩散适配方法。</p>
-<p><strong>本文核心范式：</strong> 冻结视频扩散主干，仅训练相机分支与低秩适配，让每帧相机有独立地址并与邻帧扰动区分，凭参考图直接生成目标相机视图。</p>
 <p><strong>本文核心工作：</strong> 冻结视频主干，加逐帧相机寄存器与联合帧-相机扰动，统一稀疏与轨迹。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>验证冻结模型原生内容迁移能力</li><li>逐帧相机寄存器与帧级寻址</li><li>联合帧-相机扰动防邻帧推断</li><li>单模型统一稀疏与轨迹合成</li></ul>
-<p><strong>图示说明：</strong> 图中展示原生潜布局、相机分支、相机寄存器等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者展示了一个训练好后不再改动的视频模型，按它原本的结构就能根据参考画面还原出目标视角。只有在噪声很大的时候，才需要明确告诉它相机的位置等信息。</li><li>作者在压缩后的数据表示里加入相机的记录，并让每一帧的位置和姿态可以单独调整。这样每一帧就按自己的相机来生成，而不是跟着相邻帧的相机走。</li><li>作者用一个所有任务共用同一套参数的模型，既完成从少量视角生成画面，也生成相机运动轨迹。在所用数据量相同的情况下，它的表现达到或超过了只做其中一项任务的模型。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06207/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06207/assets/brief-original.png" alt="参考视图和稀疏目标视图各占单帧潜变量；四帧轨迹潜变量每帧配一个2×2寄存器网格，解码前丢弃；逐token射线变换只进入相机注意力，与冻结且经LoRA适配的自注意力并行，仅处理携带相机的token。" loading="lazy"></a><span class="image-caption">参考视图和稀疏目标视图各占单帧潜变量；四帧轨迹潜变量每帧配一个2×2寄存器网格，解码前丢弃；逐token射线变换只进入相机注意力，与冻结且经LoRA适配的自注意力并行，仅处理携带相机的token。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06207v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06207">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06207">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06207v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06207">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06207">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.06207v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.06207/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="divide-and-accelerate-exploiting-source-target-asymmetry-for-efficient-video-editing" data-title-in-image="true">Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06310/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06310/assets/overview.svg" alt="" loading="lazy" width="3000" height="1062"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-06310-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频编辑</li><li><strong>介绍：</strong> 让现有的视频编辑模型在给定计算量下更快完成。</li><li><strong>输入：</strong> 源视频、编辑指令、目标计算预算档位</li><li><strong>输出：</strong> 编辑后的目标视频</li></ul>
-<p><strong>核心idea：</strong> 待编辑的内容变化小，能省着反复算；新生成的目标要多花力气仔细算。</p>
+<ul><li><strong>输入：</strong> 源视频、编辑指令、目标计算预算档位</li><li><strong>输出：</strong> 编辑后的目标视频</li></ul>
 <p><strong>本文核心动机：</strong> 编辑要额外处理已给定的源视频，计算重复浪费，现有加速对所有内容一视同仁。</p>
-<p><strong>本文baseline范式：</strong> 原有特征缓存与令牌削减方法对所有令牌统一决定复用或削减，作为对照。</p>
-<p><strong>本文核心范式：</strong> 对源流和目标流分别独立决定何时复用缓存特征、何时重算并削减时序令牌，再按预算搜索配置并接入编辑器推理。</p>
 <p><strong>本文核心工作：</strong> 观察源和目标特征冗余差异，设计分离加速机制并搜索各预算档配置。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>揭示源比目标更冗余</li><li>源目标分开控制加速</li><li>按预算搜索配置</li><li>不改参数即插即用</li></ul>
-<p><strong>图示说明：</strong> 先按预算挑选源和目标各自的缓存与削减配置；生成时两流独立判断复用或重算，重算时按帧间变化移除部分令牌，只对保留令牌做注意力，再还原输出。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者发现在视频编辑的计算过程中，源素材和目标结果有不同的变化方式，而且这种差别在不同去噪步骤和视频帧之间都稳定出现。</li><li>作者提出了一种不需要重新训练、并且会根据各自角色区别对待的加速方法，名叫DnA。它把源素材和目标结果分开缓存，减少需要计算的部分，同时搜索一个在给定计算预算下怎么分配更合适的策略。</li><li>作者展示了这种加速在编辑架构、编辑任务和缓存方法上都能稳定带来质量与计算量之间更好的权衡，在加速幅度很大时尤其明显。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06310/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06310/assets/brief-original.png" alt="我们的 role-aware 加速框架概览。在每个去噪步骤 t 中，源流和目标流分别独立检查各自的缓存决策，以复用缓存特征或通过时序 token 削减重新计算特征。对于每个给定计算预算，流特定的缓存控制和 token 削减设置均由我们的 budget-aware 策略搜索确定。" loading="lazy"></a><span class="image-caption">我们的 role-aware 加速框架概览。在每个去噪步骤 t 中，源流和目标流分别独立检查各自的缓存决策，以复用缓存特征或通过时序 token 削减重新计算特征。对于每个给定计算预算，流特定的缓存控制和 token 削减设置均由我们的 budget-aware 策略搜索确定。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06310v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06310">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06310">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06310v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06310">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06310">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.06310v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.06310/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="native-autoregressive-few-step-video-diffusion-model" data-title-in-image="true">Native Autoregressive Few-step Video Diffusion Model</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04334/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04334/assets/overview.svg" alt="" loading="lazy" width="2600" height="895"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-04334-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 根据文字或图片，按时间顺序继续生成视频。</li><li><strong>输入：</strong> UCF-101的类别标签与首帧，或VBench文本提示</li><li><strong>输出：</strong> 按时间顺序生成的视频帧序列</li></ul>
-<p><strong>核心idea：</strong> 不靠先看完整视频训练，直接按时间先后学；把长视频拆成许多小段，每段用已看过部分预测下一段</p>
+<ul><li><strong>输入：</strong> UCF-101的类别标签与首帧，或VBench文本提示</li><li><strong>输出：</strong> 按时间顺序生成的视频帧序列</li></ul>
 <p><strong>本文核心动机：</strong> 先训练双向模型再改成因果生成器流程繁琐、损失性能，且少步化依赖双向教师</p>
-<p><strong>本文baseline范式：</strong> 基线流程为：从双向预训练模型出发，经teacher forcing、ODE初始化和双向教师DMD蒸馏改造为少步生成器</p>
-<p><strong>本文核心范式：</strong> 先原生多步自回归预训练，再用因果教师蒸馏成少步生成器，全程不需双向模型</p>
 <p><strong>本文核心工作：</strong> 提出解耦历史写入与去噪的预训练配方和因果分数蒸馏，构建完整原生流程</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>解耦干净历史写入与去噪梯度</li><li>因果分数蒸馏少步化</li><li>完整原生自回归少步流程</li><li>扩展到2B文本到视频模型</li></ul>
-<p><strong>图示说明：</strong> 先前流程共享权重，干净历史写入与噪声去噪梯度冲突；本文阶段一用独立KV写入器分离二者并平衡梯度；阶段二用因果教师和干净真实历史把预训练模型蒸馏成少步生成器。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者在插值和外推两类任务上，让镜头按不同轨迹运动来做研究。结果显示，按顺序逐步生成视频的方式，比一次生成整段视频的方式泛化得更好，说明这种按顺序生成视频的方式有优势。</li><li>作者提出了一套从头训练按顺序生成视频模型的方法。它先用一种让教学和运行分步进行、互不干扰的方式做预训练，再用一种同时参考评分来指导训练的手段，最终得到只需少量步骤就能生成视频的按顺序生成模型。</li><li>作者验证了这套方法，并把它扩展到20亿参数规模的“文字生成视频”模型。在与有代表性的两类基线（一次生成整段的模型、按顺序生成的模型）以及另一类基线（蒸馏模型）比较时，作者的模型表现更好。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04334/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04334/assets/brief-original.png" alt="自回归与双向建模对比：未见起始视角插值中自回归更好保留场景结构和相机运动；长时外推中双向模型退化而自回归保持几何与运动；文本到视频评测中更小规模达到相当或更优表现。" loading="lazy"></a><span class="image-caption">自回归与双向建模对比：未见起始视角插值中自回归更好保留场景结构和相机运动；长时外推中双向模型退化而自回归保持几何与运动；文本到视频评测中更小规模达到相当或更优表现。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04334v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04334">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04334">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04334v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04334">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04334">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.04334v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.04334/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="nostos-towards-place-permanence-in-interactive-world-generation" data-title-in-image="true">Nostos: Towards Place Permanence in Interactive World Generation</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04759/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04759/assets/overview.svg" alt="" loading="lazy" width="2600" height="1041"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-04759-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 交互视频生成</li><li><strong>介绍：</strong> 按用户要求生成视频，并允许实时移动观看位置。</li><li><strong>输入：</strong> 文本提示或参考图像、用户实时键盘/相机控制、当前相机位姿</li><li><strong>输出：</strong> 连续交互视频流，返回旧视角时静态场景保持一致</li></ul>
-<p><strong>核心idea：</strong> 把过去看到的画面转到当前视角，只保留静态场景、让角色继续动，回到原处不漂移</p>
+<ul><li><strong>输入：</strong> 文本提示或参考图像、用户实时键盘/相机控制、当前相机位姿</li><li><strong>输出：</strong> 连续交互视频流，返回旧视角时静态场景保持一致</li></ul>
 <p><strong>本文核心动机：</strong> 流式世界模型返回旧视点时场景漂移，只有KV缓存无法对齐视差</p>
-<p><strong>本文baseline范式：</strong> 原生Hy-Nomas流式视频DiT携带完整终身KV缓存，按其生成时视角顺序关注过去片段</p>
-<p><strong>本文核心范式：</strong> 以冻结DiT和KV缓存为基座，外挂轻量reader把过去视图重投影到当前相机并选择注入静态结构，仅在高噪声布局步生效</p>
 <p><strong>本文核心工作：</strong> 作者设计了双时程投影记忆加Null槽reader，只在早期去噪步注入静态提示</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>视角对齐双槽投影记忆</li><li>Null槽选择性注入reader</li><li>因果前缀训练与由粗到细条件</li><li>三人称游戏与CARLA重访套件</li></ul>
-<p><strong>图示说明：</strong> 图中展示双时域检索、像素投影编码等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者设计了一种按观看视角对齐的选择性记忆。它由两部分组成：一份记住前后两个时间段画面的三维投影记忆，和一个带“空位”的跨注意力读取器。它被接到一个参数不再改动的实时视频生成模型上，让镜头转回时重新看到过的静止场景能恢复原样，同时画面里的主要人物保持前后一致，并且继续运动。</li><li>作者用不带未来信息的因果视频片段来训练上面的读取器，训练时让画面各区域的监督更均衡，还用一种不训练额外小模型的方式来校准求解过程。同时，只让记忆在画面噪声较大的早期布局阶段起作用，以免画面在后期细节阶段变模糊。</li><li>作者建立了一套由21个游戏场景组成的第三人称重访测试集，还用了带真实参考画面的CARLA循环测试、只给一张参考图生成的场景，以及未参与训练的第一人称基准。结果表明，在第三人称和第一人称两种视角下，这个方法在回到旧场景的画面还原和人物一致性上都优于Hy-Nomas、Matrix-Game 3.5、Memorizon和SANA-WM。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.04759/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.04759/assets/brief-original.png" alt="Nostos 在实时片段 s 上的概览。在预训练 Hy-Nomas DiT 和完整终身 KV 缓存 K\_&lt;s 保持固定的情况下，Nostos 通过 3D 视锥重叠检索短时程（Slot 0）和长滞后（Slot 1）视图，将其投影到像素空间中的实时位姿 P\_s，并用几何可靠性线索 g 重新编码。轻量级 reader 使用静态表面先验 p^stat 和可学习 Null sink，在高噪声布局步骤（σ ≥ σ\_r）注入持续场景结构，同时让运动主体自由演化。随后，无条件低噪声步骤在低频隐变量保持下细化清晰细节，之后片段 s 被追加到 M\_&lt;s+1。" loading="lazy"></a><span class="image-caption">Nostos 在实时片段 s 上的概览。在预训练 Hy-Nomas DiT 和完整终身 KV 缓存 K\_&lt;s 保持固定的情况下，Nostos 通过 3D 视锥重叠检索短时程（Slot 0）和长滞后（Slot 1）视图，将其投影到像素空间中的实时位姿 P\_s，并用几何可靠性线索 g 重新编码。轻量级 reader 使用静态表面先验 p^stat 和可学习 Null sink，在高噪声布局步骤（σ ≥ σ\_r）注入持续场景结构，同时让运动主体自由演化。随后，无条件低噪声步骤在低频隐变量保持下细化清晰细节，之后片段 s 被追加到 M\_&lt;s+1。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04759v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04759">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04759">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.04759v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.04759">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.04759">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.04759v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.04759/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="physgenhoi-physics-conditioned-hand-object-interaction-video-generation" data-title-in-image="true">PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.02329/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.02329/assets/overview.svg" alt="" loading="lazy" width="2600" height="1210"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-02329-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 根据文字和物理条件，生成手与物体互动的视频。</li><li><strong>输入：</strong> 手物交互文本描述、一个物理条件、可选首帧</li><li><strong>输出：</strong> 与物理条件一致的手物交互视频</li></ul>
-<p><strong>核心idea：</strong> 先在仿真里算清物体该怎么动，再把手部动作配上去，最后照这套逐帧状态生成画面</p>
+<ul><li><strong>输入：</strong> 手物交互文本描述、一个物理条件、可选首帧</li><li><strong>输出：</strong> 与物理条件一致的手物交互视频</li></ul>
 <p><strong>本文核心动机：</strong> 现有生成视频看着自然，但手和物体的运动常不符合物理，彼此也不协调</p>
-<p><strong>本文baseline范式：</strong> 原有视频生成模型让手部由输入控制、物体响应靠模型隐式生成，缺少显式物理推理</p>
-<p><strong>本文核心范式：</strong> 先用仿真算物体响应、检索拟合并拟合手部动作组成逐帧状态PhysState，再以其渲染的代理视频和编译提示条件化预训练视频模型，并用物理奖励优化适配器</p>
 <p><strong>本文核心工作：</strong> 把交互生成拆成物理推理、手部推理与视觉合成三段</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>显式仿真生成物体物理响应</li><li>检索并拟合手部动作协调物体</li><li>以PhysState统一条件化视频生成</li><li>三百种物理配置与物理奖励优化</li></ul>
-<p><strong>图示说明：</strong> 文本与物理条件及首帧进入物理推理和手部检索，模拟执行得到PhysState，再生成代理视频与提示，送入冻结基模加轻量适配器的视频生成模型，输出物理一致的交互视频。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出了一个名为 PhysGenHOI 的方法，用来生成手和物体互动的视频。它会把物体本身的物理性质以及手的动作考虑进去，据此判断物体应当作出什么样的反应。</li><li>作者把视频生成拆成三步：先推断物理上会发生什么，再推断手怎么动，最后合成画面。作者还加入了一种按物理效果打分并据此调整的训练方式，让生成的手和物体运动与它们事先估计出的物理状态保持一致。</li><li>作者构建了一个数据集，包含 300 种手与物体互动的配置，覆盖六种物理量。通过真人评价和物理测量进行的综合评估显示，PhysGenHOI 达到了当前最好的表现，并有望用于机器人学习。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.02329/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.02329/assets/brief-original.png" alt="输入文本、物理条件和首帧后，物理智能体推理物理并写物理程序，手部智能体检索手部动作，执行得到PhysState，再渲染代理视频与提示，交给视频模型合成最终视频。" loading="lazy"></a><span class="image-caption">输入文本、物理条件和首帧后，物理智能体推理物理并写物理程序，手部智能体检索手部动作，执行得到PhysState，再渲染代理视频与提示，交给视频模型合成最终视频。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.02329v2">arXiv</a> · <a href="https://huggingface.co/papers/2612.02329">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.02329">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.02329v2">arXiv</a> · <a href="https://huggingface.co/papers/2612.02329">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.02329">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.02329v2#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.02329/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="radgb-joint-radar-rgb-driving-video-generation-rain-or-shine" data-title-in-image="true">RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05501/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05501/assets/overview.svg" alt="" loading="lazy" width="2600" height="1671"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-05501-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 驾驶场景生成</li><li><strong>介绍：</strong> 根据场景描述，生成同步的驾驶视频和雷达数据。</li><li><strong>输入：</strong> 3D物体框、自车轨迹、文本、相机帧任意组合，以及相机标定和位姿</li><li><strong>输出：</strong> 同步的RGB视频和雷达点云序列（含位置、强度、径向速度）</li></ul>
-<p><strong>核心idea：</strong> 直接用场景描述同时生成画面和雷达，即使画面看不清，雷达也能保留描述中的物体</p>
+<ul><li><strong>输入：</strong> 3D物体框、自车轨迹、文本、相机帧任意组合，以及相机标定和位姿</li><li><strong>输出：</strong> 同步的RGB视频和雷达点云序列（含位置、强度、径向速度）</li></ul>
 <p><strong>本文核心动机：</strong> 现有方法从相机或激光雷达推雷达，低能见度时场景信息不足，雷达也跟着失效</p>
-<p><strong>本文baseline范式：</strong> 现有视频生成器与相机到雷达生成器的级联流程，作为主要对照</p>
-<p><strong>本文核心范式：</strong> 以预训练视频扩散模型为基座，把雷达表示为多张鸟瞰图，将相机视频与雷达多流放在同一扩散过程联合去噪；框等条件渲染成相机与鸟瞰图视图作为条件，观测帧保持干净，输出后从雷达图恢复点云</p>
 <p><strong>本文核心工作：</strong> 作者构建联合生成模型，统一处理多流与灵活条件，改进速度表示和位置对齐</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>首个相机雷达联合生成模型</li><li>四种条件可任意组合</li><li>视频预训练迁移使速度误差减半</li><li>生成场景提升雷达与融合检测</li></ul>
-<p><strong>图示说明：</strong> 用户给出任意组合的场景条件，框先渲染为相机视图与鸟瞰图并编码；条件与初始噪声进入联合扩散去噪，轨迹和文本分别注入，观测帧保持干净；解码得到RGB视频与雷达鸟瞰图，再从密度图恢复点云并按时间对齐输出；修改场景描述可重新生成</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出了一个叫 RadGB 的模型，能同时生成摄像头画面和雷达数据这两类序列。据作者所知，这是第一个这样的模型。它可以根据 3D 框、车辆自身行驶轨迹、文字描述、摄像头画面中的任意几种组合来生成，所以摄像头输入只是可选的一种，不是必须的。</li><li>作者表明，一个预先训练好的视频模型可以很好地当作生成雷达数据的起点。作者生成的雷达数据是一整段序列，其中雷达测速值按相对于地面的方式记录。即使同样基于同一段真实视频，这样生成的结果，出错程度也明显低于用摄像头画面来生成雷达数据的方法：测速值的误差和前后衔接上的误差都小得多。至于小的程度，原文说只是一小部分。</li><li>作者表明，当雷达数据由场景本身驱动、而不是从摄像头画面转换而来时，在摄像头容易看不清的暗处、黄昏和强光场景里，生成效果依然站得住。生成出来的场景还能帮助训练目标检测模型，让检测效果变好。另外，对场景描述做的修改，在摄像头和雷达两种数据上都会相应体现出来。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05501/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05501/assets/brief-original.png" alt="相机视频与雷达多流经同一扩散过程联合去噪；可选条件（框、轨迹、文本、观测帧）经渲染编码后注入，输出解码为相机视频和雷达图，再恢复点云" loading="lazy"></a><span class="image-caption">相机视频与雷达多流经同一扩散过程联合去噪；可选条件（框、轨迹、文本、观测帧）经渲染编码后注入，输出解码为相机视频和雷达图，再恢复点云</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05501v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05501">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05501">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05501v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05501">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05501">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.05501v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.05501/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="seoul-world-model-2-agentic-simulation-of-a-real-city-from-ground-to-sky" data-title-in-image="true">Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05086/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05086/assets/overview.svg" alt="" loading="lazy" width="2600" height="1224"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-05086-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 城市视频生成</li><li><strong>介绍：</strong> 根据文字要求，模拟真实城市中可能发生的事件。</li><li><strong>输入：</strong> 用户自然语言请求（可含地点、时间、事件）；城市街景与航拍参考图、地形建筑道路等地理记录</li><li><strong>输出：</strong> 城市问答、街景或航拍探索视频、从地面到空中的假设场景模拟视频</li></ul>
-<p><strong>核心idea：</strong> 先查城市资料定地点和观测高度，再画事件草图，最后补成动态视频</p>
+<ul><li><strong>输入：</strong> 用户自然语言请求（可含地点、时间、事件）；城市街景与航拍参考图、地形建筑道路等地理记录</li><li><strong>输出：</strong> 城市问答、街景或航拍探索视频、从地面到空中的假设场景模拟视频</li></ul>
 <p><strong>本文核心动机：</strong> 已有方法要用户给相机路径且只能地面看，事件与参考图冲突</p>
-<p><strong>本文baseline范式：</strong> SWM1作为原有起点：用户指定文本提示和街景相机路径，只在街面渲染长视频</p>
-<p><strong>本文核心范式：</strong> 语言模型智能体先检索城市证据、选点、规划相机路线并编辑出事件草图和对齐字幕，视频世界模型再在草图状态间合成连续视频，验证不过就反馈修正</p>
 <p><strong>本文核心工作：</strong> 作者构建了从自然语言到地面至空中城市模拟的端到端智能体系统</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>自然语言自动定观测点与高度</li><li>多模态城市记录作依据</li><li>事件草图加对齐字幕控制</li><li>街景航拍联合多尺度生成</li></ul>
-<p><strong>图示说明：</strong> 图中展示理解与锚定、相机规划、仿真草案、验证修复等环节，箭头表示数据传递方向。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<ul><li>作者提出了一套能自动规划并生成仿真场景的流程，从头到尾多个步骤都由系统安排和执行。它让生成的仿真草稿与对应的文字说明保持一致，从而更方便地控制场景。</li><li>作者把原先只看图片的检索方式，改成同时使用图片、城市记录和物理常识来检索的方式。这样生成的仿真能贴近真实城市环境。</li><li>作者开发了一个能在多个尺度上生成视频的世界模型，并用几何信息指导生成训练数据。它还统一处理相机视角条件，使生成范围能覆盖从地面到天空的画面。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05086/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05086/assets/brief-original.png" alt="自然语言请求逐步转化为有依据的视频模拟条件：解析请求、把事件锚定到检索到的城市证据、规划相机路线、借助投影区域把参考图编辑成模拟草图，再由草图和字幕生成视频，验证反馈用于修正。" loading="lazy"></a><span class="image-caption">自然语言请求逐步转化为有依据的视频模拟条件：解析请求、把事件锚定到检索到的城市证据、规划相机路线、借助投影区域把参考图编辑成模拟草图，再由草图和字幕生成视频，验证反馈用于修正。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05086v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05086">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05086">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05086v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05086">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05086">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.05086v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.05086/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="sol-3-accelerating-video-diffusion-for-free-via-hierarchical-sparse-attention-routing" data-title-in-image="true">Sol$^{3}$: Accelerating Video Diffusion for Free via Hierarchical Sparse Attention Routing</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.32562/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.32562/assets/overview.svg" alt="" loading="lazy" width="3000" height="824"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2611-32562-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 视频生成</li><li><strong>介绍：</strong> 让视频生成模型算得更快，同时保留画面质量。</li><li><strong>输入：</strong> 用户条件（文本、图像、音频、相机轨迹等）及当前层注意力的Q/K/V</li><li><strong>输出：</strong> 保持质量的生成视频、音视频或世界模拟序列</li></ul>
-<p><strong>核心idea：</strong> 先粗看哪些区块值得精算，再从难算的区块里挑出少数关键点精算，其余用便宜近似</p>
+<ul><li><strong>输入：</strong> 用户条件（文本、图像、音频、相机轨迹等）及当前层注意力的Q/K/V</li><li><strong>输出：</strong> 保持质量的生成视频、音视频或世界模拟序列</li></ul>
 <p><strong>本文核心动机：</strong> 整块精算会算大量低响应点，整块近似又会漏掉块内少数关键点</p>
-<p><strong>本文baseline范式：</strong> 原有方法Sol-Attn以块为单位统一决定整块精算或整块近似</p>
-<p><strong>本文核心范式：</strong> 按块到点三级路由：选整块精算、按近似难度选混合块、再跨块统一挑关键点精算，其余用代表项近似后合并归一化</p>
 <p><strong>本文核心工作：</strong> 设计分层稀疏路由和难近似程度统计，实现免训练即插即用注意力加速</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>块到点三级分层路由</li><li>区分精算与近似的难度统计</li><li>跨混合块统一挑关键点</li><li>免训练86%稀疏度与3倍加速</li></ul>
-<p><strong>图示说明：</strong> 条件输入经基模编码和分块统计后，先按块中心相关选整块精算，再按近似难度选混合块，跨混合块统一挑关键点精算，其余近似并与精算项合并，输出交回基模逐层去噪，最后解码为视频、音视频或序列</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者指出，如果以整个块为单位来做决定，就没法充分利用块内少数几个起主导作用的特征。作者还发现，在细化处理的过程中，不同的决策目标所用到的信息并不相同。</li><li>作者提出了一种分层细化的方法：先按块、再按单个词，根据实际需要缩小计算范围。这样一来，在同一个块里，一部分计算可以做完全精确的算，另一部分则用有代表性的近似结果来代替，两者可以配合使用。</li><li>作者设计了一种统计量，把块内各个键和值的变化合在一起，用来估计近似计算有多难。对于混合块，作者根据每个词与查询组的原始相关程度，挑选哪些部分做完全精确的计算。</li><li>作者在多种扩散视频模型上做了大量实验，结果表明 Sol 3 能在保持视频生成质量的同时，明显降低注意力计算的开销。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.32562/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.32562/assets/brief-original.png" alt="上半部分展示难近似程度统计的构成：块中心相关、查询方向Key方差与Value离散度；下半部分展示三级路由依次选整块精算、选混合块、再选关键点精算，其余近似" loading="lazy"></a><span class="image-caption">上半部分展示难近似程度统计的构成：块中心相关、查询方向Key方差与Value离散度；下半部分展示三级路由依次选整块精算、选混合块、再选关键点精算，其余近似</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.32562v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.32562">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.32562">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.32562v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.32562">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.32562">AlphaXiv</a> · <a href="https://arxiv.org/html/2611.32562v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2611.32562/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="training-expressive-video-diffusion-world-models-from-scratch-in-under-50-gpu-hours" data-title-in-image="true">Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06312/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06312/assets/overview.svg" alt="" loading="lazy" width="2600" height="1109"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-06312-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 游戏画面生成</li><li><strong>介绍：</strong> 根据过去的画面和玩家操作，生成后续游戏画面。</li><li><strong>输入：</strong> Minecraft历史观测帧、键盘点击鼠标动作；输出为自回归生成的未来像素帧。</li><li><strong>输出：</strong> 给定动作序列后逐帧生成的未来画面。</li></ul>
-<p><strong>核心idea：</strong> 先用历史画面和动作猜出下一帧大概，再只补画面里猜不准的细节。</p>
+<ul><li><strong>输入：</strong> Minecraft历史观测帧、键盘点击鼠标动作；输出为自回归生成的未来像素帧。</li><li><strong>输出：</strong> 给定动作序列后逐帧生成的未来画面。</li></ul>
 <p><strong>本文核心动机：</strong> 现有视频扩散世界模型训练成本极高，开放研究难从零训练。</p>
-<p><strong>本文baseline范式：</strong> 原有技术起点为重型扩散Transformer从零训练视频世界模型，成本极高。</p>
-<p><strong>本文核心范式：</strong> 潜编码器压缩画面，因果预测器给出下一潜帧条件预测，潜空间扩散器去噪补全，像素扩散解码器还原画面。</p>
 <p><strong>本文核心工作：</strong> 设计高压缩自编码器与可分离预测-扩散世界模型，不到50 GPU小时从零训练。</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>高压缩潜空间自编码器</li><li>条件预测加空间扩散结构</li><li>扩散解码器还原像素</li><li>低成本从零训练配方</li></ul>
-<p><strong>图示说明：</strong> 当前画面经潜编码器压缩并维护历史，动作嵌入提供条件，因果预测器输出下一潜帧预测，扩散器据此去噪，解码器结合前帧生成像素帧并写回上下文。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者提出了一套叫 WDDQ 的训练方法。用一块 GH200 显卡，不到 50 小时就能从零训练出能生成表现力丰富的视频的世界模型。作者强调的是这套方法计算上比较省。</li><li>作者开发了一种把视频压缩得很厉害的编码器：时间上压缩 4 倍，画面尺寸上压缩 32 倍，压缩后的表示有 32 个通道。它配一个能一步步还原画面的解码器，这样压缩后还能把画面还原得比较逼真。</li><li>作者设计了一种把两件事分开做的世界模型结构：一件是根据动作预测接下来时间上的变化，另一件是生成下一帧画面。这样就能训练模型在部分输入被遮住的情况下做预测。作者说这同时提高了训练速度和生成质量。</li><li>作者展示了他们的世界模型在生成质量和动作可控性上，都超过了现有的公开可用的《我的世界》世界模型。而且他们没有用预训练好的视觉编码器来蒸馏，没有用模拟器里玩家看不到的内部状态，也没有针对某个具体场景做专门拟合。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.06312/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.06312/assets/brief-original.png" alt="编码器把连续四帧压成一个潜帧，解码器以潜帧和前一干净帧为条件，用像素扩散逐帧重建。" loading="lazy"></a><span class="image-caption">编码器把连续四帧压成一个潜帧，解码器以潜帧和前一干净帧为条件，用像素扩散逐帧重建。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06312v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06312">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06312">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.06312v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.06312">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.06312">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.06312v1#S1.I1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.06312/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
 <h4 id="wbench-long-benchmarking-interactive-world-models-from-minute-to-hour" data-title-in-image="true">WBench-Long: Benchmarking Interactive World Models from Minute to Hour</h4>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05396/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05396/assets/overview.svg" alt="" loading="lazy" width="2645" height="1130"></a></span></p>
 <details class="markdown-collapse" id="detail-arxiv_2612-05396-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
-<ul><li><strong>领域：</strong> 交互视频评测</li><li><strong>介绍：</strong> 评测模型在长时间探索中能否记住场景并听指令。</li><li><strong>输入：</strong> 初始第一人称图像、场景文字提示、逐步导航命令（前进、转向、停留）、会话时长</li><li><strong>输出：</strong> 逐块生成的第一人称视频，以及长时控制、重访记忆、视觉质量与效率指标</li></ul>
-<p><strong>核心idea：</strong> 用往返时长相同的反向指令，让不同速度的模型在同一时刻回到老地方，再检查它是否真记得</p>
+<ul><li><strong>输入：</strong> 初始第一人称图像、场景文字提示、逐步导航命令（前进、转向、停留）、会话时长</li><li><strong>输出：</strong> 逐块生成的第一人称视频，以及长时控制、重访记忆、视觉质量与效率指标</li></ul>
 <p><strong>本文核心动机：</strong> 现有基准只评几分钟，测不出长时控制漂移和重启后丢失旧地点</p>
-<p><strong>本文baseline范式：</strong> 以已发布的交互式视频世界模型作为被评测基模，按统一命令逐块生成视频</p>
-<p><strong>本文核心范式：</strong> 用统一反向指令脚本驱动各模型自回归生成视频，再通过短窗运动估计与门控重访验证计算长时指标</p>
 <p><strong>本文核心工作：</strong> 构建120场景、840会话、最长1小时的导航基准，评测17个开放模型</p>
 <p><strong>本文核心贡献：</strong></p>
-<ul><li>120场景840个长时导航会话</li><li>等时长逆动作脚本与重访验证</li><li>揭示三类长时失效模式</li></ul>
-<p><strong>图示说明：</strong> 初始帧和命令经适配后送入世界模型逐块生成视频；超过原生时长则清空状态续接；再从视频估计运动、校验重访并评分，汇总成排行榜。</p>
-<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<ul><li>作者推出了一个叫WBench-Long的测试基准，用来检验互动操作能不能保持准确、能不能回到之前去过的地方。测试时长从一分钟到一小时，一共包含120个场景里的840次测试过程。</li><li>作者建立了一套打分和评估办法。它的做法是：让测试时长相同，根据已经看到的结果倒推出应该执行哪些动作；单独估计画面里的局部运动；在检查“是否回到过某处”时先设一道门槛再确认。作者还用人为制造的各种失败情况以及真人参与的测试，来检验这套指标是否可靠。</li><li>作者评测了17个公开的模型，并分析了三方面情况：测试进行到后段时的转向出错、空间记忆能保留多少、以及模型靠什么机制找回记忆。这些分析发现了一些问题，而按分钟计的短时评测看不到这些问题。</li></ul>
 <p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.05396/assets/brief-original.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.05396/assets/brief-original.png" alt="返回时先确认确实离开原视角、画面有效，再与首次画面比对；另取附近但偏转至少45°的画面作对照。" loading="lazy"></a><span class="image-caption">返回时先确认确实离开原视角、画面有效，再与首次画面比对；另取附近但偏转至少45°的画面作对照。</span></span></p>
-<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05396v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05396">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05396">AlphaXiv</a></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.05396v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.05396">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.05396">AlphaXiv</a> · <a href="https://arxiv.org/html/2612.05396v1#S1.p5.1">贡献原文</a></p>
 <p><a href="/daily-papers/papers/arxiv_2612.05396/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
   </div>
   <script>/*!
