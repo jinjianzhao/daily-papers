@@ -1,0 +1,37 @@
+{
+  "domain": "生成式视频渲染",
+  "task_intro": "把粗糙的三维渲染画面变成真实感视频。",
+  "core_idea": "给每个物体一个固定在场景里的坐标锚点，让不同视角和时段都能认出同一个物体。",
+  "inputs": "实例级三维场景状态（物体网格、位姿、实例标识）、相机轨迹，以及可选的首帧图像和文本提示",
+  "outputs": "沿给定相机轨迹生成的照片级真实感视频，同一物体在跨视角、遮挡后和重访时保持外观一致",
+  "motivation": "几何条件只管物体位置，不同视角和时间里同一物体外观会变。",
+  "baseline_paradigm": "既有做法把粗糙三维渲染的控制视频连同首帧、文本送进视频生成模型，靠标准位置编码合成画面。",
+  "core_paradigm": "以物体的固定世界锚点为共同参考，把物体身份和相机相对该锚点的投影编进位置编码，再通过并行的残差注意力接入冻结的视频生成模型。",
+  "core_work": "做物体锚点位置编码，建室内场景数据集，在两种视频模型上验证。",
+  "contributions": [
+    "提出实例锚点位置编码",
+    "构建室内实例级数据集",
+    "提升物体一致与相机跟随"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "原生注意力块与实例锚点注意力块并行，投影层用LoRA适配并冻结原权重；实例锚点块使用独立QKV投影和初始为零的门控调制，两个输出一起送入共享前馈层。",
+  "diagram_caption": "按相机轨迹把三维场景渲染成控制视频并整理物体锚点与实例标识，交给视频生成模型合成候选视频，再检查相机跟随与重访一致性，合格则输出，否则把问题片段反馈重新生成。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.14777v1/hyperscene_framework_unlocked.png",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.14777/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "生成式视频渲染"
+    ],
+    "task_intro": [
+      "画面",
+      "视频"
+    ],
+    "core_idea": [
+      "场景",
+      "物体"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。"
+}

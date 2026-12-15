@@ -1,0 +1,38 @@
+{
+  "domain": "机器人控制",
+  "task_intro": "让机器人实时完成语言指令的操作任务。",
+  "core_idea": "用世界模型先猜出执行时的画面，再让指挥模型据此规划动作。",
+  "inputs": "语言指令、较早的RGB画面、机器人状态、已提交的动作前缀。",
+  "outputs": "执行时刻的画面预测和下一步动作块。",
+  "motivation": "异步推理用旧画面规划，导致机器人看到的和执行的条件不一致。",
+  "baseline_paradigm": "实时异步VLA：机器人执行旧动作时，用推理开始时的旧画面规划新动作块，未专门预测画面。",
+  "core_paradigm": "机器人执行已提交动作期间，世界模型先预测执行时刻画面，再由VLA据此规划下一动作块，并循环调度。",
+  "core_work": "做了先预测执行时刻画面的实时VLA框架并加速到毫秒级。",
+  "contributions": [
+    "按执行时刻预测画面的调度",
+    "直接预测指定时域的世界模型",
+    "单卡时延降至31.3毫秒",
+    "在预测画面上适应策略"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "在已提交动作执行期间，世界模型根据较早画面和已提交动作前缀预测执行时刻的画面，随后VLA据此规划下一动作块。",
+  "diagram_caption": "输入语言指令、当前画面、机器人状态与已提交动作，调度器确定目标执行时刻，世界模型预测该时刻画面，VLA规划动作块，控制器执行并反馈新观测与状态。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.17132v1/pipeline.svg",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.17132/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人控制"
+    ],
+    "task_intro": [
+      "机器人",
+      "指令"
+    ],
+    "core_idea": [
+      "世界模型",
+      "画面"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

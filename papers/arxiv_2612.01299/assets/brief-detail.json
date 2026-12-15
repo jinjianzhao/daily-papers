@@ -1,0 +1,37 @@
+{
+  "domain": "三维场景重建",
+  "task_intro": "从少量4K照片重建可换视角看的场景。",
+  "core_idea": "不用均匀细网格，只在相机前方由近到远放稀疏格子，并逐步补细节、按渲染误差修正。",
+  "inputs": "少于10张前向4K图像、相机位姿和内参",
+  "outputs": "可渲染的3D高斯场景和2K/4K新视角图像",
+  "motivation": "现有前馈方法到4K显存计算开销大，且高分辨率细节不足。",
+  "baseline_paradigm": "报告的主要对照是前馈式3DGS和逐场景优化3DGS：前者由网络直接预测场景，后者按场景单独优化。",
+  "core_paradigm": "先用多视图估计深度并聚成相机前方稀疏体素，在1K分辨率建基础高斯场景，再逐级注入2K/4K特征，并用输入视角渲染误差修正，最后渲染新视角。",
+  "core_work": "提出4K4World，从少于10张4K图约2秒重建可4K渲染的高斯场景。",
+  "contributions": [
+    "相机视锥内非均匀稀疏网格",
+    "逐级加入2K/4K细节",
+    "按渲染误差反复修正",
+    "仅用DL3DV训练并跨数据集评测"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "流程先构建透视感知的视锥体素网格完成基础重建，再在同一网格上以残差逐步引入2K、4K图像特征，最后用前馈精化器按多尺度渲染误差迭代修正体素特征。",
+  "diagram_caption": "输入图像和位姿先估计深度、形成共享点云与源视角对应；点云进入稀疏视锥体素并聚合特征，解码基础高斯；随后注入2K/4K特征更新高斯，再按输入视角重渲染残差回传修正1–2次，最后渲染目标新视角。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.01299v1/fig/framework_verson4.png",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.01299/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "三维场景重建"
+    ],
+    "task_intro": [
+      "场景",
+      "视角"
+    ],
+    "core_idea": [
+      "相机"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。"
+}

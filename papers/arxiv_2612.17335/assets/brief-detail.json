@@ -1,0 +1,35 @@
+{
+  "domain": "三维重建",
+  "task_intro": "让系统边看图像流，边增量搭好三维场景并渲染新视角",
+  "core_idea": "只在新看到或没建好的地方补建，并持续修正旧区域",
+  "inputs": "按时间到达的RGB图像流，含相机内参与位姿，按块切分",
+  "outputs": "增量维护的全局3D高斯场景，可渲染任意新视角并持续更新",
+  "motivation": "逐块重复生成高斯会冗余、错位，新块还会破坏旧块渲染",
+  "baseline_paradigm": "逐块独立预测像素对齐高斯并直接合并的流式前馈方法",
+  "core_paradigm": "先渲染已有场景判断需重建区域，再检索历史记忆辅助生成，并细化受影响的旧区域",
+  "core_work": "设计基于查询的流式重建框架，含两类记忆检索与细化器",
+  "contributions": [
+    "只重建需要的区域",
+    "用两类跨块记忆检索",
+    "细化受影响的旧区域",
+    "支持持续场景更新"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "整体流程：每个图像块先提取特征，只在需要重建处初始化查询，同时检索相关历史记忆；解码生成新高斯并合并进全局场景，细化模块再修正跨块伪影。",
+  "diagram_caption": "新图像块和相机参数先编码成视觉几何特征；已有高斯渲染到当前视角，给出覆盖与误差线索，据此只在需要处初始化查询并检索历史记忆；解码生成新高斯并写入全局场景，再依据新旧渲染误差细化受影响的旧区域和新区域，最后输出场景并可继续处理下一块。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.17335v1/streaming_figure_v17.png",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.17335/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "三维重建"
+    ],
+    "task_intro": [
+      "三维场景",
+      "视角"
+    ],
+    "core_idea": []
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

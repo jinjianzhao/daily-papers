@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-11 · 论文日报</title>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <style>
+/*! PhotoSwipe main CSS by Dmytro Semenov | photoswipe.com */
+
+.pswp {
+  --pswp-bg: #000;
+  --pswp-placeholder-bg: #222;
+
+
+  --pswp-root-z-index: 100000;
+
+  --pswp-preloader-color: rgba(79, 79, 79, 0.4);
+  --pswp-preloader-color-secondary: rgba(255, 255, 255, 0.9);
+
+  /* defined via js:
+  --pswp-transition-duration: 333ms; */
+
+  --pswp-icon-color: #fff;
+  --pswp-icon-color-secondary: #4f4f4f;
+  --pswp-icon-stroke-color: #4f4f4f;
+  --pswp-icon-stroke-width: 2px;
+
+  --pswp-error-text-color: var(--pswp-icon-color);
+}
+
+
+/*
+	Styles for basic PhotoSwipe (pswp) functionality (sliding area, open/close transitions)
+*/
+
+.pswp {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: var(--pswp-root-z-index);
+	display: none;
+	touch-action: none;
+	outline: 0;
+	opacity: 0.003;
+	contain: layout style size;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+/* Prevents focus outline on the root element,
+  (it may be focused initially) */
+.pswp:focus {
+  outline: 0;
+}
+
+.pswp * {
+  box-sizing: border-box;
+}
+
+.pswp img {
+  max-width: none;
+}
+
+.pswp--open {
+	display: block;
+}
+
+.pswp,
+.pswp__bg {
+	transform: translateZ(0);
+	will-change: opacity;
+}
+
+.pswp__bg {
+  opacity: 0.005;
+	background: var(--pswp-bg);
+}
+
+.pswp,
+.pswp__scroll-wrap {
+	overflow: hidden;
+}
+
+.pswp__scroll-wrap,
+.pswp__bg,
+.pswp__container,
+.pswp__item,
+.pswp__content,
+.pswp__img,
+.pswp__zoom-wrap {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.pswp__img,
+.pswp__zoom-wrap {
+	width: auto;
+	height: auto;
+}
+
+.pswp--click-to-zoom.pswp--zoom-allowed .pswp__img {
+	cursor: -webkit-zoom-in;
+	cursor: -moz-zoom-in;
+	cursor: zoom-in;
+}
+
+.pswp--click-to-zoom.pswp--zoomed-in .pswp__img {
+	cursor: move;
+	cursor: -webkit-grab;
+	cursor: -moz-grab;
+	cursor: grab;
+}
+
+.pswp--click-to-zoom.pswp--zoomed-in .pswp__img:active {
+  cursor: -webkit-grabbing;
+  cursor: -moz-grabbing;
+  cursor: grabbing;
+}
+
+/* :active to override grabbing cursor */
+.pswp--no-mouse-drag.pswp--zoomed-in .pswp__img,
+.pswp--no-mouse-drag.pswp--zoomed-in .pswp__img:active,
+.pswp__img {
+	cursor: -webkit-zoom-out;
+	cursor: -moz-zoom-out;
+	cursor: zoom-out;
+}
+
+
+/* Prevent selection and tap highlights */
+.pswp__container,
+.pswp__img,
+.pswp__button,
+.pswp__counter {
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+.pswp__item {
+	/* z-index for fade transition */
+	z-index: 1;
+	overflow: hidden;
+}
+
+.pswp__hidden {
+	display: none !important;
+}
+
+/* Allow to click through pswp__content element, but not its children */
+.pswp__content {
+  pointer-events: none;
+}
+.pswp__content > * {
+  pointer-events: auto;
+}
+
+
+/*
+
+  PhotoSwipe UI
+
+*/
+
+/*
+	Error message appears when image is not loaded
+	(JS option errorMsg controls markup)
+*/
+.pswp__error-msg-container {
+  display: grid;
+}
+.pswp__error-msg {
+	margin: auto;
+	font-size: 1em;
+	line-height: 1;
+	color: var(--pswp-error-text-color);
+}
+
+/*
+class pswp__hide-on-close is applied to elements that
+should hide (for example fade out) when PhotoSwipe is closed
+and show (for example fade in) when PhotoSwipe is opened
+ */
+.pswp .pswp__hide-on-close {
+	opacity: 0.005;
+	will-change: opacity;
+	transition: opacity var(--pswp-transition-duration) cubic-bezier(0.4, 0, 0.22, 1);
+	z-index: 10; /* always overlap slide content */
+	pointer-events: none; /* hidden elements should not be clickable */
+}
+
+/* class pswp--ui-visible is added when opening or closing transition starts */
+.pswp--ui-visible .pswp__hide-on-close {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* <button> styles, including css reset */
+.pswp__button {
+	position: relative;
+	display: block;
+	width: 50px;
+	height: 60px;
+	padding: 0;
+	margin: 0;
+	overflow: hidden;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	opacity: 0.85;
+	-webkit-appearance: none;
+	-webkit-touch-callout: none;
+}
+
+.pswp__button:hover,
+.pswp__button:active,
+.pswp__button:focus {
+  transition: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.pswp__button:disabled {
+  opacity: 0.3;
+  cursor: auto;
+}
+
+.pswp__icn {
+  fill: var(--pswp-icon-color);
+  color: var(--pswp-icon-color-secondary);
+}
+
+.pswp__icn {
+  position: absolute;
+  top: 14px;
+  left: 9px;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pswp__icn-shadow {
+  stroke: var(--pswp-icon-stroke-color);
+  stroke-width: var(--pswp-icon-stroke-width);
+  fill: none;
+}
+
+.pswp__icn:focus {
+	outline: 0;
+}
+
+/*
+	div element that matches size of large image,
+	large image loads on top of it,
+	used when msrc is not provided
+*/
+div.pswp__img--placeholder,
+.pswp__img--with-bg {
+	background: var(--pswp-placeholder-bg);
+}
+
+.pswp__top-bar {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 60px;
+	display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+	z-index: 10;
+
+	/* allow events to pass through top bar itself */
+	pointer-events: none !important;
+}
+.pswp__top-bar > * {
+  pointer-events: auto;
+  /* this makes transition significantly more smooth,
+     even though inner elements are not animated */
+  will-change: opacity;
+}
+
+
+/*
+
+  Close button
+
+*/
+.pswp__button--close {
+  margin-right: 6px;
+}
+
+
+/*
+
+  Arrow buttons
+
+*/
+.pswp__button--arrow {
+  position: absolute;
+  top: 0;
+  width: 75px;
+  height: 100px;
+  top: 50%;
+  margin-top: -50px;
+}
+
+.pswp__button--arrow:disabled {
+  display: none;
+  cursor: default;
+}
+
+.pswp__button--arrow .pswp__icn {
+  top: 50%;
+  margin-top: -30px;
+  width: 60px;
+  height: 60px;
+  background: none;
+  border-radius: 0;
+}
+
+.pswp--one-slide .pswp__button--arrow {
+  display: none;
+}
+
+/* hide arrows on touch screens */
+.pswp--touch .pswp__button--arrow {
+  visibility: hidden;
+}
+
+/* show arrows only after mouse was used */
+.pswp--has_mouse .pswp__button--arrow {
+  visibility: visible;
+}
+
+.pswp__button--arrow--prev {
+  right: auto;
+  left: 0px;
+}
+
+.pswp__button--arrow--next {
+  right: 0px;
+}
+.pswp__button--arrow--next .pswp__icn {
+  left: auto;
+  right: 14px;
+  /* flip horizontally */
+  transform: scale(-1, 1);
+}
+
+/*
+
+  Zoom button
+
+*/
+.pswp__button--zoom {
+  display: none;
+}
+
+.pswp--zoom-allowed .pswp__button--zoom {
+  display: block;
+}
+
+/* "+" => "-" */
+.pswp--zoomed-in .pswp__zoom-icn-bar-v {
+  display: none;
+}
+
+
+/*
+
+  Loading indicator
+
+*/
+.pswp__preloader {
+  position: relative;
+  overflow: hidden;
+  width: 50px;
+  height: 60px;
+  margin-right: auto;
+}
+
+.pswp__preloader .pswp__icn {
+  opacity: 0;
+  transition: opacity 0.2s linear;
+  animation: pswp-clockwise 600ms linear infinite;
+}
+
+.pswp__preloader--active .pswp__icn {
+  opacity: 0.85;
+}
+
+@keyframes pswp-clockwise {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+/*
+
+  "1 of 10" counter
+
+*/
+.pswp__counter {
+  height: 30px;
+  margin-top: 15px;
+  margin-inline-start: 20px;
+  font-size: 14px;
+  line-height: 30px;
+  color: var(--pswp-icon-color);
+  text-shadow: 1px 1px 3px var(--pswp-icon-color-secondary);
+  opacity: 0.85;
+}
+
+.pswp--one-slide .pswp__counter {
+  display: none;
+}
+
+    :root { color-scheme: light; font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #1b1f24; background: #f5f7f8; line-height: 1.72; }
+    main { width: min(920px, calc(100% - 40px)); margin: 0 auto; padding: 52px 0 80px; }
+    article { background: #fff; border: 1px solid #dfe4e8; border-radius: 8px; padding: 42px 48px; box-shadow: 0 4px 18px rgba(25, 31, 36, .06); }
+    h1, h2, h3 { color: #111418; line-height: 1.3; letter-spacing: 0; }
+    h1, h2 { font-weight: 750; }
+    h1 { margin: 0 0 28px; font-size: 30px; }
+    h2 { margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid #e5e8eb; font-size: 21px; }
+    h3 { margin: 28px 0 10px; font-size: 17px; }
+    h1 { color: #1769aa; }
+    h2 { color: #1769aa; }
+    p, li { font-size: 15px; }
+    ul, ol { padding-left: 26px; }
+    ul ul, ul ol, ol ul, ol ol { margin-top: 7px; margin-bottom: 0; }
+    li + li { margin-top: 7px; }
+    .embedded-image { display: block; margin: 20px 0; }
+    .embedded-image .pswp-image { display: block; color: inherit; text-decoration: none; }
+    .embedded-image img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid #dfe4e8; border-radius: 6px; cursor: zoom-in; }
+    .image-caption { display: block; margin-top: 8px; color: #606870; font-size: 13px; text-align: center; }
+    code { padding: 2px 5px; border-radius: 4px; background: #eef1f3; color: #a12632; font-family: "SFMono-Regular", Consolas, monospace; font-size: .92em; }
+    pre { overflow-x: auto; padding: 18px; border: 1px solid #dfe4e8; border-radius: 6px; background: #f7f8fa; line-height: 1.55; }
+    pre code { padding: 0; background: none; color: #24292f; }
+    blockquote { margin: 20px 0; padding: 12px 18px; border-left: 4px solid #2f6f62; background: #f1f7f5; color: #34443f; }
+    .mermaid { display: flex; justify-content: center; overflow-x: auto; margin: 22px 0; padding: 22px; border: 1px solid #dfe4e8; border-radius: 6px; background: #fbfcfc; }
+    .trial-mesh-panel { margin: 28px 0; padding: 18px; border: 1px solid #dfe4e8; border-radius: 10px; background: #fbfcfc; }
+    .trial-mesh-panel h3 { margin: 0 0 14px; }
+    .trial-mesh-policy { margin: 0 0 12px; color: #64748b; font-size: 12px; line-height: 1.5; }
+    .trial-mesh-files { margin: 10px 0 0; color: #64748b; font-size: 12px; }
+    .table-wrap { overflow-x: auto; margin: 18px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border: 1px solid #dfe4e8; text-align: left; vertical-align: top; }
+    th { background: #f2f4f5; font-weight: 650; }
+    a { color: #1769aa; }
+    @media (max-width: 640px) { main { width: 100%; padding: 0; } article { border: 0; border-radius: 0; padding: 28px 22px 56px; } }
+
+    html { scroll-padding-top: 24px; }
+    body { background: #f8fafc; }
+    .academic-shell { width: min(1840px, calc(100% - 40px)); margin: 0 auto; padding: 32px 0 80px; display: grid; grid-template-columns: 272px minmax(0, 1500px); justify-content: center; gap: 32px; align-items: start; }
+    .academic-sidebar { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+    .toc-panel { border: 1px solid #e2e8f0; border-radius: 16px; background: rgba(255, 255, 255, .96); padding: 16px 12px; box-shadow: 0 8px 24px rgba(15, 23, 42, .05); }
+    .toc-heading { margin: 0 8px 10px; color: #94a3b8; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .toc-nav { display: grid; gap: 2px; }
+    .toc-link { display: block; padding: 7px 10px; border-left: 2px solid transparent; border-radius: 7px; color: #64748b; font-size: 12px; line-height: 1.45; text-decoration: none; overflow-wrap: anywhere; transition: color .15s, background .15s, border-color .15s; }
+    .toc-link:hover { color: #4338ca; background: #eef2ff; }
+    .toc-link.toc-active { color: #4338ca; border-left-color: #6366f1; background: #eef2ff; font-weight: 700; }
+    .toc-level-1 { font-weight: 700; color: #334155; }
+    .toc-level-2 { padding-left: 16px; }
+    .toc-level-3 { padding-left: 28px; font-size: 11px; }
+    .toc-level-4 { padding-left: 36px; font-size: 11px; }
+    .toc-level-5 { padding-left: 44px; font-size: 11px; }
+    .toc-level-6 { padding-left: 52px; font-size: 11px; }
+    .toc-empty { margin: 8px; color: #94a3b8; font-size: 12px; }
+    .toc-collapse-button { display: inline-flex; position: fixed; z-index: 70; top: 24px; left: 12px; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; background: rgba(255, 255, 255, .96); color: #475569; font: inherit; font-size: 12px; font-weight: 700; box-shadow: 0 6px 18px rgba(15, 23, 42, .08); cursor: pointer; }
+    body.toc-collapsed .academic-shell { grid-template-columns: minmax(0, 1500px); gap: 0; }
+    body.toc-collapsed .academic-sidebar { display: none; }
+    .academic-main { width: 100%; min-width: 0; margin: 0; padding: 0; }
+    .academic-main article { border-color: #e2e8f0; border-radius: 18px; padding: 48px 44px 64px; box-shadow: 0 10px 32px rgba(15, 23, 42, .06); }
+    .academic-main h1, .academic-main h2, .academic-main h3 { scroll-margin-top: 24px; }
+    .academic-main h1 { font-size: 32px; }
+    .academic-main h2 { margin-top: 44px; padding-bottom: 10px; border-bottom-color: #e2e8f0; font-size: 22px; }
+    .academic-main h3 { margin-top: 32px; font-size: 18px; }
+    .academic-main .embedded-image { margin: 26px 0; }
+    .academic-main .embedded-image img { border-color: #e2e8f0; border-radius: 10px; }
+    .toc-menu-button { display: none; }
+    .toc-backdrop { display: none; }
+    @media (max-width: 960px) {
+      .toc-collapse-button { display: none; }
+      .academic-shell { width: min(920px, calc(100% - 32px)); display: block; padding-top: 68px; }
+      .academic-sidebar { position: fixed; z-index: 80; top: 0; left: 0; width: min(320px, 86vw); height: 100vh; max-height: none; padding: 16px; background: #f8fafc; transform: translateX(-105%); transition: transform .2s ease; }
+      body.toc-open .academic-sidebar { transform: translateX(0); }
+      .toc-panel { min-height: calc(100vh - 32px); }
+      .toc-menu-button { display: inline-flex; position: fixed; z-index: 70; top: 16px; left: 16px; align-items: center; gap: 7px; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: rgba(255, 255, 255, .96); color: #475569; font: inherit; font-size: 13px; font-weight: 700; box-shadow: 0 6px 18px rgba(15, 23, 42, .1); cursor: pointer; }
+      .toc-backdrop { position: fixed; z-index: 75; inset: 0; background: rgba(15, 23, 42, .32); }
+      body.toc-open .toc-backdrop { display: block; }
+      .academic-main article { padding: 38px 36px 56px; }
+    }
+    @media (max-width: 640px) {
+      .academic-shell { width: 100%; padding: 60px 0 0; }
+      .academic-main article { padding: 30px 22px 52px; border: 0; border-radius: 0; }
+    }
+
+    h3 { font-size: 20px; }
+    h4 { font-size: 18px; }
+
+
+    .markdown-collapse { margin: 24px 0; border: 1px solid #d8e2eb; border-left: 3px solid #91abc2; border-radius: 8px; background: #fbfdff; overflow: clip; }
+    .markdown-collapse[open] { border-color: #b7c9d9; border-left-color: #1769aa; background: #fff; }
+    .markdown-collapse-summary { padding: 13px 16px; color: #263b4d; font-size: 16px; font-weight: 750; line-height: 1.45; cursor: pointer; }
+    .markdown-collapse-summary:hover { color: #1769aa; background: #f5f9fc; }
+    .markdown-collapse-summary:focus-visible { outline: 3px solid #93c5fd; outline-offset: -3px; }
+    .markdown-collapse-body { padding: 4px 18px 18px; border-top: 1px solid #e2e8f0; }
+    .markdown-collapse-body > :last-child { margin-bottom: 0; }
+    .markdown-collapse-footer { display: flex; justify-content: flex-end; margin-top: 28px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+    .markdown-collapse-close { min-height: 32px; padding: 5px 10px; border: 1px solid #b9c9d8; border-radius: 6px; background: #fff; color: #37516a; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .markdown-collapse-close:hover { border-color: #1769aa; color: #1769aa; }
+    @media (max-width: 640px) {
+      .markdown-collapse-summary { padding: 13px 14px; }
+      .markdown-collapse-body { padding: 4px 14px 16px; }
+      .markdown-collapse-close { min-height: 36px; }
+    }
+
+
+
+    .embedded-html-viewer { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; background: #fff; }
+    .embedded-html-viewer[hidden] { display: none; }
+    .embedded-html-toolbar { padding: 8px 16px; border-bottom: 1px solid #dfe4e8; background: #f5f7f8; }
+    .embedded-html-toolbar button { padding: 7px 12px; border: 1px solid #b9c9d8; border-radius: 6px; background: #fff; color: #37516a; font: inherit; cursor: pointer; }
+    .embedded-html-viewer iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+    body.embedded-html-open { overflow: hidden; }
+    body.embedded-html-open > :not(.embedded-html-viewer):not(script) { display: none !important; }
+
+    /* A focused entry is emitted as title, classification, then one-line summary. */
+    .academic-main h4 + p,
+    .academic-main h4 + p + p,
+    .academic-main h5 + p,
+    .academic-main h5 + p + p { font-size: 16px; }
+    /* Keep heading text/anchors for navigation; the visible title is in the SVG. */
+    .academic-main [data-title-in-image] {
+      height: 0; overflow: hidden; margin: 0; padding: 0; border: 0;
+      line-height: 0; font-size: 0; scroll-margin-top: 24px;
+    }
+    .academic-main img[src$="/overview.svg"] { width: 100%; height: auto; }
+</style>
+</head>
+<body>
+
+  <button class="toc-collapse-button" id="toc-collapse-button" type="button" aria-controls="academic-sidebar" aria-expanded="true">◀ 收起目录</button>
+  <button class="toc-menu-button" id="toc-menu-button" type="button" aria-controls="academic-sidebar" aria-expanded="false">☰ 目录</button>
+  <div class="toc-backdrop" id="toc-backdrop"></div>
+  <div class="academic-shell">
+    <aside class="academic-sidebar" id="academic-sidebar" aria-label="文档目录">
+      <div class="toc-panel">
+        <p class="toc-heading">目录</p>
+        <nav class="toc-nav" id="toc-nav"><a class="toc-link toc-level-1" href="#2026-12-11-论文日报">2026-12-11 · 论文日报</a><a class="toc-link toc-level-2" href="#重点汇报">重点汇报</a><a class="toc-link toc-level-3" href="#3d">3D</a><a class="toc-link toc-level-4" href="#3d-coding-foundations-representations-methods-benchmarks-and-applications">3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</a><a class="toc-link toc-level-4" href="#4k4world-photorealistic-feed-forward-3d-gaussian-splatting-at-4k-resolution">4K4World: Photorealistic Feed-Forward 3D Gaussian Splatting at 4K Resolution</a><a class="toc-link toc-level-4" href="#feed-forward-long-sequence-streaming-3d-gaussian-splatting-with-token-memory-retrieval">Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval</a><a class="toc-link toc-level-4" href="#form-hoi-a-large-scale-4d-dataset-and-markerless-pipeline-for-human-object-interactions">FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions</a><a class="toc-link toc-level-4" href="#omnidimm-bridging-1d-2d-and-3d-with-any-to-any-multimodal-modeling">OmniDiMM: Bridging 1D, 2D, and 3D with Any-to-Any Multimodal Modeling</a><a class="toc-link toc-level-4" href="#planopolis-from-a-single-layout-to-a-realistic-3d-urban-world">Planopolis: From a Single Layout to a Realistic 3D Urban World</a><a class="toc-link toc-level-4" href="#tokenbrush-feed-forward-gaussian-avatar-stylization-via-token-modulation">TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation</a><a class="toc-link toc-level-4" href="#vitro-extracting-objects-sealed-in-refractive-containers-with-gaussian-ray-tracing">VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing</a><a class="toc-link toc-level-3" href="#视频">视频</a><a class="toc-link toc-level-4" href="#beyond-motion-copying-instruction-guided-character-animation-via-instruction-contrast">Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast</a><a class="toc-link toc-level-4" href="#casual-exo2ego-from-third-person-recordings-to-first-person-videos">Casual Exo2Ego: From Third-Person Recordings to First-Person Videos</a><a class="toc-link toc-level-4" href="#causal-self-forcing-causal-teachers-beat-bidirectional-teachers-in-interactive-video-model-distillation">Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation</a><a class="toc-link toc-level-4" href="#donk-multiplayer-world-models-with-generative-world-state">DONK: Multiplayer World Models with Generative World State</a><a class="toc-link toc-level-4" href="#flow-model-post-training-as-representation-distribution-matching">Flow Model Post-Training as Representation Distribution Matching</a><a class="toc-link toc-level-4" href="#object-anchor-scaling-instance-centric-generative-video-rendering">Object Anchor:Scaling Instance-Centric Generative Video Rendering</a><a class="toc-link toc-level-4" href="#real-time-vlas-with-world-model-foresight">Real-Time VLAs with World Model Foresight</a><a class="toc-link toc-level-4" href="#steer-s1-scaling-world-action-models-via-steerability-pretraining">Steer-S1: Scaling World-Action Models via Steerability Pretraining</a><a class="toc-link toc-level-4" href="#worlds-at-anchor-consistent-multi-agent-world-generation-with-3d-anchors">Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors</a></nav>
+      </div>
+    </aside>
+    <main class="academic-main"><article><div class="markdown-image-gallery"><p><a href="../../index.html">论文阅读首页</a> <a href="../index.html">日报目录</a> <a href="../../week/index.html">周报目录</a> <a href="../../month/index.html">月报目录</a> <a href="../../surveys/index.html">Survey</a> <a href="../../knowledge/index.html">Knowledge</a></p>
+<h1 id="2026-12-11-论文日报">2026-12-11 · 论文日报</h1>
+<blockquote>重点汇报 <strong>17 篇</strong>。</blockquote>
+<h2 id="重点汇报">重点汇报</h2>
+<h3 id="3d">3D</h3>
+<h4 id="3d-coding-foundations-representations-methods-benchmarks-and-applications" data-title-in-image="true">3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.17181/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.17181/assets/overview.svg" alt="" loading="lazy" width="2879" height="1041"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-17181-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 三维程序化建模</li><li><strong>介绍：</strong> 让三维内容变成可执行、可编辑的程序。</li><li><strong>输入：</strong> 语言、草图、图像、点云、视频或已有程序与编辑请求；已有文献、数据集与基准资料。</li><li><strong>输出：</strong> 统一的3D编码表述与分类体系、生成/重建/编辑方法梳理、50个数据集与71个基准清单，以及反事实评测协议。</li></ul>
+<p><strong>核心idea：</strong> 把零散的三维程序化做法统一归类，并指出评测分数为何不可比、怎样检验编辑后是否保持原意。</p>
+<p><strong>本文核心动机：</strong> 现有三维生成结果缺少可编辑结构，3D编码研究分散且评测标准不统一。</p>
+<p><strong>本文baseline范式：</strong> 作为对照的常规三维生成模型直接输出网格或辐射场，缺少可编辑结构；现有评测主要按静态指标打分。</p>
+<p><strong>本文核心范式：</strong> 把三维与动态内容统一表示为可执行程序，由宿主软件执行得到几何、外观和物理状态，并用执行反馈验证和修订。</p>
+<p><strong>本文核心工作：</strong> 作者提出统一表述与分类，梳理500余项工作，汇编数据集和基准并设计反事实评测协议。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>统一表述与分类体系</li><li>关联生成重建编辑方法</li><li>汇编50数据集71基准</li><li>提出反事实编辑协议</li></ul>
+<p><strong>图示说明：</strong> 多模态输入先由基础模型解析目标表示和约束，形成部件、坐标与接口的空间计划，再生成候选程序；宿主执行器返回编译回溯、几何测量、多视图渲染或物理反馈，未满足规格则修改代码重试，满足后输出可执行程序及资产、场景或行为。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.17181v1/landscape.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.17181v1/landscape.png" alt="展示从语言、草图、图像、点云、视频或已有程序出发，生成可执行程序并由宿主内核执行，经反事实检查后用于下游部署的整体框架。" loading="lazy"></a><span class="image-caption">展示从语言、草图、图像、点云、视频或已有程序出发，生成可执行程序并由宿主内核执行，经反事实检查后用于下游部署的整体框架。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17181v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17181">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17181">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.17181/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="4k4world-photorealistic-feed-forward-3d-gaussian-splatting-at-4k-resolution" data-title-in-image="true">4K4World: Photorealistic Feed-Forward 3D Gaussian Splatting at 4K Resolution</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.01299/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.01299/assets/overview.svg" alt="" loading="lazy" width="2600" height="1208"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-01299-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 三维场景重建</li><li><strong>介绍：</strong> 从少量4K照片重建可换视角看的场景。</li><li><strong>输入：</strong> 少于10张前向4K图像、相机位姿和内参</li><li><strong>输出：</strong> 可渲染的3D高斯场景和2K/4K新视角图像</li></ul>
+<p><strong>核心idea：</strong> 不用均匀细网格，只在相机前方由近到远放稀疏格子，并逐步补细节、按渲染误差修正。</p>
+<p><strong>本文核心动机：</strong> 现有前馈方法到4K显存计算开销大，且高分辨率细节不足。</p>
+<p><strong>本文baseline范式：</strong> 报告的主要对照是前馈式3DGS和逐场景优化3DGS：前者由网络直接预测场景，后者按场景单独优化。</p>
+<p><strong>本文核心范式：</strong> 先用多视图估计深度并聚成相机前方稀疏体素，在1K分辨率建基础高斯场景，再逐级注入2K/4K特征，并用输入视角渲染误差修正，最后渲染新视角。</p>
+<p><strong>本文核心工作：</strong> 提出4K4World，从少于10张4K图约2秒重建可4K渲染的高斯场景。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>相机视锥内非均匀稀疏网格</li><li>逐级加入2K/4K细节</li><li>按渲染误差反复修正</li><li>仅用DL3DV训练并跨数据集评测</li></ul>
+<p><strong>图示说明：</strong> 输入图像和位姿先估计深度、形成共享点云与源视角对应；点云进入稀疏视锥体素并聚合特征，解码基础高斯；随后注入2K/4K特征更新高斯，再按输入视角重渲染残差回传修正1–2次，最后渲染目标新视角。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.01299v1/fig/framework_verson4.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.01299v1/fig/framework_verson4.png" alt="流程先构建透视感知的视锥体素网格完成基础重建，再在同一网格上以残差逐步引入2K、4K图像特征，最后用前馈精化器按多尺度渲染误差迭代修正体素特征。" loading="lazy"></a><span class="image-caption">流程先构建透视感知的视锥体素网格完成基础重建，再在同一网格上以残差逐步引入2K、4K图像特征，最后用前馈精化器按多尺度渲染误差迭代修正体素特征。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.01299v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.01299">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.01299">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.01299/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="feed-forward-long-sequence-streaming-3d-gaussian-splatting-with-token-memory-retrieval" data-title-in-image="true">Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.17335/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.17335/assets/overview.svg" alt="" loading="lazy" width="2965" height="1420"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-17335-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 三维重建</li><li><strong>介绍：</strong> 让系统边看图像流，边增量搭好三维场景并渲染新视角</li><li><strong>输入：</strong> 按时间到达的RGB图像流，含相机内参与位姿，按块切分</li><li><strong>输出：</strong> 增量维护的全局3D高斯场景，可渲染任意新视角并持续更新</li></ul>
+<p><strong>核心idea：</strong> 只在新看到或没建好的地方补建，并持续修正旧区域</p>
+<p><strong>本文核心动机：</strong> 逐块重复生成高斯会冗余、错位，新块还会破坏旧块渲染</p>
+<p><strong>本文baseline范式：</strong> 逐块独立预测像素对齐高斯并直接合并的流式前馈方法</p>
+<p><strong>本文核心范式：</strong> 先渲染已有场景判断需重建区域，再检索历史记忆辅助生成，并细化受影响的旧区域</p>
+<p><strong>本文核心工作：</strong> 设计基于查询的流式重建框架，含两类记忆检索与细化器</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>只重建需要的区域</li><li>用两类跨块记忆检索</li><li>细化受影响的旧区域</li><li>支持持续场景更新</li></ul>
+<p><strong>图示说明：</strong> 新图像块和相机参数先编码成视觉几何特征；已有高斯渲染到当前视角，给出覆盖与误差线索，据此只在需要处初始化查询并检索历史记忆；解码生成新高斯并写入全局场景，再依据新旧渲染误差细化受影响的旧区域和新区域，最后输出场景并可继续处理下一块。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.17335v1/streaming_figure_v17.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.17335v1/streaming_figure_v17.png" alt="整体流程：每个图像块先提取特征，只在需要重建处初始化查询，同时检索相关历史记忆；解码生成新高斯并合并进全局场景，细化模块再修正跨块伪影。" loading="lazy"></a><span class="image-caption">整体流程：每个图像块先提取特征，只在需要重建处初始化查询，同时检索相关历史记忆；解码生成新高斯并合并进全局场景，细化模块再修正跨块伪影。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17335v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17335">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17335">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.17335/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="form-hoi-a-large-scale-4d-dataset-and-markerless-pipeline-for-human-object-interactions" data-title-in-image="true">FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.15683/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.15683/assets/overview.svg" alt="" loading="lazy" width="3000" height="744"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-15683-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 人-物交互数据</li><li><strong>介绍：</strong> 自动标注人和物体如何一起运动的数据。</li><li><strong>输入：</strong> 四路同步立体视频、带真实尺寸的物体网格、物体名称文字。</li><li><strong>输出：</strong> 人体运动、物体六自由度轨迹、质量标记，以及人形机器人轨迹和接触标签。</li></ul>
+<p><strong>核心idea：</strong> 不加标记和穿戴设备，靠多个角度的画面互相核对，自动定出人和物体在空间里的运动轨迹。</p>
+<p><strong>本文核心动机：</strong> 现有同类数据规模小，靠贴标记、穿戴传感器或人工校正，成本高。</p>
+<p><strong>本文baseline范式：</strong> 原有做法依靠光学标记、穿戴传感器或人工标注来采集人-物交互数据。</p>
+<p><strong>本文核心范式：</strong> 用多个视角的现成视觉模型各自预测人体和物体，再融合到同一坐标系并做质量检查，最后重定向到人形机器人做仿真验证。</p>
+<p><strong>本文核心工作：</strong> 采集43.6小时四视角立体视频，建自动标注流程并重定向到人形机器人。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>43.6小时无标记交互数据集</li><li>多视角预测融合自动标注流程</li><li>人形机器人重定向与接触标签</li><li>仿真中为每物体学到操作策略</li></ul>
+<p><strong>图示说明：</strong> 输入视频、物体网格和名称后，分割人物和物体，得到每视角人体初值、深度和物体位姿候选；人体多视角融合成连续动作，物体位姿融合并平滑；再自动检查与人工标记失败片段，最后重定向到机器人、生成接触标签并在仿真中验证。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.15683v1/pipeline.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.15683v1/pipeline.png" alt="给定四段同步立体视频、物体网格和物体名称文字，分别标注人物与物体，再经质量检查，最后在Unitree G1人形机器人上重定向和物理接地。" loading="lazy"></a><span class="image-caption">给定四段同步立体视频、物体网格和物体名称文字，分别标注人物与物体，再经质量检查，最后在Unitree G1人形机器人上重定向和物理接地。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.15683v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.15683">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.15683">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.15683/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="omnidimm-bridging-1d-2d-and-3d-with-any-to-any-multimodal-modeling" data-title-in-image="true">OmniDiMM: Bridging 1D, 2D, and 3D with Any-to-Any Multimodal Modeling</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.09231/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.09231/assets/overview.svg" alt="" loading="lazy" width="2838" height="1098"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-09231-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 三维建模与生成</li><li><strong>介绍：</strong> 让模型在文字、图像和多种三维数据间互相生成</li><li><strong>输入：</strong> 任意一种或多种模态：文本；单视图或多视图图像、深度、表面法线、掩码、边缘、CLIP或DINOv2特征；以及mesh、体素、UDF、NeRF权重或网格、3DGS、部件特征、ULIP-2全局特征等三维表示；多视图2D通常需要相机位姿</li><li><strong>输出：</strong> 用户指定的任意目标模态或模态组合，如图像、深度、表面法线、网格、体素、UDF、NeRF、3DGS、特征或文本</li></ul>
+<p><strong>核心idea：</strong> 把各种三维数据都转成统一的离散小片段，让一个模型像填空一样在文字、图像和三维之间互相生成</p>
+<p><strong>本文核心动机：</strong> 现有多模态模型主要处理文字和二维投影，三维表示难以统一建模，任务被切窄。</p>
+<p><strong>本文baseline范式：</strong> 现有专用方法通常为每种输入到输出各训练一个模型，或只让视觉语言模型接受一种三维格式；论文的训练目标沿用4M的多模态掩码建模。</p>
+<p><strong>本文核心范式：</strong> 先用各类编码器把文字、图像和九种三维表示都变成离散token，再让一个Transformer以少部分token为条件预测其余token进行联合训练，推理时按用户指定条件预测目标模态并解码输出。</p>
+<p><strong>本文核心工作：</strong> 为多种三维表示做离散编码，在100万物体上训练1B参数统一模型。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>统一20种模态的任意到任意生成</li><li>为9种三维表示新建离散编码</li><li>支持跨三维表示转换与特征生成</li><li>公开模型、代码和多模态数据集</li></ul>
+<p><strong>图示说明：</strong> 流程为：用户给出任意模态与目标，系统识别模态、视图和位姿后转为离散token组成上下文；需要时先预测中间模态并回填条件，再预测目标模态token，由对应解码器还原为图像、三维表示或文本；补充条件后可重新运行。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.09231v1/any_to_any_grid_rover_recompressed.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.09231v1/any_to_any_grid_rover_recompressed.png" alt="同一物体可由单一模型从任意一种模态生成多种其他模态，展示1D、多视图2D和3D之间的跨模态生成与一致性。" loading="lazy"></a><span class="image-caption">同一物体可由单一模型从任意一种模态生成多种其他模态，展示1D、多视图2D和3D之间的跨模态生成与一致性。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.09231v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.09231">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.09231">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.09231/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="planopolis-from-a-single-layout-to-a-realistic-3d-urban-world" data-title-in-image="true">Planopolis: From a Single Layout to a Realistic 3D Urban World</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.16851/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.16851/assets/overview.svg" alt="" loading="lazy" width="2823" height="992"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-16851-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 三维城市生成</li><li><strong>介绍：</strong> 根据俯视的布局生成逼真的三维城市场景。</li><li><strong>输入：</strong> 俯视语义图与高度图、相机轨迹、文本提示。</li><li><strong>输出：</strong> 带逐面语义标签的三维城市网格，以及沿相机轨迹的逼真城市视图。</li></ul>
+<p><strong>核心idea：</strong> 这次先把布局语义逐级注入三维生成，得到带类别的城市模型，再用它合成真实外观。</p>
+<p><strong>本文核心动机：</strong> 只靠几何条件时，模型难以判断每个表面是什么类别，外观容易出错。</p>
+<p><strong>本文baseline范式：</strong> 现有方法多用预定义资产或简单几何基元拼装城市，外观生成仅以几何为条件。</p>
+<p><strong>本文核心范式：</strong> 在已有三维生成模型的两阶段中逐步加入语义条件与语义预测，得到语义网格；再从该网格渲染深度图和语义图，驱动视频扩散合成视图。</p>
+<p><strong>本文核心工作：</strong> 把布局语义分阶段接入三维生成，再从生成的语义网格渲染条件合成外观。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>首个直接从布局生成语义城市网格</li><li>分阶段把语义接入几何生成</li><li>用语义图引导外观合成</li><li>验证布局遵循与结构一致</li></ul>
+<p><strong>图示说明：</strong> 输入语义图和高度图后，先把二维布局提升为三维类别体积，生成稀疏占用并预测体素语义；再以体素语义为条件生成形状并解码逐面标签；按相机轨迹渲染深度图与语义图序列；最后结合文本提示经视频扩散输出沿轨迹的逼真帧。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.16851v1/archi_main.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.16851v1/archi_main.png" alt="从语义布局和高度图出发，第一阶段生成一个分块的稀疏占用结构和逐体素类别概率；第二阶段以这些概率为条件生成详细形状，并为每个面解码语义标签；重叠分块可拼接扩展到大区域；再从该网格渲染深度图和语义图，引导视频扩散生成沿相机轨迹的逼真视图。" loading="lazy"></a><span class="image-caption">从语义布局和高度图出发，第一阶段生成一个分块的稀疏占用结构和逐体素类别概率；第二阶段以这些概率为条件生成详细形状，并为每个面解码语义标签；重叠分块可拼接扩展到大区域；再从该网格渲染深度图和语义图，引导视频扩散生成沿相机轨迹的逼真视图。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.16851v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.16851">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.16851">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.16851/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="tokenbrush-feed-forward-gaussian-avatar-stylization-via-token-modulation" data-title-in-image="true">TokenBrush: Feed-Forward Gaussian Avatar Stylization via Token Modulation</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.13194/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.13194/assets/overview.svg" alt="" loading="lazy" width="2600" height="1255"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-13194-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 三维人物风格化</li><li><strong>介绍：</strong> 把三维人物整体重画成指定艺术风格。</li><li><strong>输入：</strong> 已重建的静态三维高斯人物和所选艺术风格，可附风格强度、混合比例或身体部位选择。</li><li><strong>输出：</strong> 同一人物、可任意视角查看的风格化三维高斯模型。</li></ul>
+<p><strong>核心idea：</strong> 把人物内容和艺术风格分开，用风格去调制解码，重画人物而不是换贴图。</p>
+<p><strong>本文核心动机：</strong> 现有方法多是把风格图的颜色纹理贴上去，难以按风格真正重画人物。</p>
+<p><strong>本文baseline范式：</strong> 主要对照是逐场景优化式和前馈式三维风格迁移方法，它们把单张风格图的低层特征迁移到输入人物。</p>
+<p><strong>本文核心范式：</strong> 冻结编码器把人物压成内容令牌，学习到的风格令牌逐层调制解码器，重新生成风格化三维高斯。</p>
+<p><strong>本文核心工作：</strong> 构建生成式成对数据，并训练风格令牌调制的前馈解码模型。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>生成式成对风格数据引擎</li><li>前馈单次完成人物风格重画</li><li>支持强度、混合和逐区域控制</li><li>四种风格优于优化和前馈基线</li></ul>
+<p><strong>图示说明：</strong> 静态人物先转为体素对齐高斯，再压成内容令牌；选择或组合风格令牌后，在每一解码层调制并注入输入细节，重新预测高斯属性，最后渲染成任意视角图像。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.13194v1/overview.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.13194v1/overview.png" alt="(a)用图像和视频编辑模型把输入三维人物扩成成对风格化样本；(b)内容令牌与风格令牌送入解码器，风格令牌调制每一层后解码出风格化三维高斯。" loading="lazy"></a><span class="image-caption">(a)用图像和视频编辑模型把输入三维人物扩成成对风格化样本；(b)内容令牌与风格令牌送入解码器，风格令牌调制每一层后解码出风格化三维高斯。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.13194v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.13194">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.13194">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.13194/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="vitro-extracting-objects-sealed-in-refractive-containers-with-gaussian-ray-tracing" data-title-in-image="true">VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.17345/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.17345/assets/overview.svg" alt="" loading="lazy" width="2600" height="1108"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-17345-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 标本三维重建</li><li><strong>介绍：</strong> 透过折射容器把里面的标本重建成三维。</li><li><strong>输入：</strong> 透过封闭折射容器拍摄的多视角照片和相机参数；容器网格、折射率与背景可给定或由照片估计。</li><li><strong>输出：</strong> 容器内物体的三维表示，可去掉容器后从任意视角实时渲染，也可保留容器作折射渲染。</li></ul>
+<p><strong>核心idea：</strong> 把容器、液体和物体分开，让光线按折射弯折；去掉容器后再用轮廓和参考照片消掉雾状杂影。</p>
+<p><strong>本文核心动机：</strong> 隔着保存液或树脂拍照会折射变形，普通重建把折射当成物体，能追折射的方法又太慢。</p>
+<p><strong>本文baseline范式：</strong> 主要对照是假设直线光线的摄影测量与普通NeRF/3DGS，以及能追踪折射但渲染很慢的隐式方法。</p>
+<p><strong>本文核心范式：</strong> 把容器网格、容器内物体和受限介质分开表示，训练时沿折射路径渲染照片，并用折射轮廓约束和参考照片修复物体雾影。</p>
+<p><strong>本文核心工作：</strong> 提出高斯光线追踪，分离容器、介质与物体，并加入折射外壳约束和参考迭代修复。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>逐光线追踪封闭容器折射</li><li>分离容器、介质和物体</li><li>提出折射视觉外壳约束</li><li>提出参考迭代数据集更新</li></ul>
+<p><strong>图示说明：</strong> 流程先载入或分解出容器、物体、介质和背景，再按显示模式选择：带容器时沿折射路径合成图像；提取物体时关闭折射和介质、清理物体高斯后直线渲染，用户可切换视角或模式重新查询。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17345v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17345">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17345">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.17345/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h3 id="视频">视频</h3>
+<h4 id="beyond-motion-copying-instruction-guided-character-animation-via-instruction-contrast" data-title-in-image="true">Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.15464/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.15464/assets/overview.svg" alt="" loading="lazy" width="2600" height="1058"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-15464-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 角色动画编辑</li><li><strong>介绍：</strong> 让角色按文字改动作，保留其他动作。</li><li><strong>输入：</strong> 静态人物图、提供运动参考的视频、文本编辑指令。</li><li><strong>输出：</strong> 从人物图开始的目标视频，执行指定编辑并尽量保留其余运动。</li></ul>
+<p><strong>核心idea：</strong> 让同一个画面同时做改和不改两次，只比较两者差别，逼它真正读指令。</p>
+<p><strong>本文核心动机：</strong> 现有动画只会照搬参考动作，文字改不动局部动作。</p>
+<p><strong>本文baseline范式：</strong> 现有角色动画模型只复制参考运动；通用视频编辑模型在源视频上编辑而非给定图片。</p>
+<p><strong>本文核心范式：</strong> 以人物图为输出首帧、参考视频为运动来源，训练视频生成器按文本编辑动作；训练时比较改与不改两种预测的差异。</p>
+<p><strong>本文核心工作：</strong> 提出按指令改参考动作的任务，构造渲染视频组，并加入指令对比训练。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>定义文本引导动作编辑任务</li><li>发现参考捷径并分析原因</li><li>提出指令对比训练项</li><li>构造渲染视频对与视频组</li></ul>
+<p><strong>图示说明：</strong> 流程从整理人物图、参考视频和指令开始，建立以人物图为首帧、参考视频为运动来源的生成条件，生成候选视频并后处理；再检查是否执行编辑并保留其余运动，不通过就修改指令或更换参考视频重试。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.15464v1/fig_method.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.15464v1/fig_method.png" alt="图中展示视频生成器在首帧、参考视频和指令下对目标去噪；同一参考和人物下，编辑指令与复制指令共享噪声输入，两个输出的差异被要求匹配目标视频的差异。" loading="lazy"></a><span class="image-caption">图中展示视频生成器在首帧、参考视频和指令下对目标去噪；同一参考和人物下，编辑指令与复制指令共享噪声输入，两个输出的差异被要求匹配目标视频的差异。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.15464v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.15464">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.15464">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.15464/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="casual-exo2ego-from-third-person-recordings-to-first-person-videos" data-title-in-image="true">Casual Exo2Ego: From Third-Person Recordings to First-Person Videos</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.16424/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.16424/assets/overview.svg" alt="" loading="lazy" width="2690" height="1104"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-16424-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 视频视角转换</li><li><strong>介绍：</strong> 把第三人称录像换成当事人看到的第一人称画面。</li><li><strong>输入：</strong> 一段随意拍摄的第三人称单目视频，以及其中选定的表演者</li><li><strong>输出：</strong> 同一活动、同一时序的第一人称视频</li></ul>
+<p><strong>核心idea：</strong> 先把场景形状、人物动作和原相机移动分清，再推演人头上相机该看到什么来生成画面。</p>
+<p><strong>本文核心动机：</strong> 现有方法多假设第三人称相机不动，遇到会移动的随手拍摄就出错。</p>
+<p><strong>本文baseline范式：</strong> 现有方法多把第三人称视频直接翻译成第一人称视频，并假设拍摄相机基本静止。</p>
+<p><strong>本文核心范式：</strong> 先重建场景、人物动作和外相机轨迹，配准后得到头部相机轨迹并渲染三种引导画面，再驱动已有视频生成模型补全第一人称视频。</p>
+<p><strong>本文核心工作：</strong> 重建场景与人体并渲染三种引导条件，微调视频生成模型完成转换。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>拍摄相机移动时的视角转换</li><li>身体与场景对齐估计头部视角</li><li>三种引导条件注入生成器</li><li>涵盖移动相机的数据组合</li></ul>
+<p><strong>图示说明：</strong> 输入单目第三人称视频与选定人物，先估计场景和相机并恢复人体运动，再把身体与场景配准得到第一人称相机轨迹，并渲染三种引导条件；随后编码视觉与文本信息，由条件引导的视频生成模型逐步去噪，最后解码输出第一人称视频。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.16424v1/method_overview.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.16424v1/method_overview.png" alt="从单目第三人称视频和选定的人出发，重建场景几何与身体运动并相互对齐，据此估计头戴第一人称相机轨迹，沿该轨迹渲染投影彩色先验、人体渲染和合成坐标网格三种条件；冻结的编码器给出视觉与文本表示，配有可训练控制分支的视频模型据此去噪并解码出第一人称视频。" loading="lazy"></a><span class="image-caption">从单目第三人称视频和选定的人出发，重建场景几何与身体运动并相互对齐，据此估计头戴第一人称相机轨迹，沿该轨迹渲染投影彩色先验、人体渲染和合成坐标网格三种条件；冻结的编码器给出视觉与文本表示，配有可训练控制分支的视频模型据此去噪并解码出第一人称视频。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.16424v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.16424">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.16424">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.16424/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="causal-self-forcing-causal-teachers-beat-bidirectional-teachers-in-interactive-video-model-distillation" data-title-in-image="true">Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2611.38678/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2611.38678/assets/overview.svg" alt="" loading="lazy" width="2600" height="1108"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2611-38678-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 交互视频生成</li><li><strong>介绍：</strong> 让模型跟着相机或动作，边看边生成后续视频。</li><li><strong>输入：</strong> 初始图像或视频、文本提示、相机轨迹或动作控制，以及模型已生成的历史帧。</li><li><strong>输出：</strong> 按时间块递进生成的未来视频帧，可流式输出较长时间的视频。</li></ul>
+<p><strong>核心idea：</strong> 老师只给学生生成的画面打分，还故意把历史弄模糊，学生的错被盖住，不必先让老师自己拍好视频。</p>
+<p><strong>本文核心动机：</strong> 双向老师偷看未来，与学生只看过去不匹配；因果老师又怕误差累积教不好学生。</p>
+<p><strong>本文baseline范式：</strong> 原有做法是用能看到未来帧和未来控制的双向教师，通过分布匹配蒸馏训练少步学生；也有沿用因果教师但在较干净上下文上打分的蒸馏。</p>
+<p><strong>本文核心范式：</strong> 先训出能处理带噪历史的因果教师，再让学生自己逐块生成，打分时把学生历史加噪以遮住错误，按每块得分差更新学生，并交替更新判别器。</p>
+<p><strong>本文核心工作：</strong> 提出因果自强制：让因果教师在加噪历史下给学生自己生成的画面打分，并把训练缩为两阶段。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>教师只打分不必自己采样</li><li>高噪声历史上下文打分</li><li>训练流程压缩到两阶段</li><li>60秒生成优于自身多步教师</li></ul>
+<p><strong>图示说明：</strong> 从初始观测、文本与相机控制出发，先训练因果教师；再让学生自行递推生成视频块，加噪后由教师逐块打分，按得分差更新学生，判别器交替更新。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2611.38678v1/method_overview.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2611.38678v1/method_overview.png" alt="因果学生先在自己生成的干净历史上逐块做出视频；每个块被加噪后连成一条序列，冻结的教师与判别器在一次因果前向中为各块打分；每块得分之差用来更新学生。" loading="lazy"></a><span class="image-caption">因果学生先在自己生成的干净历史上逐块做出视频；每个块被加噪后连成一条序列，冻结的教师与判别器在一次因果前向中为各块打分；每块得分之差用来更新学生。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2611.38678v1">arXiv</a> · <a href="https://huggingface.co/papers/2611.38678">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2611.38678">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2611.38678/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="donk-multiplayer-world-models-with-generative-world-state" data-title-in-image="true">DONK: Multiplayer World Models with Generative World State</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.17162/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.17162/assets/overview.svg" alt="" loading="lazy" width="2600" height="1322"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-17162-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 多人游戏视频生成</li><li><strong>介绍：</strong> 让多人游戏各视角画面一致生成，并可编辑物体状态。</li><li><strong>输入：</strong> 历史多玩家视频、历史实体状态、当前各玩家动作，以及可选的状态编辑。</li><li><strong>输出：</strong> 下一时刻所有玩家视图和显式共享状态，可继续生成、读出轨迹或编辑。</li></ul>
+<p><strong>核心idea：</strong> 让物体状态和画面一起生成，所有玩家共用同一份状态，可直接查看和修改。</p>
+<p><strong>本文核心动机：</strong> 现有方法要么状态藏在画面里不可读改，要么另用状态模型与画面分开生成。</p>
+<p><strong>本文baseline范式：</strong> 现有多人世界模型把物理状态隐含在视觉特征里，或用外部状态模型单独演化状态再与视频生成分开。</p>
+<p><strong>本文核心范式：</strong> 在同一生成网络中联合去噪多玩家视频和共享实体状态，再用自身生成数据蒸馏到单步并保持视图与状态一致。</p>
+<p><strong>本文核心工作：</strong> 提出共享状态扩散与共享状态蒸馏，联合生成多视角视频和共享实体状态并实现单步实时。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>联合生成视频与共享实体状态</li><li>支持状态读出与编辑并影响所有视角</li><li>单步模型实时运行</li><li>迁移到第二款游戏</li></ul>
+<p><strong>图示说明：</strong> 先载入历史视频、实体状态与缓存，再接收当前玩家动作和可选状态编辑；生成器联合产出下一步所有视图与共享实体状态，随后读回状态更新缓存、把视图解码成各玩家画面，并在新动作或编辑下继续循环生成。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.17162v1/overview.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.17162v1/overview.png" alt="生成器在同一噪声水平下同时去噪所有玩家视图和一行共享实体令牌，并让视图与状态交互；下方展示把十步去噪压缩为一步的两阶段蒸馏，先在真实历史上学习，再在自身生成结果上对齐状态与视图。" loading="lazy"></a><span class="image-caption">生成器在同一噪声水平下同时去噪所有玩家视图和一行共享实体令牌，并让视图与状态交互；下方展示把十步去噪压缩为一步的两阶段蒸馏，先在真实历史上学习，再在自身生成结果上对齐状态与视图。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17162v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17162">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17162">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.17162/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="flow-model-post-training-as-representation-distribution-matching" data-title-in-image="true">Flow Model Post-Training as Representation Distribution Matching</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.16508/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.16508/assets/overview.svg" alt="" loading="lazy" width="2600" height="1175"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-16508-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 图像生成与机器人控制</li><li><strong>介绍：</strong> 让生成模型按评分改进画面和动作。</li><li><strong>输入：</strong> 预训练流模型、条件（文本提示或机器人状态）、黑箱奖励分数，以及同一条件下的多条采样。</li><li><strong>输出：</strong> 更新后的流模型，能生成得分更高的图像、视频和动作。</li></ul>
+<p><strong>核心idea：</strong> 把同一条件下的一批结果按分数重新排权重，让好样本带差样本往好的方向改，不用奖励可求导。</p>
+<p><strong>本文核心动机：</strong> 现有工作各自加权或沿同一均值方向移动样本，忽视了样本之间的关系。</p>
+<p><strong>本文baseline范式：</strong> 现有后训练流程，如 DiffusionART 的组均值方向和 DiffusionNFT 的逐样本回归，作为主要对照起点。</p>
+<p><strong>本文核心范式：</strong> 先在同一条件或同一状态下采样一组样本，用奖励重加权构造目标分布，再在固定特征空间计算匹配方向，最后把方向回归成速度场更新。</p>
+<p><strong>本文核心工作：</strong> 提出FlowRDM，将流模型后训练转为特征空间的奖励加权分布匹配。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>无需奖励梯度的后训练框架</li><li>把分组扩展到同一状态的动作比较</li><li>给出表示与核的选用经验配方</li><li>在图像视频和机器人上统一验证</li></ul>
+<p><strong>图示说明：</strong> 用户输入被整理成条件与初始样本，已部署流模型据此采样出候选媒体或动作；候选输出经执行器或过滤器处理后交由环境执行，环境返回新状态和结果，作为下一轮条件继续循环，直到达到停止条件时整理最终输出。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.16508v1/method.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.16508v1/method.svg" alt="把同一组六个样本按奖励重新加权，圆面积表示概率质量，暖色和冷色区分高于与低于平均奖励；在固定特征中阴影表示 MMD witness、箭头表示其梯度；再把这些方向拉回样本空间得到位移，用来移动模型所拟合的速度目标。" loading="lazy"></a><span class="image-caption">把同一组六个样本按奖励重新加权，圆面积表示概率质量，暖色和冷色区分高于与低于平均奖励；在固定特征中阴影表示 MMD witness、箭头表示其梯度；再把这些方向拉回样本空间得到位移，用来移动模型所拟合的速度目标。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.16508v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.16508">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.16508">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.16508/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="object-anchor-scaling-instance-centric-generative-video-rendering" data-title-in-image="true">Object Anchor:Scaling Instance-Centric Generative Video Rendering</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.14777/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.14777/assets/overview.svg" alt="" loading="lazy" width="2600" height="1253"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-14777-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 生成式视频渲染</li><li><strong>介绍：</strong> 把粗糙的三维渲染画面变成真实感视频。</li><li><strong>输入：</strong> 实例级三维场景状态（物体网格、位姿、实例标识）、相机轨迹，以及可选的首帧图像和文本提示</li><li><strong>输出：</strong> 沿给定相机轨迹生成的照片级真实感视频，同一物体在跨视角、遮挡后和重访时保持外观一致</li></ul>
+<p><strong>核心idea：</strong> 给每个物体一个固定在场景里的坐标锚点，让不同视角和时段都能认出同一个物体。</p>
+<p><strong>本文核心动机：</strong> 几何条件只管物体位置，不同视角和时间里同一物体外观会变。</p>
+<p><strong>本文baseline范式：</strong> 既有做法把粗糙三维渲染的控制视频连同首帧、文本送进视频生成模型，靠标准位置编码合成画面。</p>
+<p><strong>本文核心范式：</strong> 以物体的固定世界锚点为共同参考，把物体身份和相机相对该锚点的投影编进位置编码，再通过并行的残差注意力接入冻结的视频生成模型。</p>
+<p><strong>本文核心工作：</strong> 做物体锚点位置编码，建室内场景数据集，在两种视频模型上验证。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>提出实例锚点位置编码</li><li>构建室内实例级数据集</li><li>提升物体一致与相机跟随</li></ul>
+<p><strong>图示说明：</strong> 按相机轨迹把三维场景渲染成控制视频并整理物体锚点与实例标识，交给视频生成模型合成候选视频，再检查相机跟随与重访一致性，合格则输出，否则把问题片段反馈重新生成。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.14777v1/hyperscene_framework_unlocked.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.14777v1/hyperscene_framework_unlocked.png" alt="原生注意力块与实例锚点注意力块并行，投影层用LoRA适配并冻结原权重；实例锚点块使用独立QKV投影和初始为零的门控调制，两个输出一起送入共享前馈层。" loading="lazy"></a><span class="image-caption">原生注意力块与实例锚点注意力块并行，投影层用LoRA适配并冻结原权重；实例锚点块使用独立QKV投影和初始为零的门控调制，两个输出一起送入共享前馈层。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.14777v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.14777">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.14777">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.14777/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="real-time-vlas-with-world-model-foresight" data-title-in-image="true">Real-Time VLAs with World Model Foresight</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.17132/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.17132/assets/overview.svg" alt="" loading="lazy" width="2600" height="1275"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-17132-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 机器人控制</li><li><strong>介绍：</strong> 让机器人实时完成语言指令的操作任务。</li><li><strong>输入：</strong> 语言指令、较早的RGB画面、机器人状态、已提交的动作前缀。</li><li><strong>输出：</strong> 执行时刻的画面预测和下一步动作块。</li></ul>
+<p><strong>核心idea：</strong> 用世界模型先猜出执行时的画面，再让指挥模型据此规划动作。</p>
+<p><strong>本文核心动机：</strong> 异步推理用旧画面规划，导致机器人看到的和执行的条件不一致。</p>
+<p><strong>本文baseline范式：</strong> 实时异步VLA：机器人执行旧动作时，用推理开始时的旧画面规划新动作块，未专门预测画面。</p>
+<p><strong>本文核心范式：</strong> 机器人执行已提交动作期间，世界模型先预测执行时刻画面，再由VLA据此规划下一动作块，并循环调度。</p>
+<p><strong>本文核心工作：</strong> 做了先预测执行时刻画面的实时VLA框架并加速到毫秒级。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>按执行时刻预测画面的调度</li><li>直接预测指定时域的世界模型</li><li>单卡时延降至31.3毫秒</li><li>在预测画面上适应策略</li></ul>
+<p><strong>图示说明：</strong> 输入语言指令、当前画面、机器人状态与已提交动作，调度器确定目标执行时刻，世界模型预测该时刻画面，VLA规划动作块，控制器执行并反馈新观测与状态。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.17132v1/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.17132v1/pipeline.svg" alt="在已提交动作执行期间，世界模型根据较早画面和已提交动作前缀预测执行时刻的画面，随后VLA据此规划下一动作块。" loading="lazy"></a><span class="image-caption">在已提交动作执行期间，世界模型根据较早画面和已提交动作前缀预测执行时刻的画面，随后VLA据此规划下一动作块。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.17132v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.17132">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.17132">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.17132/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="steer-s1-scaling-world-action-models-via-steerability-pretraining" data-title-in-image="true">Steer-S1: Scaling World-Action Models via Steerability Pretraining</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.15277/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.15277/assets/overview.svg" alt="" loading="lazy" width="2600" height="1081"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-15277-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 机器人操作</li><li><strong>介绍：</strong> 让机器人按外部引导完成精准操作。</li><li><strong>输入：</strong> 当前视觉观测、机器人状态、语言子任务，以及可选的目标框和二维末端轨迹</li><li><strong>输出：</strong> 连续机器人动作块，并同时预测未来视觉画面</li></ul>
+<p><strong>核心idea：</strong> 把“做什么”交给外部大模型说清，机器人自己决定怎么动手做精细动作。</p>
+<p><strong>本文核心动机：</strong> 直接让大模型控制动作慢且不准，机器人策略又难泛化到新任务。</p>
+<p><strong>本文baseline范式：</strong> 标准世界动作模型预训练直接学动作，或由外部大模型直接输出控制指令。</p>
+<p><strong>本文核心范式：</strong> 外部大模型给出子任务、目标框和粗轨迹并渲染到观测视图，机器人模型结合观测与自身状态联合预测动作和未来画面，执行后由大模型检查进度并更新引导。</p>
+<p><strong>本文核心工作：</strong> 作者构建带引导标注的大规模演示数据，预训练模型跟随引导并预测动作和未来画面。</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>可引导机器人操作模型</li><li>6,500小时可引导演示数据</li><li>预测未来画面的进度建模</li><li>两系统分工降低调用开销</li></ul>
+<p><strong>图示说明：</strong> 一张图展示引导进度建模：外部给出的目标框与粗轨迹先绘制到当前观测画面上，模型据此生成接下来的动作块和带剩余路径标注的未来画面，剩余路径随进度逐步缩短，框始终指向目标物体。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.15277v1/gpm2.png" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.15277v1/gpm2.png" alt="给定粗粒度的目标框和粗轨迹引导，模型在预测动作的同时预测未来帧；未来帧中框持续跟踪目标物体，密集路径只显示还没走完的那部分运动。" loading="lazy"></a><span class="image-caption">给定粗粒度的目标框和粗轨迹引导，模型在预测动作的同时预测未来帧；未来帧中框持续跟踪目标物体，密集路径只显示还没走完的那部分运动。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.15277v1">arXiv</a> · <a href="https://huggingface.co/papers/2612.15277">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.15277">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.15277/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details>
+<h4 id="worlds-at-anchor-consistent-multi-agent-world-generation-with-3d-anchors" data-title-in-image="true">Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors</h4>
+<p><span class="embedded-image"><a class="pswp-image" href="/daily-papers/papers/arxiv_2612.09618/assets/overview.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="/daily-papers/papers/arxiv_2612.09618/assets/overview.svg" alt="" loading="lazy" width="3000" height="1109"></a></span></p>
+<details class="markdown-collapse" id="detail-arxiv_2612-09618-----"><summary class="markdown-collapse-summary">Detail</summary><div class="markdown-collapse-body"><p><strong>任务介绍：</strong></p>
+<ul><li><strong>领域：</strong> 多视角视频生成</li><li><strong>介绍：</strong> 让多个相机各自生成一致的未来场景画面</li><li><strong>输入：</strong> 各智能体的初始/参考帧、相机轨迹与位姿、文本提示、共享历史</li><li><strong>输出：</strong> 各智能体沿自己轨迹生成的未来视频帧</li></ul>
+<p><strong>核心idea：</strong> 在不同视角之间放一些共用的三维路标，靠它对齐同一处的画面，让各视角看到的一致。</p>
+<p><strong>本文核心动机：</strong> 现有方法跨视角对应靠隐式推断，新露出的区域容易生成不一致。</p>
+<p><strong>本文baseline范式：</strong> 基线方法 Solaris、γ-World、MultiWorld 靠联合自注意力、跨帧注意力或共享记忆在多智能体间隐式交换信息，作为对照流程。</p>
+<p><strong>本文核心范式：</strong> 在所有智能体的视频 token 间放置共享三维锚点，锚点从各视角视频特征写入、在锚点间自注意力更新后再读回视频 token，并细化未观测锚点深度；带锚点注意力的扩散主干逐块联合生成各视角未来帧。</p>
+<p><strong>本文核心工作：</strong> 提出共享三维锚点注意力，并建双智能体数据集与评测基准</p>
+<p><strong>本文核心贡献：</strong></p>
+<ul><li>提出共享三维锚点注意力机制</li><li>锚点采样覆盖可见与未观测区域</li><li>沿射线细化锚点深度对齐表面</li><li>双智能体数据集与评测基准</li></ul>
+<p><strong>图示说明：</strong> 先编码参考帧并估计初始深度，据此在可见表面和未观测区域采样共享三维锚点；再联合生成当前块，生成时锚点在智能体间读写特征并细化未观测锚点深度；解码得到帧后更新共享历史、按视锥重叠选下一块参考帧，重复直到拼接输出各智能体视频。</p>
+<p><strong>图中连线：</strong> 虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。</p>
+<p><span class="embedded-image"><a class="pswp-image" href="https://arxiv.org/html/2612.09618v2/fig/overview.jpg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="https://arxiv.org/html/2612.09618v2/fig/overview.jpg" alt="模型从参考帧、相机轨迹和文本提示联合生成各智能体未来帧，每个生成块内使用三维锚点注意力；观测锚点固定在估计的可见表面，未观测锚点沿目标射线采样并向场景表面细化，锚点在智能体间写入、更新再读回特征。" loading="lazy"></a><span class="image-caption">模型从参考帧、相机轨迹和文本提示联合生成各智能体未来帧，每个生成块内使用三维锚点注意力；观测锚点固定在估计的可见表面，未观测锚点沿目标射线采样并向场景表面细化，锚点在智能体间写入、更新再读回特征。</span></span></p>
+<p><strong>来源：</strong> <a href="https://arxiv.org/abs/2612.09618v2">arXiv</a> · <a href="https://huggingface.co/papers/2612.09618">HF Paper</a> · <a href="https://www.alphaxiv.org/zh/overview/2612.09618">AlphaXiv</a></p>
+<p><a href="/daily-papers/papers/arxiv_2612.09618/index.html">完整精读</a></p><div class="markdown-collapse-footer"><button class="markdown-collapse-close" type="button">收起并返回标题</button></div></div></details></div></article></main>
+  </div>
+  <script>/*!
+  * PhotoSwipe 5.4.4 - https://photoswipe.com
+  * (c) 2024 Dmytro Semenov
+  */
+!function(t,i){"object"==typeof exports&&"undefined"!=typeof module?module.exports=i():"function"==typeof define&&define.amd?define(i):(t="undefined"!=typeof globalThis?globalThis:t||self).PhotoSwipe=i()}(this,(function(){"use strict";function t(t,i,s){const h=document.createElement(i);return t&&(h.className=t),s&&s.appendChild(h),h}function i(t,i){return t.x=i.x,t.y=i.y,void 0!==i.id&&(t.id=i.id),t}function s(t){t.x=Math.round(t.x),t.y=Math.round(t.y)}function h(t,i){const s=Math.abs(t.x-i.x),h=Math.abs(t.y-i.y);return Math.sqrt(s*s+h*h)}function e(t,i){return t.x===i.x&&t.y===i.y}function n(t,i,s){return Math.min(Math.max(t,i),s)}function o(t,i,s){let h=`translate3d(${t}px,${i||0}px,0)`;return void 0!==s&&(h+=` scale3d(${s},${s},1)`),h}function r(t,i,s,h){t.style.transform=o(i,s,h)}function a(t,i,s,h){t.style.transition=i?`${i} ${s}ms ${h||"cubic-bezier(.4,0,.22,1)"}`:"none"}function l(t,i,s){t.style.width="number"==typeof i?`${i}px`:i,t.style.height="number"==typeof s?`${s}px`:s}const c="idle",d="loading",u="loaded",p="error";function m(){return!(!navigator.vendor||!navigator.vendor.match(/apple/i))}let v=!1;try{window.addEventListener("test",null,Object.defineProperty({},"passive",{get:()=>{v=!0}}))}catch(t){}class f{constructor(){this.t=[]}add(t,i,s,h){this.i(t,i,s,h)}remove(t,i,s,h){this.i(t,i,s,h,!0)}removeAll(){this.t.forEach((t=>{this.i(t.target,t.type,t.listener,t.passive,!0,!0)})),this.t=[]}i(t,i,s,h,e,n){if(!t)return;const o=e?"removeEventListener":"addEventListener";i.split(" ").forEach((i=>{if(i){n||(e?this.t=this.t.filter((h=>h.type!==i||h.listener!==s||h.target!==t)):this.t.push({target:t,type:i,listener:s,passive:h}));const r=!!v&&{passive:h||!1};t[o](i,s,r)}}))}}function w(t,i){if(t.getViewportSizeFn){const s=t.getViewportSizeFn(t,i);if(s)return s}return{x:document.documentElement.clientWidth,y:window.innerHeight}}function g(t,i,s,h,e){let n=0;if(i.paddingFn)n=i.paddingFn(s,h,e)[t];else if(i.padding)n=i.padding[t];else{const s="padding"+t[0].toUpperCase()+t.slice(1);i[s]&&(n=i[s])}return Number(n)||0}function y(t,i,s,h){return{x:i.x-g("left",t,i,s,h)-g("right",t,i,s,h),y:i.y-g("top",t,i,s,h)-g("bottom",t,i,s,h)}}class _{constructor(t){this.slide=t,this.currZoomLevel=1,this.center={x:0,y:0},this.max={x:0,y:0},this.min={x:0,y:0}}update(t){this.currZoomLevel=t,this.slide.width?(this.o("x"),this.o("y"),this.slide.pswp.dispatch("calcBounds",{slide:this.slide})):this.reset()}o(t){const{pswp:i}=this.slide,s=this.slide["x"===t?"width":"height"]*this.currZoomLevel,h=g("x"===t?"left":"top",i.options,i.viewportSize,this.slide.data,this.slide.index),e=this.slide.panAreaSize[t];this.center[t]=Math.round((e-s)/2)+h,this.max[t]=s>e?Math.round(e-s)+h:this.center[t],this.min[t]=s>e?h:this.center[t]}reset(){this.center.x=0,this.center.y=0,this.max.x=0,this.max.y=0,this.min.x=0,this.min.y=0}correctPan(t,i){return n(i,this.max[t],this.min[t])}}class x{constructor(t,i,s,h){this.pswp=h,this.options=t,this.itemData=i,this.index=s,this.panAreaSize=null,this.elementSize=null,this.fit=1,this.fill=1,this.vFill=1,this.initial=1,this.secondary=1,this.max=1,this.min=1}update(t,i,s){const h={x:t,y:i};this.elementSize=h,this.panAreaSize=s;const e=s.x/h.x,n=s.y/h.y;this.fit=Math.min(1,e<n?e:n),this.fill=Math.min(1,e>n?e:n),this.vFill=Math.min(1,n),this.initial=this.l(),this.secondary=this.u(),this.max=Math.max(this.initial,this.secondary,this.p()),this.min=Math.min(this.fit,this.initial,this.secondary),this.pswp&&this.pswp.dispatch("zoomLevelsUpdate",{zoomLevels:this,slideData:this.itemData})}m(t){const i=t+"ZoomLevel",s=this.options[i];if(s)return"function"==typeof s?s(this):"fill"===s?this.fill:"fit"===s?this.fit:Number(s)}u(){let t=this.m("secondary");return t||(t=Math.min(1,3*this.fit),this.elementSize&&t*this.elementSize.x>4e3&&(t=4e3/this.elementSize.x),t)}l(){return this.m("initial")||this.fit}p(){return this.m("max")||Math.max(1,4*this.fit)}}class b{constructor(i,s,h){this.data=i,this.index=s,this.pswp=h,this.isActive=s===h.currIndex,this.currentResolution=0,this.panAreaSize={x:0,y:0},this.pan={x:0,y:0},this.isFirstSlide=this.isActive&&!h.opener.isOpen,this.zoomLevels=new x(h.options,i,s,h),this.pswp.dispatch("gettingData",{slide:this,data:this.data,index:s}),this.content=this.pswp.contentLoader.getContentBySlide(this),this.container=t("pswp__zoom-wrap","div"),this.holderElement=null,this.currZoomLevel=1,this.width=this.content.width,this.height=this.content.height,this.heavyAppended=!1,this.bounds=new _(this),this.prevDisplayedWidth=-1,this.prevDisplayedHeight=-1,this.pswp.dispatch("slideInit",{slide:this})}setIsActive(t){t&&!this.isActive?this.activate():!t&&this.isActive&&this.deactivate()}append(t){this.holderElement=t,this.container.style.transformOrigin="0 0",this.data&&(this.calculateSize(),this.load(),this.updateContentSize(),this.appendHeavy(),this.holderElement.appendChild(this.container),this.zoomAndPanToInitial(),this.pswp.dispatch("firstZoomPan",{slide:this}),this.applyCurrentZoomPan(),this.pswp.dispatch("afterSetContent",{slide:this}),this.isActive&&this.activate())}load(){this.content.load(!1),this.pswp.dispatch("slideLoad",{slide:this})}appendHeavy(){const{pswp:t}=this;!this.heavyAppended&&t.opener.isOpen&&!t.mainScroll.isShifted()&&(this.isActive,1)&&(this.pswp.dispatch("appendHeavy",{slide:this}).defaultPrevented||(this.heavyAppended=!0,this.content.append(),this.pswp.dispatch("appendHeavyContent",{slide:this})))}activate(){this.isActive=!0,this.appendHeavy(),this.content.activate(),this.pswp.dispatch("slideActivate",{slide:this})}deactivate(){this.isActive=!1,this.content.deactivate(),this.currZoomLevel!==this.zoomLevels.initial&&this.calculateSize(),this.currentResolution=0,this.zoomAndPanToInitial(),this.applyCurrentZoomPan(),this.updateContentSize(),this.pswp.dispatch("slideDeactivate",{slide:this})}destroy(){this.content.hasSlide=!1,this.content.remove(),this.container.remove(),this.pswp.dispatch("slideDestroy",{slide:this})}resize(){this.currZoomLevel!==this.zoomLevels.initial&&this.isActive?(this.calculateSize(),this.bounds.update(this.currZoomLevel),this.panTo(this.pan.x,this.pan.y)):(this.calculateSize(),this.currentResolution=0,this.zoomAndPanToInitial(),this.applyCurrentZoomPan(),this.updateContentSize())}updateContentSize(t){const i=this.currentResolution||this.zoomLevels.initial;if(!i)return;const s=Math.round(this.width*i)||this.pswp.viewportSize.x,h=Math.round(this.height*i)||this.pswp.viewportSize.y;(this.sizeChanged(s,h)||t)&&this.content.setDisplayedSize(s,h)}sizeChanged(t,i){return(t!==this.prevDisplayedWidth||i!==this.prevDisplayedHeight)&&(this.prevDisplayedWidth=t,this.prevDisplayedHeight=i,!0)}getPlaceholderElement(){var t;return null===(t=this.content.placeholder)||void 0===t?void 0:t.element}zoomTo(t,i,h,e){const{pswp:o}=this;if(!this.isZoomable()||o.mainScroll.isShifted())return;o.dispatch("beforeZoomTo",{destZoomLevel:t,centerPoint:i,transitionDuration:h}),o.animations.stopAllPan();const r=this.currZoomLevel;e||(t=n(t,this.zoomLevels.min,this.zoomLevels.max)),this.setZoomLevel(t),this.pan.x=this.calculateZoomToPanOffset("x",i,r),this.pan.y=this.calculateZoomToPanOffset("y",i,r),s(this.pan);const a=()=>{this.v(t),this.applyCurrentZoomPan()};h?o.animations.startTransition({isPan:!0,name:"zoomTo",target:this.container,transform:this.getCurrentTransform(),onComplete:a,duration:h,easing:o.options.easing}):a()}toggleZoom(t){this.zoomTo(this.currZoomLevel===this.zoomLevels.initial?this.zoomLevels.secondary:this.zoomLevels.initial,t,this.pswp.options.zoomAnimationDuration)}setZoomLevel(t){this.currZoomLevel=t,this.bounds.update(this.currZoomLevel)}calculateZoomToPanOffset(t,i,s){if(0===this.bounds.max[t]-this.bounds.min[t])return this.bounds.center[t];i||(i=this.pswp.getViewportCenterPoint()),s||(s=this.zoomLevels.initial);const h=this.currZoomLevel/s;return this.bounds.correctPan(t,(this.pan[t]-i[t])*h+i[t])}panTo(t,i){this.pan.x=this.bounds.correctPan("x",t),this.pan.y=this.bounds.correctPan("y",i),this.applyCurrentZoomPan()}isPannable(){return Boolean(this.width)&&this.currZoomLevel>this.zoomLevels.fit}isZoomable(){return Boolean(this.width)&&this.content.isZoomable()}applyCurrentZoomPan(){this.g(this.pan.x,this.pan.y,this.currZoomLevel),this===this.pswp.currSlide&&this.pswp.dispatch("zoomPanUpdate",{slide:this})}zoomAndPanToInitial(){this.currZoomLevel=this.zoomLevels.initial,this.bounds.update(this.currZoomLevel),i(this.pan,this.bounds.center),this.pswp.dispatch("initialZoomPan",{slide:this})}g(t,i,s){s/=this.currentResolution||this.zoomLevels.initial,r(this.container,t,i,s)}calculateSize(){const{pswp:t}=this;i(this.panAreaSize,y(t.options,t.viewportSize,this.data,this.index)),this.zoomLevels.update(this.width,this.height,this.panAreaSize),t.dispatch("calcSlideSize",{slide:this})}getCurrentTransform(){const t=this.currZoomLevel/(this.currentResolution||this.zoomLevels.initial);return o(this.pan.x,this.pan.y,t)}v(t){t!==this.currentResolution&&(this.currentResolution=t,this.updateContentSize(),this.pswp.dispatch("resolutionChanged"))}}class S{constructor(t){this.gestures=t,this.pswp=t.pswp,this.startPan={x:0,y:0}}start(){this.pswp.currSlide&&i(this.startPan,this.pswp.currSlide.pan),this.pswp.animations.stopAll()}change(){const{p1:t,prevP1:i,dragAxis:h}=this.gestures,{currSlide:e}=this.pswp;if("y"===h&&this.pswp.options.closeOnVerticalDrag&&e&&e.currZoomLevel<=e.zoomLevels.fit&&!this.gestures.isMultitouch){const s=e.pan.y+(t.y-i.y);if(!this.pswp.dispatch("verticalDrag",{panY:s}).defaultPrevented){this._("y",s,.6);const t=1-Math.abs(this.S(e.pan.y));this.pswp.applyBgOpacity(t),e.applyCurrentZoomPan()}}else{this.M("x")||(this.M("y"),e&&(s(e.pan),e.applyCurrentZoomPan()))}}end(){const{velocity:t}=this.gestures,{mainScroll:i,currSlide:s}=this.pswp;let h=0;if(this.pswp.animations.stopAll(),i.isShifted()){const s=(i.x-i.getCurrSlideX())/this.pswp.viewportSize.x;t.x<-.5&&s<0||t.x<.1&&s<-.5?(h=1,t.x=Math.min(t.x,0)):(t.x>.5&&s>0||t.x>-.1&&s>.5)&&(h=-1,t.x=Math.max(t.x,0)),i.moveIndexBy(h,!0,t.x)}s&&s.currZoomLevel>s.zoomLevels.max||this.gestures.isMultitouch?this.gestures.zoomLevels.correctZoomPan(!0):(this.P("x"),this.P("y"))}P(t){const{velocity:i}=this.gestures,{currSlide:s}=this.pswp;if(!s)return;const{pan:h,bounds:e}=s,o=h[t],r=this.pswp.bgOpacity<1&&"y"===t,a=o+function(t,i){return t*i/(1-i)}(i[t],.995);if(r){const t=this.S(o),i=this.S(a);if(t<0&&i<-.4||t>0&&i>.4)return void this.pswp.close()}const l=e.correctPan(t,a);if(o===l)return;const c=l===a?1:.82,d=this.pswp.bgOpacity,u=l-o;this.pswp.animations.startSpring({name:"panGesture"+t,isPan:!0,start:o,end:l,velocity:i[t],dampingRatio:c,onUpdate:i=>{if(r&&this.pswp.bgOpacity<1){const t=1-(l-i)/u;this.pswp.applyBgOpacity(n(d+(1-d)*t,0,1))}h[t]=Math.floor(i),s.applyCurrentZoomPan()}})}M(t){const{p1:i,dragAxis:s,prevP1:h,isMultitouch:e}=this.gestures,{currSlide:n,mainScroll:o}=this.pswp,r=i[t]-h[t],a=o.x+r;if(!r||!n)return!1;if("x"===t&&!n.isPannable()&&!e)return o.moveTo(a,!0),!0;const{bounds:l}=n,c=n.pan[t]+r;if(this.pswp.options.allowPanToNext&&"x"===s&&"x"===t&&!e){const i=o.getCurrSlideX(),s=o.x-i,h=r>0,e=!h;if(c>l.min[t]&&h){if(l.min[t]<=this.startPan[t])return o.moveTo(a,!0),!0;this._(t,c)}else if(c<l.max[t]&&e){if(this.startPan[t]<=l.max[t])return o.moveTo(a,!0),!0;this._(t,c)}else if(0!==s){if(s>0)return o.moveTo(Math.max(a,i),!0),!0;if(s<0)return o.moveTo(Math.min(a,i),!0),!0}else this._(t,c)}else"y"===t&&(o.isShifted()||l.min.y===l.max.y)||this._(t,c);return!1}S(t){var i,s;return(t-(null!==(i=null===(s=this.pswp.currSlide)||void 0===s?void 0:s.bounds.center.y)&&void 0!==i?i:0))/(this.pswp.viewportSize.y/3)}_(t,i,s){const{currSlide:h}=this.pswp;if(!h)return;const{pan:e,bounds:n}=h;if(n.correctPan(t,i)!==i||s){const h=Math.round(i-e[t]);e[t]+=h*(s||.35)}else e[t]=i}}function z(t,i,s){return t.x=(i.x+s.x)/2,t.y=(i.y+s.y)/2,t}class M{constructor(t){this.gestures=t,this.C={x:0,y:0},this.T={x:0,y:0},this.A={x:0,y:0},this.D=!1,this.I=1}start(){const{currSlide:t}=this.gestures.pswp;t&&(this.I=t.currZoomLevel,i(this.C,t.pan)),this.gestures.pswp.animations.stopAllPan(),this.D=!1}change(){const{p1:t,startP1:i,p2:s,startP2:e,pswp:n}=this.gestures,{currSlide:o}=n;if(!o)return;const r=o.zoomLevels.min,a=o.zoomLevels.max;if(!o.isZoomable()||n.mainScroll.isShifted())return;z(this.T,i,e),z(this.A,t,s);let l=1/h(i,e)*h(t,s)*this.I;if(l>o.zoomLevels.initial+o.zoomLevels.initial/15&&(this.D=!0),l<r)if(n.options.pinchToClose&&!this.D&&this.I<=o.zoomLevels.initial){const t=1-(r-l)/(r/1.2);n.dispatch("pinchClose",{bgOpacity:t}).defaultPrevented||n.applyBgOpacity(t)}else l=r-.15*(r-l);else l>a&&(l=a+.05*(l-a));o.pan.x=this.L("x",l),o.pan.y=this.L("y",l),o.setZoomLevel(l),o.applyCurrentZoomPan()}end(){const{pswp:t}=this.gestures,{currSlide:i}=t;(!i||i.currZoomLevel<i.zoomLevels.initial)&&!this.D&&t.options.pinchToClose?t.close():this.correctZoomPan()}L(t,i){const s=i/this.I;return this.A[t]-(this.T[t]-this.C[t])*s}correctZoomPan(t){const{pswp:s}=this.gestures,{currSlide:h}=s;if(null==h||!h.isZoomable())return;0===this.A.x&&(t=!0);const o=h.currZoomLevel;let r,a=!0;o<h.zoomLevels.initial?r=h.zoomLevels.initial:o>h.zoomLevels.max?r=h.zoomLevels.max:(a=!1,r=o);const l=s.bgOpacity,c=s.bgOpacity<1,d=i({x:0,y:0},h.pan);let u=i({x:0,y:0},d);t&&(this.A.x=0,this.A.y=0,this.T.x=0,this.T.y=0,this.I=o,i(this.C,d)),a&&(u={x:this.L("x",r),y:this.L("y",r)}),h.setZoomLevel(r),u={x:h.bounds.correctPan("x",u.x),y:h.bounds.correctPan("y",u.y)},h.setZoomLevel(o);const p=!e(u,d);if(!p&&!a&&!c)return h.v(r),void h.applyCurrentZoomPan();s.animations.stopAllPan(),s.animations.startSpring({isPan:!0,start:0,end:1e3,velocity:0,dampingRatio:1,naturalFrequency:40,onUpdate:t=>{if(t/=1e3,p||a){if(p&&(h.pan.x=d.x+(u.x-d.x)*t,h.pan.y=d.y+(u.y-d.y)*t),a){const i=o+(r-o)*t;h.setZoomLevel(i)}h.applyCurrentZoomPan()}c&&s.bgOpacity<1&&s.applyBgOpacity(n(l+(1-l)*t,0,1))},onComplete:()=>{h.v(r),h.applyCurrentZoomPan()}})}}function P(t){return!!t.target.closest(".pswp__container")}class C{constructor(t){this.gestures=t}click(t,i){const s=i.target.classList,h=s.contains("pswp__img"),e=s.contains("pswp__item")||s.contains("pswp__zoom-wrap");h?this.k("imageClick",t,i):e&&this.k("bgClick",t,i)}tap(t,i){P(i)&&this.k("tap",t,i)}doubleTap(t,i){P(i)&&this.k("doubleTap",t,i)}k(t,i,s){var h;const{pswp:e}=this.gestures,{currSlide:n}=e,o=t+"Action",r=e.options[o];if(!e.dispatch(o,{point:i,originalEvent:s}).defaultPrevented)if("function"!=typeof r)switch(r){case"close":case"next":e[r]();break;case"zoom":null==n||n.toggleZoom(i);break;case"zoom-or-close":null!=n&&n.isZoomable()&&n.zoomLevels.secondary!==n.zoomLevels.initial?n.toggleZoom(i):e.options.clickToCloseNonZoomable&&e.close();break;case"toggle-controls":null===(h=this.gestures.pswp.element)||void 0===h||h.classList.toggle("pswp--ui-visible")}else r.call(e,i,s)}}class T{constructor(t){this.pswp=t,this.dragAxis=null,this.p1={x:0,y:0},this.p2={x:0,y:0},this.prevP1={x:0,y:0},this.prevP2={x:0,y:0},this.startP1={x:0,y:0},this.startP2={x:0,y:0},this.velocity={x:0,y:0},this.Z={x:0,y:0},this.B={x:0,y:0},this.F=0,this.O=[],this.R="ontouchstart"in window,this.N=!!window.PointerEvent,this.supportsTouch=this.R||this.N&&navigator.maxTouchPoints>1,this.F=0,this.U=0,this.V=!1,this.isMultitouch=!1,this.isDragging=!1,this.isZooming=!1,this.raf=null,this.G=null,this.supportsTouch||(t.options.allowPanToNext=!1),this.drag=new S(this),this.zoomLevels=new M(this),this.tapHandler=new C(this),t.on("bindEvents",(()=>{t.events.add(t.scrollWrap,"click",this.$.bind(this)),this.N?this.q("pointer","down","up","cancel"):this.R?(this.q("touch","start","end","cancel"),t.scrollWrap&&(t.scrollWrap.ontouchmove=()=>{},t.scrollWrap.ontouchend=()=>{})):this.q("mouse","down","up")}))}q(t,i,s,h){const{pswp:e}=this,{events:n}=e,o=h?t+h:"";n.add(e.scrollWrap,t+i,this.onPointerDown.bind(this)),n.add(window,t+"move",this.onPointerMove.bind(this)),n.add(window,t+s,this.onPointerUp.bind(this)),o&&n.add(e.scrollWrap,o,this.onPointerUp.bind(this))}onPointerDown(t){const s="mousedown"===t.type||"mouse"===t.pointerType;if(s&&t.button>0)return;const{pswp:h}=this;h.opener.isOpen?h.dispatch("pointerDown",{originalEvent:t}).defaultPrevented||(s&&(h.mouseDetected(),this.H(t,"down")),h.animations.stopAll(),this.K(t,"down"),1===this.F&&(this.dragAxis=null,i(this.startP1,this.p1)),this.F>1?(this.W(),this.isMultitouch=!0):this.isMultitouch=!1):t.preventDefault()}onPointerMove(t){this.H(t,"move"),this.F&&(this.K(t,"move"),this.pswp.dispatch("pointerMove",{originalEvent:t}).defaultPrevented||(1!==this.F||this.isDragging?this.F>1&&!this.isZooming&&(this.j(),this.isZooming=!0,this.X(),this.zoomLevels.start(),this.Y(),this.J()):(this.dragAxis||this.tt(),this.dragAxis&&!this.isDragging&&(this.isZooming&&(this.isZooming=!1,this.zoomLevels.end()),this.isDragging=!0,this.W(),this.X(),this.U=Date.now(),this.V=!1,i(this.B,this.p1),this.velocity.x=0,this.velocity.y=0,this.drag.start(),this.Y(),this.J()))))}j(){this.isDragging&&(this.isDragging=!1,this.V||this.it(!0),this.drag.end(),this.dragAxis=null)}onPointerUp(t){this.F&&(this.K(t,"up"),this.pswp.dispatch("pointerUp",{originalEvent:t}).defaultPrevented||(0===this.F&&(this.Y(),this.isDragging?this.j():this.isZooming||this.isMultitouch||this.st(t)),this.F<2&&this.isZooming&&(this.isZooming=!1,this.zoomLevels.end(),1===this.F&&(this.dragAxis=null,this.X()))))}J(){(this.isDragging||this.isZooming)&&(this.it(),this.isDragging?e(this.p1,this.prevP1)||this.drag.change():e(this.p1,this.prevP1)&&e(this.p2,this.prevP2)||this.zoomLevels.change(),this.ht(),this.raf=requestAnimationFrame(this.J.bind(this)))}it(t){const s=Date.now(),h=s-this.U;h<50&&!t||(this.velocity.x=this.et("x",h),this.velocity.y=this.et("y",h),this.U=s,i(this.B,this.p1),this.V=!0)}st(t){const{mainScroll:s}=this.pswp;if(s.isShifted())return void s.moveIndexBy(0,!0);if(t.type.indexOf("cancel")>0)return;if("mouseup"===t.type||"mouse"===t.pointerType)return void this.tapHandler.click(this.startP1,t);const e=this.pswp.options.doubleTapAction?300:0;this.G?(this.W(),h(this.Z,this.startP1)<25&&this.tapHandler.doubleTap(this.startP1,t)):(i(this.Z,this.startP1),this.G=setTimeout((()=>{this.tapHandler.tap(this.startP1,t),this.W()}),e))}W(){this.G&&(clearTimeout(this.G),this.G=null)}et(t,i){const s=this.p1[t]-this.B[t];return Math.abs(s)>1&&i>5?s/i:0}Y(){this.raf&&(cancelAnimationFrame(this.raf),this.raf=null)}H(t,i){this.pswp.applyFilters("preventPointerEvent",!0,t,i)&&t.preventDefault()}K(t,s){if(this.N){const h=t,e=this.O.findIndex((t=>t.id===h.pointerId));"up"===s&&e>-1?this.O.splice(e,1):"down"===s&&-1===e?this.O.push(this.nt(h,{x:0,y:0})):e>-1&&this.nt(h,this.O[e]),this.F=this.O.length,this.F>0&&i(this.p1,this.O[0]),this.F>1&&i(this.p2,this.O[1])}else{const i=t;this.F=0,i.type.indexOf("touch")>-1?i.touches&&i.touches.length>0&&(this.nt(i.touches[0],this.p1),this.F++,i.touches.length>1&&(this.nt(i.touches[1],this.p2),this.F++)):(this.nt(t,this.p1),"up"===s?this.F=0:this.F++)}}ht(){i(this.prevP1,this.p1),i(this.prevP2,this.p2)}X(){i(this.startP1,this.p1),i(this.startP2,this.p2),this.ht()}tt(){if(this.pswp.mainScroll.isShifted())this.dragAxis="x";else{const t=Math.abs(this.p1.x-this.startP1.x)-Math.abs(this.p1.y-this.startP1.y);if(0!==t){const i=t>0?"x":"y";Math.abs(this.p1[i]-this.startP1[i])>=10&&(this.dragAxis=i)}}}nt(t,i){return i.x=t.pageX-this.pswp.offset.x,i.y=t.pageY-this.pswp.offset.y,"pointerId"in t?i.id=t.pointerId:void 0!==t.identifier&&(i.id=t.identifier),i}$(t){this.pswp.mainScroll.isShifted()&&(t.preventDefault(),t.stopPropagation())}}class A{constructor(t){this.pswp=t,this.x=0,this.slideWidth=0,this.ot=0,this.rt=0,this.lt=-1,this.itemHolders=[]}resize(t){const{pswp:i}=this,s=Math.round(i.viewportSize.x+i.viewportSize.x*i.options.spacing),h=s!==this.slideWidth;h&&(this.slideWidth=s,this.moveTo(this.getCurrSlideX())),this.itemHolders.forEach(((i,s)=>{h&&r(i.el,(s+this.lt)*this.slideWidth),t&&i.slide&&i.slide.resize()}))}resetPosition(){this.ot=0,this.rt=0,this.slideWidth=0,this.lt=-1}appendHolders(){this.itemHolders=[];for(let i=0;i<3;i++){const s=t("pswp__item","div",this.pswp.container);s.setAttribute("role","group"),s.setAttribute("aria-roledescription","slide"),s.setAttribute("aria-hidden","true"),s.style.display=1===i?"block":"none",this.itemHolders.push({el:s})}}canBeSwiped(){return this.pswp.getNumItems()>1}moveIndexBy(t,i,s){const{pswp:h}=this;let e=h.potentialIndex+t;const n=h.getNumItems();if(h.canLoop()){e=h.getLoopedIndex(e);const i=(t+n)%n;t=i<=n/2?i:i-n}else e<0?e=0:e>=n&&(e=n-1),t=e-h.potentialIndex;h.potentialIndex=e,this.ot-=t,h.animations.stopMainScroll();const o=this.getCurrSlideX();if(i){h.animations.startSpring({isMainScroll:!0,start:this.x,end:o,velocity:s||0,naturalFrequency:30,dampingRatio:1,onUpdate:t=>{this.moveTo(t)},onComplete:()=>{this.updateCurrItem(),h.appendHeavy()}});let t=h.potentialIndex-h.currIndex;if(h.canLoop()){const i=(t+n)%n;t=i<=n/2?i:i-n}Math.abs(t)>1&&this.updateCurrItem()}else this.moveTo(o),this.updateCurrItem();return Boolean(t)}getCurrSlideX(){return this.slideWidth*this.ot}isShifted(){return this.x!==this.getCurrSlideX()}updateCurrItem(){var t;const{pswp:i}=this,s=this.rt-this.ot;if(!s)return;this.rt=this.ot,i.currIndex=i.potentialIndex;let h,e=Math.abs(s);e>=3&&(this.lt+=s+(s>0?-3:3),e=3,this.itemHolders.forEach((t=>{var i;null===(i=t.slide)||void 0===i||i.destroy(),t.slide=void 0})));for(let t=0;t<e;t++)s>0?(h=this.itemHolders.shift(),h&&(this.itemHolders[2]=h,this.lt++,r(h.el,(this.lt+2)*this.slideWidth),i.setContent(h,i.currIndex-e+t+2))):(h=this.itemHolders.pop(),h&&(this.itemHolders.unshift(h),this.lt--,r(h.el,this.lt*this.slideWidth),i.setContent(h,i.currIndex+e-t-2)));Math.abs(this.lt)>50&&!this.isShifted()&&(this.resetPosition(),this.resize()),i.animations.stopAllPan(),this.itemHolders.forEach(((t,i)=>{t.slide&&t.slide.setIsActive(1===i)})),i.currSlide=null===(t=this.itemHolders[1])||void 0===t?void 0:t.slide,i.contentLoader.updateLazy(s),i.currSlide&&i.currSlide.applyCurrentZoomPan(),i.dispatch("change")}moveTo(t,i){if(!this.pswp.canLoop()&&i){let i=(this.slideWidth*this.ot-t)/this.slideWidth;i+=this.pswp.currIndex;const s=Math.round(t-this.x);(i<0&&s>0||i>=this.pswp.getNumItems()-1&&s<0)&&(t=this.x+.35*s)}this.x=t,this.pswp.container&&r(this.pswp.container,t),this.pswp.dispatch("moveMainScroll",{x:t,dragging:null!=i&&i})}}const D={Escape:27,z:90,ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40,Tab:9},I=(t,i)=>i?t:D[t];class E{constructor(t){this.pswp=t,this.ct=!1,t.on("bindEvents",(()=>{t.options.trapFocus&&(t.options.initialPointerPos||this.dt(),t.events.add(document,"focusin",this.ut.bind(this))),t.events.add(document,"keydown",this.vt.bind(this))}));const i=document.activeElement;t.on("destroy",(()=>{t.options.returnFocus&&i&&this.ct&&i.focus()}))}dt(){!this.ct&&this.pswp.element&&(this.pswp.element.focus(),this.ct=!0)}vt(t){const{pswp:i}=this;if(i.dispatch("keydown",{originalEvent:t}).defaultPrevented)return;if(function(t){return"button"in t&&1===t.button||t.ctrlKey||t.metaKey||t.altKey||t.shiftKey}(t))return;let s,h,e=!1;const n="key"in t;switch(n?t.key:t.keyCode){case I("Escape",n):i.options.escKey&&(s="close");break;case I("z",n):s="toggleZoom";break;case I("ArrowLeft",n):h="x";break;case I("ArrowUp",n):h="y";break;case I("ArrowRight",n):h="x",e=!0;break;case I("ArrowDown",n):e=!0,h="y";break;case I("Tab",n):this.dt()}if(h){t.preventDefault();const{currSlide:n}=i;i.options.arrowKeys&&"x"===h&&i.getNumItems()>1?s=e?"next":"prev":n&&n.currZoomLevel>n.zoomLevels.fit&&(n.pan[h]+=e?-80:80,n.panTo(n.pan.x,n.pan.y))}s&&(t.preventDefault(),i[s]())}ut(t){const{template:i}=this.pswp;i&&document!==t.target&&i!==t.target&&!i.contains(t.target)&&i.focus()}}const L="cubic-bezier(.4,0,.22,1)";class k{constructor(t){var i;this.props=t;const{target:s,onComplete:h,transform:e,onFinish:n=(()=>{}),duration:o=333,easing:r=L}=t;this.onFinish=n;const l=e?"transform":"opacity",c=null!==(i=t[l])&&void 0!==i?i:"";this.ft=s,this.wt=h,this.gt=!1,this.yt=this.yt.bind(this),this._t=setTimeout((()=>{a(s,l,o,r),this._t=setTimeout((()=>{s.addEventListener("transitionend",this.yt,!1),s.addEventListener("transitioncancel",this.yt,!1),this._t=setTimeout((()=>{this.xt()}),o+500),s.style[l]=c}),30)}),0)}yt(t){t.target===this.ft&&this.xt()}xt(){this.gt||(this.gt=!0,this.onFinish(),this.wt&&this.wt())}destroy(){this._t&&clearTimeout(this._t),a(this.ft),this.ft.removeEventListener("transitionend",this.yt,!1),this.ft.removeEventListener("transitioncancel",this.yt,!1),this.gt||this.xt()}}class Z{constructor(t,i,s){this.velocity=1e3*t,this.bt=i||.75,this.St=s||12,this.zt=this.St,this.bt<1&&(this.zt*=Math.sqrt(1-this.bt*this.bt))}easeFrame(t,i){let s,h=0;i/=1e3;const e=Math.E**(-this.bt*this.St*i);if(1===this.bt)s=this.velocity+this.St*t,h=(t+s*i)*e,this.velocity=h*-this.St+s*e;else if(this.bt<1){s=1/this.zt*(this.bt*this.St*t+this.velocity);const n=Math.cos(this.zt*i),o=Math.sin(this.zt*i);h=e*(t*n+s*o),this.velocity=h*-this.St*this.bt+e*(-this.zt*t*o+this.zt*s*n)}return h}}class B{constructor(t){this.props=t,this.Mt=0;const{start:i,end:s,velocity:h,onUpdate:e,onComplete:n,onFinish:o=(()=>{}),dampingRatio:r,naturalFrequency:a}=t;this.onFinish=o;const l=new Z(h,r,a);let c=Date.now(),d=i-s;const u=()=>{this.Mt&&(d=l.easeFrame(d,Date.now()-c),Math.abs(d)<1&&Math.abs(l.velocity)<50?(e(s),n&&n(),this.onFinish()):(c=Date.now(),e(d+s),this.Mt=requestAnimationFrame(u)))};this.Mt=requestAnimationFrame(u)}destroy(){this.Mt>=0&&cancelAnimationFrame(this.Mt),this.Mt=0}}class F{constructor(){this.activeAnimations=[]}startSpring(t){this.Pt(t,!0)}startTransition(t){this.Pt(t)}Pt(t,i){const s=i?new B(t):new k(t);return this.activeAnimations.push(s),s.onFinish=()=>this.stop(s),s}stop(t){t.destroy();const i=this.activeAnimations.indexOf(t);i>-1&&this.activeAnimations.splice(i,1)}stopAll(){this.activeAnimations.forEach((t=>{t.destroy()})),this.activeAnimations=[]}stopAllPan(){this.activeAnimations=this.activeAnimations.filter((t=>!t.props.isPan||(t.destroy(),!1)))}stopMainScroll(){this.activeAnimations=this.activeAnimations.filter((t=>!t.props.isMainScroll||(t.destroy(),!1)))}isPanRunning(){return this.activeAnimations.some((t=>t.props.isPan))}}class O{constructor(t){this.pswp=t,t.events.add(t.element,"wheel",this.Ct.bind(this))}Ct(t){t.preventDefault();const{currSlide:i}=this.pswp;let{deltaX:s,deltaY:h}=t;if(i&&!this.pswp.dispatch("wheel",{originalEvent:t}).defaultPrevented)if(t.ctrlKey||this.pswp.options.wheelToZoom){if(i.isZoomable()){let s=-h;1===t.deltaMode?s*=.05:s*=t.deltaMode?1:.002,s=2**s;const e=i.currZoomLevel*s;i.zoomTo(e,{x:t.clientX,y:t.clientY})}}else i.isPannable()&&(1===t.deltaMode&&(s*=18,h*=18),i.panTo(i.pan.x-s,i.pan.y-h))}}class R{constructor(i,s){var h;const e=s.name||s.className;let n=s.html;if(!1===i.options[e])return;"string"==typeof i.options[e+"SVG"]&&(n=i.options[e+"SVG"]),i.dispatch("uiElementCreate",{data:s});let o="";s.isButton?(o+="pswp__button ",o+=s.className||`pswp__button--${s.name}`):o+=s.className||`pswp__${s.name}`;let r=s.isButton?s.tagName||"button":s.tagName||"div";r=r.toLowerCase();const a=t(o,r);if(s.isButton){"button"===r&&(a.type="button");let{title:t}=s;const{ariaLabel:h}=s;"string"==typeof i.options[e+"Title"]&&(t=i.options[e+"Title"]),t&&(a.title=t);const n=h||t;n&&a.setAttribute("aria-label",n)}a.innerHTML=function(t){if("string"==typeof t)return t;if(!t||!t.isCustomSVG)return"";const i=t;let s='<svg aria-hidden="true" class="pswp__icn" viewBox="0 0 %d %d" width="%d" height="%d">';return s=s.split("%d").join(i.size||32),i.outlineID&&(s+='<use class="pswp__icn-shadow" xlink:href="#'+i.outlineID+'"/>'),s+=i.inner,s+="</svg>",s}(n),s.onInit&&s.onInit(a,i),s.onClick&&(a.onclick=t=>{"string"==typeof s.onClick?i[s.onClick]():"function"==typeof s.onClick&&s.onClick(t,a,i)});const l=s.appendTo||"bar";let c=i.element;"bar"===l?(i.topBar||(i.topBar=t("pswp__top-bar pswp__hide-on-close","div",i.scrollWrap)),c=i.topBar):(a.classList.add("pswp__hide-on-close"),"wrapper"===l&&(c=i.scrollWrap)),null===(h=c)||void 0===h||h.appendChild(i.applyFilters("uiElement",a,s))}}function N(t,i,s){t.classList.add("pswp__button--arrow"),t.setAttribute("aria-controls","pswp__items"),i.on("change",(()=>{i.options.loop||(t.disabled=s?!(i.currIndex<i.getNumItems()-1):!(i.currIndex>0))}))}const U={name:"arrowPrev",className:"pswp__button--arrow--prev",title:"Previous",order:10,isButton:!0,appendTo:"wrapper",html:{isCustomSVG:!0,size:60,inner:'<path d="M29 43l-3 3-16-16 16-16 3 3-13 13 13 13z" id="pswp__icn-arrow"/>',outlineID:"pswp__icn-arrow"},onClick:"prev",onInit:N},V={name:"arrowNext",className:"pswp__button--arrow--next",title:"Next",order:11,isButton:!0,appendTo:"wrapper",html:{isCustomSVG:!0,size:60,inner:'<use xlink:href="#pswp__icn-arrow"/>',outlineID:"pswp__icn-arrow"},onClick:"next",onInit:(t,i)=>{N(t,i,!0)}},G={name:"close",title:"Close",order:20,isButton:!0,html:{isCustomSVG:!0,inner:'<path d="M24 10l-2-2-6 6-6-6-2 2 6 6-6 6 2 2 6-6 6 6 2-2-6-6z" id="pswp__icn-close"/>',outlineID:"pswp__icn-close"},onClick:"close"},$={name:"zoom",title:"Zoom",order:10,isButton:!0,html:{isCustomSVG:!0,inner:'<path d="M17.426 19.926a6 6 0 1 1 1.5-1.5L23 22.5 21.5 24l-4.074-4.074z" id="pswp__icn-zoom"/><path fill="currentColor" class="pswp__zoom-icn-bar-h" d="M11 16v-2h6v2z"/><path fill="currentColor" class="pswp__zoom-icn-bar-v" d="M13 12h2v6h-2z"/>',outlineID:"pswp__icn-zoom"},onClick:"toggleZoom"},q={name:"preloader",appendTo:"bar",order:7,html:{isCustomSVG:!0,inner:'<path fill-rule="evenodd" clip-rule="evenodd" d="M21.2 16a5.2 5.2 0 1 1-5.2-5.2V8a8 8 0 1 0 8 8h-2.8Z" id="pswp__icn-loading"/>',outlineID:"pswp__icn-loading"},onInit:(t,i)=>{let s,h=null;const e=i=>{var h,e;s!==i&&(s=i,h="active",e=i,t.classList.toggle("pswp__preloader--"+h,e))},n=()=>{var t;if(null===(t=i.currSlide)||void 0===t||!t.content.isLoading())return e(!1),void(h&&(clearTimeout(h),h=null));h||(h=setTimeout((()=>{var t;e(Boolean(null===(t=i.currSlide)||void 0===t?void 0:t.content.isLoading())),h=null}),i.options.preloaderDelay))};i.on("change",n),i.on("loadComplete",(t=>{i.currSlide===t.slide&&n()})),i.ui&&(i.ui.updatePreloaderVisibility=n)}},H={name:"counter",order:5,onInit:(t,i)=>{i.on("change",(()=>{t.innerText=i.currIndex+1+i.options.indexIndicatorSep+i.getNumItems()}))}};function K(t,i){t.classList.toggle("pswp--zoomed-in",i)}class W{constructor(t){this.pswp=t,this.isRegistered=!1,this.uiElementsData=[],this.items=[],this.updatePreloaderVisibility=()=>{},this.Tt=void 0}init(){const{pswp:t}=this;this.isRegistered=!1,this.uiElementsData=[G,U,V,$,q,H],t.dispatch("uiRegister"),this.uiElementsData.sort(((t,i)=>(t.order||0)-(i.order||0))),this.items=[],this.isRegistered=!0,this.uiElementsData.forEach((t=>{this.registerElement(t)})),t.on("change",(()=>{var i;null===(i=t.element)||void 0===i||i.classList.toggle("pswp--one-slide",1===t.getNumItems())})),t.on("zoomPanUpdate",(()=>this.At()))}registerElement(t){this.isRegistered?this.items.push(new R(this.pswp,t)):this.uiElementsData.push(t)}At(){const{template:t,currSlide:i,options:s}=this.pswp;if(this.pswp.opener.isClosing||!t||!i)return;let{currZoomLevel:h}=i;if(this.pswp.opener.isOpen||(h=i.zoomLevels.initial),h===this.Tt)return;this.Tt=h;const e=i.zoomLevels.initial-i.zoomLevels.secondary;if(Math.abs(e)<.01||!i.isZoomable())return K(t,!1),void t.classList.remove("pswp--zoom-allowed");t.classList.add("pswp--zoom-allowed");K(t,(h===i.zoomLevels.initial?i.zoomLevels.secondary:i.zoomLevels.initial)<=h),"zoom"!==s.imageClickAction&&"zoom-or-close"!==s.imageClickAction||t.classList.add("pswp--click-to-zoom")}}class j{constructor(t,i){this.type=t,this.defaultPrevented=!1,i&&Object.assign(this,i)}preventDefault(){this.defaultPrevented=!0}}class X{constructor(i,s){if(this.element=t("pswp__img pswp__img--placeholder",i?"img":"div",s),i){const t=this.element;t.decoding="async",t.alt="",t.src=i,t.setAttribute("role","presentation")}this.element.setAttribute("aria-hidden","true")}setDisplayedSize(t,i){this.element&&("IMG"===this.element.tagName?(l(this.element,250,"auto"),this.element.style.transformOrigin="0 0",this.element.style.transform=o(0,0,t/250)):l(this.element,t,i))}destroy(){var t;null!==(t=this.element)&&void 0!==t&&t.parentNode&&this.element.remove(),this.element=null}}class Y{constructor(t,i,s){this.instance=i,this.data=t,this.index=s,this.element=void 0,this.placeholder=void 0,this.slide=void 0,this.displayedImageWidth=0,this.displayedImageHeight=0,this.width=Number(this.data.w)||Number(this.data.width)||0,this.height=Number(this.data.h)||Number(this.data.height)||0,this.isAttached=!1,this.hasSlide=!1,this.isDecoding=!1,this.state=c,this.data.type?this.type=this.data.type:this.data.src?this.type="image":this.type="html",this.instance.dispatch("contentInit",{content:this})}removePlaceholder(){this.placeholder&&!this.keepPlaceholder()&&setTimeout((()=>{this.placeholder&&(this.placeholder.destroy(),this.placeholder=void 0)}),1e3)}load(i,s){if(this.slide&&this.usePlaceholder())if(this.placeholder){const t=this.placeholder.element;t&&!t.parentElement&&this.slide.container.prepend(t)}else{const t=this.instance.applyFilters("placeholderSrc",!(!this.data.msrc||!this.slide.isFirstSlide)&&this.data.msrc,this);this.placeholder=new X(t,this.slide.container)}this.element&&!s||this.instance.dispatch("contentLoad",{content:this,isLazy:i}).defaultPrevented||(this.isImageContent()?(this.element=t("pswp__img","img"),this.displayedImageWidth&&this.loadImage(i)):(this.element=t("pswp__content","div"),this.element.innerHTML=this.data.html||""),s&&this.slide&&this.slide.updateContentSize(!0))}loadImage(t){var i,s;if(!this.isImageContent()||!this.element||this.instance.dispatch("contentLoadImage",{content:this,isLazy:t}).defaultPrevented)return;const h=this.element;this.updateSrcsetSizes(),this.data.srcset&&(h.srcset=this.data.srcset),h.src=null!==(i=this.data.src)&&void 0!==i?i:"",h.alt=null!==(s=this.data.alt)&&void 0!==s?s:"",this.state=d,h.complete?this.onLoaded():(h.onload=()=>{this.onLoaded()},h.onerror=()=>{this.onError()})}setSlide(t){this.slide=t,this.hasSlide=!0,this.instance=t.pswp}onLoaded(){this.state=u,this.slide&&this.element&&(this.instance.dispatch("loadComplete",{slide:this.slide,content:this}),this.slide.isActive&&this.slide.heavyAppended&&!this.element.parentNode&&(this.append(),this.slide.updateContentSize(!0)),this.state!==u&&this.state!==p||this.removePlaceholder())}onError(){this.state=p,this.slide&&(this.displayError(),this.instance.dispatch("loadComplete",{slide:this.slide,isError:!0,content:this}),this.instance.dispatch("loadError",{slide:this.slide,content:this}))}isLoading(){return this.instance.applyFilters("isContentLoading",this.state===d,this)}isError(){return this.state===p}isImageContent(){return"image"===this.type}setDisplayedSize(t,i){if(this.element&&(this.placeholder&&this.placeholder.setDisplayedSize(t,i),!this.instance.dispatch("contentResize",{content:this,width:t,height:i}).defaultPrevented&&(l(this.element,t,i),this.isImageContent()&&!this.isError()))){const s=!this.displayedImageWidth&&t;this.displayedImageWidth=t,this.displayedImageHeight=i,s?this.loadImage(!1):this.updateSrcsetSizes(),this.slide&&this.instance.dispatch("imageSizeChange",{slide:this.slide,width:t,height:i,content:this})}}isZoomable(){return this.instance.applyFilters("isContentZoomable",this.isImageContent()&&this.state!==p,this)}updateSrcsetSizes(){if(!this.isImageContent()||!this.element||!this.data.srcset)return;const t=this.element,i=this.instance.applyFilters("srcsetSizesWidth",this.displayedImageWidth,this);(!t.dataset.largestUsedSize||i>parseInt(t.dataset.largestUsedSize,10))&&(t.sizes=i+"px",t.dataset.largestUsedSize=String(i))}usePlaceholder(){return this.instance.applyFilters("useContentPlaceholder",this.isImageContent(),this)}lazyLoad(){this.instance.dispatch("contentLazyLoad",{content:this}).defaultPrevented||this.load(!0)}keepPlaceholder(){return this.instance.applyFilters("isKeepingPlaceholder",this.isLoading(),this)}destroy(){this.hasSlide=!1,this.slide=void 0,this.instance.dispatch("contentDestroy",{content:this}).defaultPrevented||(this.remove(),this.placeholder&&(this.placeholder.destroy(),this.placeholder=void 0),this.isImageContent()&&this.element&&(this.element.onload=null,this.element.onerror=null,this.element=void 0))}displayError(){if(this.slide){var i,s;let h=t("pswp__error-msg","div");h.innerText=null!==(i=null===(s=this.instance.options)||void 0===s?void 0:s.errorMsg)&&void 0!==i?i:"",h=this.instance.applyFilters("contentErrorElement",h,this),this.element=t("pswp__content pswp__error-msg-container","div"),this.element.appendChild(h),this.slide.container.innerText="",this.slide.container.appendChild(this.element),this.slide.updateContentSize(!0),this.removePlaceholder()}}append(){if(this.isAttached||!this.element)return;if(this.isAttached=!0,this.state===p)return void this.displayError();if(this.instance.dispatch("contentAppend",{content:this}).defaultPrevented)return;const t="decode"in this.element;this.isImageContent()?t&&this.slide&&(!this.slide.isActive||m())?(this.isDecoding=!0,this.element.decode().catch((()=>{})).finally((()=>{this.isDecoding=!1,this.appendImage()}))):this.appendImage():this.slide&&!this.element.parentNode&&this.slide.container.appendChild(this.element)}activate(){!this.instance.dispatch("contentActivate",{content:this}).defaultPrevented&&this.slide&&(this.isImageContent()&&this.isDecoding&&!m()?this.appendImage():this.isError()&&this.load(!1,!0),this.slide.holderElement&&this.slide.holderElement.setAttribute("aria-hidden","false"))}deactivate(){this.instance.dispatch("contentDeactivate",{content:this}),this.slide&&this.slide.holderElement&&this.slide.holderElement.setAttribute("aria-hidden","true")}remove(){this.isAttached=!1,this.instance.dispatch("contentRemove",{content:this}).defaultPrevented||(this.element&&this.element.parentNode&&this.element.remove(),this.placeholder&&this.placeholder.element&&this.placeholder.element.remove())}appendImage(){this.isAttached&&(this.instance.dispatch("contentAppendImage",{content:this}).defaultPrevented||(this.slide&&this.element&&!this.element.parentNode&&this.slide.container.appendChild(this.element),this.state!==u&&this.state!==p||this.removePlaceholder()))}}function J(t,i,s){const h=i.createContentFromData(t,s);let e;const{options:n}=i;if(n){let o;e=new x(n,t,-1),o=i.pswp?i.pswp.viewportSize:w(n,i);const r=y(n,o,t,s);e.update(h.width,h.height,r)}return h.lazyLoad(),e&&h.setDisplayedSize(Math.ceil(h.width*e.initial),Math.ceil(h.height*e.initial)),h}class Q{constructor(t){this.pswp=t,this.limit=Math.max(t.options.preload[0]+t.options.preload[1]+1,5),this.Dt=[]}updateLazy(t){const{pswp:i}=this;if(i.dispatch("lazyLoad").defaultPrevented)return;const{preload:s}=i.options,h=void 0===t||t>=0;let e;for(e=0;e<=s[1];e++)this.loadSlideByIndex(i.currIndex+(h?e:-e));for(e=1;e<=s[0];e++)this.loadSlideByIndex(i.currIndex+(h?-e:e))}loadSlideByIndex(t){const i=this.pswp.getLoopedIndex(t);let s=this.getContentByIndex(i);s||(s=function(t,i){const s=i.getItemData(t);if(!i.dispatch("lazyLoadSlide",{index:t,itemData:s}).defaultPrevented)return J(s,i,t)}(i,this.pswp),s&&this.addToCache(s))}getContentBySlide(t){let i=this.getContentByIndex(t.index);return i||(i=this.pswp.createContentFromData(t.data,t.index),this.addToCache(i)),i.setSlide(t),i}addToCache(t){if(this.removeByIndex(t.index),this.Dt.push(t),this.Dt.length>this.limit){const t=this.Dt.findIndex((t=>!t.isAttached&&!t.hasSlide));if(-1!==t){this.Dt.splice(t,1)[0].destroy()}}}removeByIndex(t){const i=this.Dt.findIndex((i=>i.index===t));-1!==i&&this.Dt.splice(i,1)}getContentByIndex(t){return this.Dt.find((i=>i.index===t))}destroy(){this.Dt.forEach((t=>t.destroy())),this.Dt=[]}}const tt=.003;class it{constructor(t){this.pswp=t,this.isClosed=!0,this.isOpen=!1,this.isClosing=!1,this.isOpening=!1,this.It=void 0,this.Et=!1,this.Lt=!1,this.kt=!1,this.Zt=!1,this.Bt=void 0,this.Ft=void 0,this.Ot=void 0,this.Rt=void 0,this.Nt=void 0,this.Ut=this.Ut.bind(this),t.on("firstZoomPan",this.Ut)}open(){this.Ut(),this.Pt()}close(){if(this.isClosed||this.isClosing||this.isOpening)return;const t=this.pswp.currSlide;this.isOpen=!1,this.isOpening=!1,this.isClosing=!0,this.It=this.pswp.options.hideAnimationDuration,t&&t.currZoomLevel*t.width>=this.pswp.options.maxWidthToAnimate&&(this.It=0),this.Vt(),setTimeout((()=>{this.Pt()}),this.Lt?30:0)}Ut(){if(this.pswp.off("firstZoomPan",this.Ut),!this.isOpening){const t=this.pswp.currSlide;this.isOpening=!0,this.isClosing=!1,this.It=this.pswp.options.showAnimationDuration,t&&t.zoomLevels.initial*t.width>=this.pswp.options.maxWidthToAnimate&&(this.It=0),this.Vt()}}Vt(){const{pswp:t}=this,i=this.pswp.currSlide,{options:s}=t;var h,e;("fade"===s.showHideAnimationType?(s.showHideOpacity=!0,this.Nt=void 0):"none"===s.showHideAnimationType?(s.showHideOpacity=!1,this.It=0,this.Nt=void 0):this.isOpening&&t.Gt?this.Nt=t.Gt:this.Nt=this.pswp.getThumbBounds(),this.Bt=null==i?void 0:i.getPlaceholderElement(),t.animations.stopAll(),this.Et=Boolean(this.It&&this.It>50),this.$t=Boolean(this.Nt)&&(null==i?void 0:i.content.usePlaceholder())&&(!this.isClosing||!t.mainScroll.isShifted()),this.$t)?this.kt=null!==(h=s.showHideOpacity)&&void 0!==h&&h:(this.kt=!0,this.isOpening&&i&&(i.zoomAndPanToInitial(),i.applyCurrentZoomPan()));if(this.Zt=!this.kt&&this.pswp.options.bgOpacity>tt,this.Ft=this.kt?t.element:t.bg,!this.Et)return this.It=0,this.$t=!1,this.Zt=!1,this.kt=!0,void(this.isOpening&&(t.element&&(t.element.style.opacity=String(tt)),t.applyBgOpacity(1)));this.$t&&this.Nt&&this.Nt.innerRect?(this.Lt=!0,this.Ot=this.pswp.container,this.Rt=null===(e=this.pswp.currSlide)||void 0===e?void 0:e.holderElement,t.container&&(t.container.style.overflow="hidden",t.container.style.width=t.viewportSize.x+"px")):this.Lt=!1;this.isOpening?(this.kt?(t.element&&(t.element.style.opacity=String(tt)),t.applyBgOpacity(1)):(this.Zt&&t.bg&&(t.bg.style.opacity=String(tt)),t.element&&(t.element.style.opacity="1")),this.$t&&(this.qt(),this.Bt&&(this.Bt.style.willChange="transform",this.Bt.style.opacity=String(tt)))):this.isClosing&&(t.mainScroll.itemHolders[0]&&(t.mainScroll.itemHolders[0].el.style.display="none"),t.mainScroll.itemHolders[2]&&(t.mainScroll.itemHolders[2].el.style.display="none"),this.Lt&&0!==t.mainScroll.x&&(t.mainScroll.resetPosition(),t.mainScroll.resize()))}Pt(){this.isOpening&&this.Et&&this.Bt&&"IMG"===this.Bt.tagName?new Promise((t=>{let i=!1,s=!0;var h;(h=this.Bt,"decode"in h?h.decode().catch((()=>{})):h.complete?Promise.resolve(h):new Promise(((t,i)=>{h.onload=()=>t(h),h.onerror=i}))).finally((()=>{i=!0,s||t(!0)})),setTimeout((()=>{s=!1,i&&t(!0)}),50),setTimeout(t,250)})).finally((()=>this.Ht())):this.Ht()}Ht(){var t,i;null===(t=this.pswp.element)||void 0===t||t.style.setProperty("--pswp-transition-duration",this.It+"ms"),this.pswp.dispatch(this.isOpening?"openingAnimationStart":"closingAnimationStart"),this.pswp.dispatch("initialZoom"+(this.isOpening?"In":"Out")),null===(i=this.pswp.element)||void 0===i||i.classList.toggle("pswp--ui-visible",this.isOpening),this.isOpening?(this.Bt&&(this.Bt.style.opacity="1"),this.Kt()):this.isClosing&&this.Wt(),this.Et||this.jt()}jt(){const{pswp:t}=this;if(this.isOpen=this.isOpening,this.isClosed=this.isClosing,this.isOpening=!1,this.isClosing=!1,t.dispatch(this.isOpen?"openingAnimationEnd":"closingAnimationEnd"),t.dispatch("initialZoom"+(this.isOpen?"InEnd":"OutEnd")),this.isClosed)t.destroy();else if(this.isOpen){var i;this.$t&&t.container&&(t.container.style.overflow="visible",t.container.style.width="100%"),null===(i=t.currSlide)||void 0===i||i.applyCurrentZoomPan()}}Kt(){const{pswp:t}=this;this.$t&&(this.Lt&&this.Ot&&this.Rt&&(this.Xt(this.Ot,"transform","translate3d(0,0,0)"),this.Xt(this.Rt,"transform","none")),t.currSlide&&(t.currSlide.zoomAndPanToInitial(),this.Xt(t.currSlide.container,"transform",t.currSlide.getCurrentTransform()))),this.Zt&&t.bg&&this.Xt(t.bg,"opacity",String(t.options.bgOpacity)),this.kt&&t.element&&this.Xt(t.element,"opacity","1")}Wt(){const{pswp:t}=this;this.$t&&this.qt(!0),this.Zt&&t.bgOpacity>.01&&t.bg&&this.Xt(t.bg,"opacity","0"),this.kt&&t.element&&this.Xt(t.element,"opacity","0")}qt(t){if(!this.Nt)return;const{pswp:s}=this,{innerRect:h}=this.Nt,{currSlide:e,viewportSize:n}=s;if(this.Lt&&h&&this.Ot&&this.Rt){const i=-n.x+(this.Nt.x-h.x)+h.w,s=-n.y+(this.Nt.y-h.y)+h.h,e=n.x-h.w,a=n.y-h.h;t?(this.Xt(this.Ot,"transform",o(i,s)),this.Xt(this.Rt,"transform",o(e,a))):(r(this.Ot,i,s),r(this.Rt,e,a))}e&&(i(e.pan,h||this.Nt),e.currZoomLevel=this.Nt.w/e.width,t?this.Xt(e.container,"transform",e.getCurrentTransform()):e.applyCurrentZoomPan())}Xt(t,i,s){if(!this.It)return void(t.style[i]=s);const{animations:h}=this.pswp,e={duration:this.It,easing:this.pswp.options.easing,onComplete:()=>{h.activeAnimations.length||this.jt()},target:t};e[i]=s,h.startTransition(e)}}const st={allowPanToNext:!0,spacing:.1,loop:!0,pinchToClose:!0,closeOnVerticalDrag:!0,hideAnimationDuration:333,showAnimationDuration:333,zoomAnimationDuration:333,escKey:!0,arrowKeys:!0,trapFocus:!0,returnFocus:!0,maxWidthToAnimate:4e3,clickToCloseNonZoomable:!0,imageClickAction:"zoom-or-close",bgClickAction:"close",tapAction:"toggle-controls",doubleTapAction:"zoom",indexIndicatorSep:" / ",preloaderDelay:2e3,bgOpacity:.8,index:0,errorMsg:"The image cannot be loaded",preload:[1,2],easing:"cubic-bezier(.4,0,.22,1)"};return class extends class extends class{constructor(){this.Yt={},this.Jt={},this.pswp=void 0,this.options=void 0}addFilter(t,i,s=100){var h,e,n;this.Jt[t]||(this.Jt[t]=[]),null===(h=this.Jt[t])||void 0===h||h.push({fn:i,priority:s}),null===(e=this.Jt[t])||void 0===e||e.sort(((t,i)=>t.priority-i.priority)),null===(n=this.pswp)||void 0===n||n.addFilter(t,i,s)}removeFilter(t,i){this.Jt[t]&&(this.Jt[t]=this.Jt[t].filter((t=>t.fn!==i))),this.pswp&&this.pswp.removeFilter(t,i)}applyFilters(t,...i){var s;return null===(s=this.Jt[t])||void 0===s||s.forEach((t=>{i[0]=t.fn.apply(this,i)})),i[0]}on(t,i){var s,h;this.Yt[t]||(this.Yt[t]=[]),null===(s=this.Yt[t])||void 0===s||s.push(i),null===(h=this.pswp)||void 0===h||h.on(t,i)}off(t,i){var s;this.Yt[t]&&(this.Yt[t]=this.Yt[t].filter((t=>i!==t))),null===(s=this.pswp)||void 0===s||s.off(t,i)}dispatch(t,i){var s;if(this.pswp)return this.pswp.dispatch(t,i);const h=new j(t,i);return null===(s=this.Yt[t])||void 0===s||s.forEach((t=>{t.call(this,h)})),h}}{getNumItems(){var t;let i=0;const s=null===(t=this.options)||void 0===t?void 0:t.dataSource;s&&"length"in s?i=s.length:s&&"gallery"in s&&(s.items||(s.items=this.Qt(s.gallery)),s.items&&(i=s.items.length));const h=this.dispatch("numItems",{dataSource:s,numItems:i});return this.applyFilters("numItems",h.numItems,s)}createContentFromData(t,i){return new Y(t,this,i)}getItemData(t){var i;const s=null===(i=this.options)||void 0===i?void 0:i.dataSource;let h={};Array.isArray(s)?h=s[t]:s&&"gallery"in s&&(s.items||(s.items=this.Qt(s.gallery)),h=s.items[t]);let e=h;e instanceof Element&&(e=this.ti(e));const n=this.dispatch("itemData",{itemData:e||{},index:t});return this.applyFilters("itemData",n.itemData,t)}Qt(t){var i,s;return null!==(i=this.options)&&void 0!==i&&i.children||null!==(s=this.options)&&void 0!==s&&s.childSelector?function(t,i,s=document){let h=[];if(t instanceof Element)h=[t];else if(t instanceof NodeList||Array.isArray(t))h=Array.from(t);else{const e="string"==typeof t?t:i;e&&(h=Array.from(s.querySelectorAll(e)))}return h}(this.options.children,this.options.childSelector,t)||[]:[t]}ti(t){const i={element:t},s="A"===t.tagName?t:t.querySelector("a");if(s){i.src=s.dataset.pswpSrc||s.href,s.dataset.pswpSrcset&&(i.srcset=s.dataset.pswpSrcset),i.width=s.dataset.pswpWidth?parseInt(s.dataset.pswpWidth,10):0,i.height=s.dataset.pswpHeight?parseInt(s.dataset.pswpHeight,10):0,i.w=i.width,i.h=i.height,s.dataset.pswpType&&(i.type=s.dataset.pswpType);const e=t.querySelector("img");var h;if(e)i.msrc=e.currentSrc||e.src,i.alt=null!==(h=e.getAttribute("alt"))&&void 0!==h?h:"";(s.dataset.pswpCropped||s.dataset.cropped)&&(i.thumbCropped=!0)}return this.applyFilters("domItemData",i,t,s)}lazyLoadData(t,i){return J(t,this,i)}}{constructor(t){super(),this.options=this.ii(t||{}),this.offset={x:0,y:0},this.si={x:0,y:0},this.viewportSize={x:0,y:0},this.bgOpacity=1,this.currIndex=0,this.potentialIndex=0,this.isOpen=!1,this.isDestroying=!1,this.hasMouse=!1,this.hi={},this.Gt=void 0,this.topBar=void 0,this.element=void 0,this.template=void 0,this.container=void 0,this.scrollWrap=void 0,this.currSlide=void 0,this.events=new f,this.animations=new F,this.mainScroll=new A(this),this.gestures=new T(this),this.opener=new it(this),this.keyboard=new E(this),this.contentLoader=new Q(this)}init(){if(this.isOpen||this.isDestroying)return!1;this.isOpen=!0,this.dispatch("init"),this.dispatch("beforeOpen"),this.ei();let t="pswp--open";return this.gestures.supportsTouch&&(t+=" pswp--touch"),this.options.mainClass&&(t+=" "+this.options.mainClass),this.element&&(this.element.className+=" "+t),this.currIndex=this.options.index||0,this.potentialIndex=this.currIndex,this.dispatch("firstUpdate"),this.scrollWheel=new O(this),(Number.isNaN(this.currIndex)||this.currIndex<0||this.currIndex>=this.getNumItems())&&(this.currIndex=0),this.gestures.supportsTouch||this.mouseDetected(),this.updateSize(),this.offset.y=window.pageYOffset,this.hi=this.getItemData(this.currIndex),this.dispatch("gettingData",{index:this.currIndex,data:this.hi,slide:void 0}),this.Gt=this.getThumbBounds(),this.dispatch("initialLayout"),this.on("openingAnimationEnd",(()=>{const{itemHolders:t}=this.mainScroll;t[0]&&(t[0].el.style.display="block",this.setContent(t[0],this.currIndex-1)),t[2]&&(t[2].el.style.display="block",this.setContent(t[2],this.currIndex+1)),this.appendHeavy(),this.contentLoader.updateLazy(),this.events.add(window,"resize",this.ni.bind(this)),this.events.add(window,"scroll",this.oi.bind(this)),this.dispatch("bindEvents")})),this.mainScroll.itemHolders[1]&&this.setContent(this.mainScroll.itemHolders[1],this.currIndex),this.dispatch("change"),this.opener.open(),this.dispatch("afterInit"),!0}getLoopedIndex(t){const i=this.getNumItems();return this.options.loop&&(t>i-1&&(t-=i),t<0&&(t+=i)),n(t,0,i-1)}appendHeavy(){this.mainScroll.itemHolders.forEach((t=>{var i;null===(i=t.slide)||void 0===i||i.appendHeavy()}))}goTo(t){this.mainScroll.moveIndexBy(this.getLoopedIndex(t)-this.potentialIndex)}next(){this.goTo(this.potentialIndex+1)}prev(){this.goTo(this.potentialIndex-1)}zoomTo(...t){var i;null===(i=this.currSlide)||void 0===i||i.zoomTo(...t)}toggleZoom(){var t;null===(t=this.currSlide)||void 0===t||t.toggleZoom()}close(){this.opener.isOpen&&!this.isDestroying&&(this.isDestroying=!0,this.dispatch("close"),this.events.removeAll(),this.opener.close())}destroy(){var t;if(!this.isDestroying)return this.options.showHideAnimationType="none",void this.close();this.dispatch("destroy"),this.Yt={},this.scrollWrap&&(this.scrollWrap.ontouchmove=null,this.scrollWrap.ontouchend=null),null===(t=this.element)||void 0===t||t.remove(),this.mainScroll.itemHolders.forEach((t=>{var i;null===(i=t.slide)||void 0===i||i.destroy()})),this.contentLoader.destroy(),this.events.removeAll()}refreshSlideContent(t){this.contentLoader.removeByIndex(t),this.mainScroll.itemHolders.forEach(((i,s)=>{var h,e;let n=(null!==(h=null===(e=this.currSlide)||void 0===e?void 0:e.index)&&void 0!==h?h:0)-1+s;var o;(this.canLoop()&&(n=this.getLoopedIndex(n)),n===t)&&(this.setContent(i,t,!0),1===s&&(this.currSlide=i.slide,null===(o=i.slide)||void 0===o||o.setIsActive(!0)))})),this.dispatch("change")}setContent(t,i,s){if(this.canLoop()&&(i=this.getLoopedIndex(i)),t.slide){if(t.slide.index===i&&!s)return;t.slide.destroy(),t.slide=void 0}if(!this.canLoop()&&(i<0||i>=this.getNumItems()))return;const h=this.getItemData(i);t.slide=new b(h,i,this),i===this.currIndex&&(this.currSlide=t.slide),t.slide.append(t.el)}getViewportCenterPoint(){return{x:this.viewportSize.x/2,y:this.viewportSize.y/2}}updateSize(t){if(this.isDestroying)return;const s=w(this.options,this);!t&&e(s,this.si)||(i(this.si,s),this.dispatch("beforeResize"),i(this.viewportSize,this.si),this.oi(),this.dispatch("viewportSize"),this.mainScroll.resize(this.opener.isOpen),!this.hasMouse&&window.matchMedia("(any-hover: hover)").matches&&this.mouseDetected(),this.dispatch("resize"))}applyBgOpacity(t){this.bgOpacity=Math.max(t,0),this.bg&&(this.bg.style.opacity=String(this.bgOpacity*this.options.bgOpacity))}mouseDetected(){var t;this.hasMouse||(this.hasMouse=!0,null===(t=this.element)||void 0===t||t.classList.add("pswp--has_mouse"))}ni(){this.updateSize(),/iPhone|iPad|iPod/i.test(window.navigator.userAgent)&&setTimeout((()=>{this.updateSize()}),500)}oi(){this.setScrollOffset(0,window.pageYOffset)}setScrollOffset(t,i){this.offset.x=t,this.offset.y=i,this.dispatch("updateScrollOffset")}ei(){this.element=t("pswp","div"),this.element.setAttribute("tabindex","-1"),this.element.setAttribute("role","dialog"),this.template=this.element,this.bg=t("pswp__bg","div",this.element),this.scrollWrap=t("pswp__scroll-wrap","section",this.element),this.container=t("pswp__container","div",this.scrollWrap),this.scrollWrap.setAttribute("aria-roledescription","carousel"),this.container.setAttribute("aria-live","off"),this.container.setAttribute("id","pswp__items"),this.mainScroll.appendHolders(),this.ui=new W(this),this.ui.init(),(this.options.appendToEl||document.body).appendChild(this.element)}getThumbBounds(){return function(t,i,s){const h=s.dispatch("thumbBounds",{index:t,itemData:i,instance:s});if(h.thumbBounds)return h.thumbBounds;const{element:e}=i;let n,o;if(e&&!1!==s.options.thumbSelector){const t=s.options.thumbSelector||"img";o=e.matches(t)?e:e.querySelector(t)}return o=s.applyFilters("thumbEl",o,i,t),o&&(n=i.thumbCropped?function(t,i,s){const h=t.getBoundingClientRect(),e=h.width/i,n=h.height/s,o=e>n?e:n,r=(h.width-i*o)/2,a=(h.height-s*o)/2,l={x:h.left+r,y:h.top+a,w:i*o};return l.innerRect={w:h.width,h:h.height,x:r,y:a},l}(o,i.width||i.w||0,i.height||i.h||0):function(t){const i=t.getBoundingClientRect();return{x:i.left,y:i.top,w:i.width}}(o)),s.applyFilters("thumbBounds",n,i,t)}(this.currIndex,this.currSlide?this.currSlide.data:this.hi,this)}canLoop(){return this.options.loop&&this.getNumItems()>2}ii(t){return window.matchMedia("(prefers-reduced-motion), (update: slow)").matches&&(t.showHideAnimationType="none",t.zoomAnimationDuration=0),{...st,...t}}}}));
+</script>
+  <script>/*!
+  * PhotoSwipe Lightbox 5.4.4 - https://photoswipe.com
+  * (c) 2024 Dmytro Semenov
+  */
+!function(t,i){"object"==typeof exports&&"undefined"!=typeof module?module.exports=i():"function"==typeof define&&define.amd?define(i):(t="undefined"!=typeof globalThis?globalThis:t||self).PhotoSwipeLightbox=i()}(this,(function(){"use strict";function t(t,i,s){const h=document.createElement(i);return t&&(h.className=t),s&&s.appendChild(h),h}function i(t,i,s){t.style.width="number"==typeof i?`${i}px`:i,t.style.height="number"==typeof s?`${s}px`:s}const s="idle",h="loading",e="loaded",n="error";function o(t,i,s=document){let h=[];if(t instanceof Element)h=[t];else if(t instanceof NodeList||Array.isArray(t))h=Array.from(t);else{const e="string"==typeof t?t:i;e&&(h=Array.from(s.querySelectorAll(e)))}return h}function r(){return!(!navigator.vendor||!navigator.vendor.match(/apple/i))}class l{constructor(t,i){this.type=t,this.defaultPrevented=!1,i&&Object.assign(this,i)}preventDefault(){this.defaultPrevented=!0}}class a{constructor(i,s){if(this.element=t("pswp__img pswp__img--placeholder",i?"img":"div",s),i){const t=this.element;t.decoding="async",t.alt="",t.src=i,t.setAttribute("role","presentation")}this.element.setAttribute("aria-hidden","true")}setDisplayedSize(t,s){this.element&&("IMG"===this.element.tagName?(i(this.element,250,"auto"),this.element.style.transformOrigin="0 0",this.element.style.transform=function(t,i,s){let h=`translate3d(${t}px,${i||0}px,0)`;return void 0!==s&&(h+=` scale3d(${s},${s},1)`),h}(0,0,t/250)):i(this.element,t,s))}destroy(){var t;null!==(t=this.element)&&void 0!==t&&t.parentNode&&this.element.remove(),this.element=null}}class d{constructor(t,i,h){this.instance=i,this.data=t,this.index=h,this.element=void 0,this.placeholder=void 0,this.slide=void 0,this.displayedImageWidth=0,this.displayedImageHeight=0,this.width=Number(this.data.w)||Number(this.data.width)||0,this.height=Number(this.data.h)||Number(this.data.height)||0,this.isAttached=!1,this.hasSlide=!1,this.isDecoding=!1,this.state=s,this.data.type?this.type=this.data.type:this.data.src?this.type="image":this.type="html",this.instance.dispatch("contentInit",{content:this})}removePlaceholder(){this.placeholder&&!this.keepPlaceholder()&&setTimeout((()=>{this.placeholder&&(this.placeholder.destroy(),this.placeholder=void 0)}),1e3)}load(i,s){if(this.slide&&this.usePlaceholder())if(this.placeholder){const t=this.placeholder.element;t&&!t.parentElement&&this.slide.container.prepend(t)}else{const t=this.instance.applyFilters("placeholderSrc",!(!this.data.msrc||!this.slide.isFirstSlide)&&this.data.msrc,this);this.placeholder=new a(t,this.slide.container)}this.element&&!s||this.instance.dispatch("contentLoad",{content:this,isLazy:i}).defaultPrevented||(this.isImageContent()?(this.element=t("pswp__img","img"),this.displayedImageWidth&&this.loadImage(i)):(this.element=t("pswp__content","div"),this.element.innerHTML=this.data.html||""),s&&this.slide&&this.slide.updateContentSize(!0))}loadImage(t){var i,s;if(!this.isImageContent()||!this.element||this.instance.dispatch("contentLoadImage",{content:this,isLazy:t}).defaultPrevented)return;const e=this.element;this.updateSrcsetSizes(),this.data.srcset&&(e.srcset=this.data.srcset),e.src=null!==(i=this.data.src)&&void 0!==i?i:"",e.alt=null!==(s=this.data.alt)&&void 0!==s?s:"",this.state=h,e.complete?this.onLoaded():(e.onload=()=>{this.onLoaded()},e.onerror=()=>{this.onError()})}setSlide(t){this.slide=t,this.hasSlide=!0,this.instance=t.pswp}onLoaded(){this.state=e,this.slide&&this.element&&(this.instance.dispatch("loadComplete",{slide:this.slide,content:this}),this.slide.isActive&&this.slide.heavyAppended&&!this.element.parentNode&&(this.append(),this.slide.updateContentSize(!0)),this.state!==e&&this.state!==n||this.removePlaceholder())}onError(){this.state=n,this.slide&&(this.displayError(),this.instance.dispatch("loadComplete",{slide:this.slide,isError:!0,content:this}),this.instance.dispatch("loadError",{slide:this.slide,content:this}))}isLoading(){return this.instance.applyFilters("isContentLoading",this.state===h,this)}isError(){return this.state===n}isImageContent(){return"image"===this.type}setDisplayedSize(t,s){if(this.element&&(this.placeholder&&this.placeholder.setDisplayedSize(t,s),!this.instance.dispatch("contentResize",{content:this,width:t,height:s}).defaultPrevented&&(i(this.element,t,s),this.isImageContent()&&!this.isError()))){const i=!this.displayedImageWidth&&t;this.displayedImageWidth=t,this.displayedImageHeight=s,i?this.loadImage(!1):this.updateSrcsetSizes(),this.slide&&this.instance.dispatch("imageSizeChange",{slide:this.slide,width:t,height:s,content:this})}}isZoomable(){return this.instance.applyFilters("isContentZoomable",this.isImageContent()&&this.state!==n,this)}updateSrcsetSizes(){if(!this.isImageContent()||!this.element||!this.data.srcset)return;const t=this.element,i=this.instance.applyFilters("srcsetSizesWidth",this.displayedImageWidth,this);(!t.dataset.largestUsedSize||i>parseInt(t.dataset.largestUsedSize,10))&&(t.sizes=i+"px",t.dataset.largestUsedSize=String(i))}usePlaceholder(){return this.instance.applyFilters("useContentPlaceholder",this.isImageContent(),this)}lazyLoad(){this.instance.dispatch("contentLazyLoad",{content:this}).defaultPrevented||this.load(!0)}keepPlaceholder(){return this.instance.applyFilters("isKeepingPlaceholder",this.isLoading(),this)}destroy(){this.hasSlide=!1,this.slide=void 0,this.instance.dispatch("contentDestroy",{content:this}).defaultPrevented||(this.remove(),this.placeholder&&(this.placeholder.destroy(),this.placeholder=void 0),this.isImageContent()&&this.element&&(this.element.onload=null,this.element.onerror=null,this.element=void 0))}displayError(){if(this.slide){var i,s;let h=t("pswp__error-msg","div");h.innerText=null!==(i=null===(s=this.instance.options)||void 0===s?void 0:s.errorMsg)&&void 0!==i?i:"",h=this.instance.applyFilters("contentErrorElement",h,this),this.element=t("pswp__content pswp__error-msg-container","div"),this.element.appendChild(h),this.slide.container.innerText="",this.slide.container.appendChild(this.element),this.slide.updateContentSize(!0),this.removePlaceholder()}}append(){if(this.isAttached||!this.element)return;if(this.isAttached=!0,this.state===n)return void this.displayError();if(this.instance.dispatch("contentAppend",{content:this}).defaultPrevented)return;const t="decode"in this.element;this.isImageContent()?t&&this.slide&&(!this.slide.isActive||r())?(this.isDecoding=!0,this.element.decode().catch((()=>{})).finally((()=>{this.isDecoding=!1,this.appendImage()}))):this.appendImage():this.slide&&!this.element.parentNode&&this.slide.container.appendChild(this.element)}activate(){!this.instance.dispatch("contentActivate",{content:this}).defaultPrevented&&this.slide&&(this.isImageContent()&&this.isDecoding&&!r()?this.appendImage():this.isError()&&this.load(!1,!0),this.slide.holderElement&&this.slide.holderElement.setAttribute("aria-hidden","false"))}deactivate(){this.instance.dispatch("contentDeactivate",{content:this}),this.slide&&this.slide.holderElement&&this.slide.holderElement.setAttribute("aria-hidden","true")}remove(){this.isAttached=!1,this.instance.dispatch("contentRemove",{content:this}).defaultPrevented||(this.element&&this.element.parentNode&&this.element.remove(),this.placeholder&&this.placeholder.element&&this.placeholder.element.remove())}appendImage(){this.isAttached&&(this.instance.dispatch("contentAppendImage",{content:this}).defaultPrevented||(this.slide&&this.element&&!this.element.parentNode&&this.slide.container.appendChild(this.element),this.state!==e&&this.state!==n||this.removePlaceholder()))}}function c(t,i,s,h,e){let n=0;if(i.paddingFn)n=i.paddingFn(s,h,e)[t];else if(i.padding)n=i.padding[t];else{const s="padding"+t[0].toUpperCase()+t.slice(1);i[s]&&(n=i[s])}return Number(n)||0}class u{constructor(t,i,s,h){this.pswp=h,this.options=t,this.itemData=i,this.index=s,this.panAreaSize=null,this.elementSize=null,this.fit=1,this.fill=1,this.vFill=1,this.initial=1,this.secondary=1,this.max=1,this.min=1}update(t,i,s){const h={x:t,y:i};this.elementSize=h,this.panAreaSize=s;const e=s.x/h.x,n=s.y/h.y;this.fit=Math.min(1,e<n?e:n),this.fill=Math.min(1,e>n?e:n),this.vFill=Math.min(1,n),this.initial=this.t(),this.secondary=this.i(),this.max=Math.max(this.initial,this.secondary,this.o()),this.min=Math.min(this.fit,this.initial,this.secondary),this.pswp&&this.pswp.dispatch("zoomLevelsUpdate",{zoomLevels:this,slideData:this.itemData})}l(t){const i=t+"ZoomLevel",s=this.options[i];if(s)return"function"==typeof s?s(this):"fill"===s?this.fill:"fit"===s?this.fit:Number(s)}i(){let t=this.l("secondary");return t||(t=Math.min(1,3*this.fit),this.elementSize&&t*this.elementSize.x>4e3&&(t=4e3/this.elementSize.x),t)}t(){return this.l("initial")||this.fit}o(){return this.l("max")||Math.max(1,4*this.fit)}}function p(t,i,s){const h=i.createContentFromData(t,s);let e;const{options:n}=i;if(n){let o;e=new u(n,t,-1),o=i.pswp?i.pswp.viewportSize:function(t,i){if(t.getViewportSizeFn){const s=t.getViewportSizeFn(t,i);if(s)return s}return{x:document.documentElement.clientWidth,y:window.innerHeight}}(n,i);const r=function(t,i,s,h){return{x:i.x-c("left",t,i,s,h)-c("right",t,i,s,h),y:i.y-c("top",t,i,s,h)-c("bottom",t,i,s,h)}}(n,o,t,s);e.update(h.width,h.height,r)}return h.lazyLoad(),e&&h.setDisplayedSize(Math.ceil(h.width*e.initial),Math.ceil(h.height*e.initial)),h}return class extends class extends class{constructor(){this.u={},this.p={},this.pswp=void 0,this.options=void 0}addFilter(t,i,s=100){var h,e,n;this.p[t]||(this.p[t]=[]),null===(h=this.p[t])||void 0===h||h.push({fn:i,priority:s}),null===(e=this.p[t])||void 0===e||e.sort(((t,i)=>t.priority-i.priority)),null===(n=this.pswp)||void 0===n||n.addFilter(t,i,s)}removeFilter(t,i){this.p[t]&&(this.p[t]=this.p[t].filter((t=>t.fn!==i))),this.pswp&&this.pswp.removeFilter(t,i)}applyFilters(t,...i){var s;return null===(s=this.p[t])||void 0===s||s.forEach((t=>{i[0]=t.fn.apply(this,i)})),i[0]}on(t,i){var s,h;this.u[t]||(this.u[t]=[]),null===(s=this.u[t])||void 0===s||s.push(i),null===(h=this.pswp)||void 0===h||h.on(t,i)}off(t,i){var s;this.u[t]&&(this.u[t]=this.u[t].filter((t=>i!==t))),null===(s=this.pswp)||void 0===s||s.off(t,i)}dispatch(t,i){var s;if(this.pswp)return this.pswp.dispatch(t,i);const h=new l(t,i);return null===(s=this.u[t])||void 0===s||s.forEach((t=>{t.call(this,h)})),h}}{getNumItems(){var t;let i=0;const s=null===(t=this.options)||void 0===t?void 0:t.dataSource;s&&"length"in s?i=s.length:s&&"gallery"in s&&(s.items||(s.items=this.v(s.gallery)),s.items&&(i=s.items.length));const h=this.dispatch("numItems",{dataSource:s,numItems:i});return this.applyFilters("numItems",h.numItems,s)}createContentFromData(t,i){return new d(t,this,i)}getItemData(t){var i;const s=null===(i=this.options)||void 0===i?void 0:i.dataSource;let h={};Array.isArray(s)?h=s[t]:s&&"gallery"in s&&(s.items||(s.items=this.v(s.gallery)),h=s.items[t]);let e=h;e instanceof Element&&(e=this.m(e));const n=this.dispatch("itemData",{itemData:e||{},index:t});return this.applyFilters("itemData",n.itemData,t)}v(t){var i,s;return null!==(i=this.options)&&void 0!==i&&i.children||null!==(s=this.options)&&void 0!==s&&s.childSelector?o(this.options.children,this.options.childSelector,t)||[]:[t]}m(t){const i={element:t},s="A"===t.tagName?t:t.querySelector("a");if(s){i.src=s.dataset.pswpSrc||s.href,s.dataset.pswpSrcset&&(i.srcset=s.dataset.pswpSrcset),i.width=s.dataset.pswpWidth?parseInt(s.dataset.pswpWidth,10):0,i.height=s.dataset.pswpHeight?parseInt(s.dataset.pswpHeight,10):0,i.w=i.width,i.h=i.height,s.dataset.pswpType&&(i.type=s.dataset.pswpType);const e=t.querySelector("img");var h;if(e)i.msrc=e.currentSrc||e.src,i.alt=null!==(h=e.getAttribute("alt"))&&void 0!==h?h:"";(s.dataset.pswpCropped||s.dataset.cropped)&&(i.thumbCropped=!0)}return this.applyFilters("domItemData",i,t,s)}lazyLoadData(t,i){return p(t,this,i)}}{constructor(t){super(),this.options=t||{},this.g=0,this.shouldOpen=!1,this._=void 0,this.onThumbnailsClick=this.onThumbnailsClick.bind(this)}init(){o(this.options.gallery,this.options.gallerySelector).forEach((t=>{t.addEventListener("click",this.onThumbnailsClick,!1)}))}onThumbnailsClick(t){if(function(t){return"button"in t&&1===t.button||t.ctrlKey||t.metaKey||t.altKey||t.shiftKey}(t)||window.pswp)return;let i={x:t.clientX,y:t.clientY};i.x||i.y||(i=null);let s=this.getClickedIndex(t);s=this.applyFilters("clickedIndex",s,t,this);const h={gallery:t.currentTarget};s>=0&&(t.preventDefault(),this.loadAndOpen(s,h,i))}getClickedIndex(t){if(this.options.getClickedIndexFn)return this.options.getClickedIndexFn.call(this,t);const i=t.target,s=o(this.options.children,this.options.childSelector,t.currentTarget).findIndex((t=>t===i||t.contains(i)));return-1!==s?s:this.options.children||this.options.childSelector?-1:0}loadAndOpen(t,i,s){if(window.pswp||!this.options)return!1;if(!i&&this.options.gallery&&this.options.children){const t=o(this.options.gallery);t[0]&&(i={gallery:t[0]})}return this.options.index=t,this.options.initialPointerPos=s,this.shouldOpen=!0,this.preload(t,i),!0}preload(t,i){const{options:s}=this;i&&(s.dataSource=i);const h=[],e=typeof s.pswpModule;if("function"==typeof(n=s.pswpModule)&&n.prototype&&n.prototype.goTo)h.push(Promise.resolve(s.pswpModule));else{if("string"===e)throw new Error("pswpModule as string is no longer supported");if("function"!==e)throw new Error("pswpModule is not valid");h.push(s.pswpModule())}var n;"function"==typeof s.openPromise&&h.push(s.openPromise()),!1!==s.preloadFirstSlide&&t>=0&&(this._=function(t,i){const s=i.getItemData(t);if(!i.dispatch("lazyLoadSlide",{index:t,itemData:s}).defaultPrevented)return p(s,i,t)}(t,this));const o=++this.g;Promise.all(h).then((t=>{if(this.shouldOpen){const i=t[0];this.I(i,o)}}))}I(t,i){if(i!==this.g&&this.shouldOpen)return;if(this.shouldOpen=!1,window.pswp)return;const s="object"==typeof t?new t.default(this.options):new t(this.options);this.pswp=s,window.pswp=s,Object.keys(this.u).forEach((t=>{var i;null===(i=this.u[t])||void 0===i||i.forEach((i=>{s.on(t,i)}))})),Object.keys(this.p).forEach((t=>{var i;null===(i=this.p[t])||void 0===i||i.forEach((i=>{s.addFilter(t,i.fn,i.priority)}))})),this._&&(s.contentLoader.addToCache(this._),this._=void 0),s.on("destroy",(()=>{this.pswp=void 0,delete window.pswp})),s.init()}destroy(){var t;null===(t=this.pswp)||void 0===t||t.destroy(),this.shouldOpen=!1,this.u={},o(this.options.gallery,this.options.gallerySelector).forEach((t=>{t.removeEventListener("click",this.onThumbnailsClick,!1)}))}}}));
+</script>
+  <script>
+    const imageGallery = document.querySelector(".markdown-image-gallery");
+    // Keep a failed/late lightbox initialization from treating href="#" as a
+    // real navigation target.  PhotoSwipe still receives the bubbling click.
+    if (imageGallery) {
+      imageGallery.querySelectorAll("a.pswp-image").forEach((item) => {
+        item.addEventListener("click", (event) => event.preventDefault());
+      });
+    }
+    if (imageGallery && window.PhotoSwipe && window.PhotoSwipeLightbox) {
+      imageGallery.querySelectorAll("a.pswp-image").forEach((item) => {
+        const image = item.querySelector("img");
+        if (image) {
+          const syncImageMetadata = () => {
+            item.dataset.pswpSrc = image.currentSrc || image.src;
+            if (item.dataset.referenceImage === "true" && image.naturalWidth && image.naturalHeight) {
+              item.dataset.pswpWidth = String(image.naturalWidth);
+              item.dataset.pswpHeight = String(image.naturalHeight);
+            }
+          };
+          syncImageMetadata();
+          image.addEventListener("load", syncImageMetadata, { once: true });
+        }
+      });
+      const imageLightbox = new PhotoSwipeLightbox({
+        gallery: imageGallery,
+        children: "a.pswp-image",
+        pswpModule: PhotoSwipe,
+        wheelToZoom: true,
+        initialZoomLevel: "fit",
+        secondaryZoomLevel: "fill",
+        maxZoomLevel: "max",
+        imageClickAction: "zoom",
+        bgClickAction: "close",
+        tapAction: "toggle-controls",
+        doubleTapAction: "zoom"
+      });
+      imageLightbox.init();
+    }
+  </script>
+
+  <script>
+    if (window.mermaid) {
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: "neutral",
+        securityLevel: "strict",
+        flowchart: { htmlLabels: true, curve: "basis" }
+      });
+    }
+  </script>
+  <script>
+
+    const tocCollapseButton = document.getElementById("toc-collapse-button");
+    const tocMenuButton = document.getElementById("toc-menu-button");
+    const tocBackdrop = document.getElementById("toc-backdrop");
+    const academicSidebar = document.getElementById("academic-sidebar");
+    const tocNav = document.getElementById("toc-nav");
+    const tocLinks = tocNav ? Array.from(tocNav.querySelectorAll("a.toc-link")) : [];
+    const tocHeadings = tocLinks.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
+    function setTocOpen(open) {
+      document.body.classList.toggle("toc-open", open);
+      if (tocMenuButton) tocMenuButton.setAttribute("aria-expanded", String(open));
+    }
+    function setDesktopTocCollapsed(collapsed) {
+      document.body.classList.toggle("toc-collapsed", collapsed);
+      if (tocCollapseButton) {
+        tocCollapseButton.setAttribute("aria-expanded", String(!collapsed));
+        tocCollapseButton.textContent = collapsed ? "▶ 打开目录" : "◀ 收起目录";
+      }
+    }
+    if (tocCollapseButton) tocCollapseButton.addEventListener("click", () => {
+      setDesktopTocCollapsed(!document.body.classList.contains("toc-collapsed"));
+    });
+    if (tocMenuButton) tocMenuButton.addEventListener("click", () => setTocOpen(!document.body.classList.contains("toc-open")));
+    if (tocBackdrop) tocBackdrop.addEventListener("click", () => setTocOpen(false));
+    if (tocNav) tocNav.addEventListener("click", (event) => {
+      const link = event.target.closest("a.toc-link");
+      if (!link) return;
+      let target;
+      try {
+        target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      } catch (_) {
+        return;
+      }
+      if (!target) return;
+      event.preventDefault();
+      setTocOpen(false);
+      if (window.location.hash !== link.hash) {
+        window.history.pushState(null, "", link.hash);
+      }
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ block: "start" });
+      });
+    });
+    if (tocHeadings.length) {
+      let ticking = false;
+      let activeHeadingId = "";
+      const keepActiveTocLinkVisible = (link) => {
+        if (!academicSidebar) return;
+        const sidebarRect = academicSidebar.getBoundingClientRect();
+        const linkRect = link.getBoundingClientRect();
+        const margin = 8;
+        if (linkRect.top < sidebarRect.top + margin) {
+          academicSidebar.scrollTop -= sidebarRect.top + margin - linkRect.top;
+        } else if (linkRect.bottom > sidebarRect.bottom - margin) {
+          academicSidebar.scrollTop += linkRect.bottom - sidebarRect.bottom + margin;
+        }
+      };
+      const updateToc = () => {
+        const offset = 48;
+        let current = tocHeadings[0];
+        tocHeadings.forEach((heading) => { if (heading.getBoundingClientRect().top <= offset) current = heading; });
+        let activeLink = null;
+        tocLinks.forEach((link) => {
+          const active = decodeURIComponent(link.hash.slice(1)) === current.id;
+          link.classList.toggle("toc-active", active);
+          if (active) {
+            link.setAttribute("aria-current", "location");
+            activeLink = link;
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+        if (activeLink && activeHeadingId !== current.id) {
+          activeHeadingId = current.id;
+          keepActiveTocLinkVisible(activeLink);
+        }
+        ticking = false;
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(updateToc); }
+      }, { passive: true });
+      updateToc();
+    }
+
+
+
+    (() => {
+      const collapses = Array.from(document.querySelectorAll("details.markdown-collapse"));
+      if (!collapses.length) return;
+
+      function collapseForHash() {
+        if (!window.location.hash) return null;
+        try {
+          const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+          return target instanceof HTMLDetailsElement && target.classList.contains("markdown-collapse") ? target : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function openHashTarget(scroll) {
+        const target = collapseForHash();
+        if (!target) return;
+        target.open = true;
+        if (scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.defaultPrevented) return;
+        let target;
+        try {
+          target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        } catch (_) {
+          return;
+        }
+        if (target instanceof HTMLDetailsElement && target.classList.contains("markdown-collapse")) {
+          target.open = true;
+        }
+      });
+      document.querySelectorAll(".markdown-collapse-close").forEach((button) => {
+        button.addEventListener("click", () => {
+          const details = button.closest("details.markdown-collapse");
+          if (!details) return;
+          details.open = false;
+          const summary = details.querySelector("summary");
+          details.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (summary) summary.focus({ preventScroll: true });
+        });
+      });
+      window.addEventListener("hashchange", () => openHashTarget(true));
+      openHashTarget(false);
+    })();
+
+
+
+  </script>
+
+</body>
+</html>

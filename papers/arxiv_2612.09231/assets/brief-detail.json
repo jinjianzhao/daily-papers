@@ -1,0 +1,38 @@
+{
+  "domain": "三维建模与生成",
+  "task_intro": "让模型在文字、图像和多种三维数据间互相生成",
+  "core_idea": "把各种三维数据都转成统一的离散小片段，让一个模型像填空一样在文字、图像和三维之间互相生成",
+  "inputs": "任意一种或多种模态：文本；单视图或多视图图像、深度、表面法线、掩码、边缘、CLIP或DINOv2特征；以及mesh、体素、UDF、NeRF权重或网格、3DGS、部件特征、ULIP-2全局特征等三维表示；多视图2D通常需要相机位姿",
+  "outputs": "用户指定的任意目标模态或模态组合，如图像、深度、表面法线、网格、体素、UDF、NeRF、3DGS、特征或文本",
+  "motivation": "现有多模态模型主要处理文字和二维投影，三维表示难以统一建模，任务被切窄。",
+  "baseline_paradigm": "现有专用方法通常为每种输入到输出各训练一个模型，或只让视觉语言模型接受一种三维格式；论文的训练目标沿用4M的多模态掩码建模。",
+  "core_paradigm": "先用各类编码器把文字、图像和九种三维表示都变成离散token，再让一个Transformer以少部分token为条件预测其余token进行联合训练，推理时按用户指定条件预测目标模态并解码输出。",
+  "core_work": "为多种三维表示做离散编码，在100万物体上训练1B参数统一模型。",
+  "contributions": [
+    "统一20种模态的任意到任意生成",
+    "为9种三维表示新建离散编码",
+    "支持跨三维表示转换与特征生成",
+    "公开模型、代码和多模态数据集"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "同一物体可由单一模型从任意一种模态生成多种其他模态，展示1D、多视图2D和3D之间的跨模态生成与一致性。",
+  "diagram_caption": "流程为：用户给出任意模态与目标，系统识别模态、视图和位姿后转为离散token组成上下文；需要时先预测中间模态并回填条件，再预测目标模态token，由对应解码器还原为图像、三维表示或文本；补充条件后可重新运行。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.09231v1/any_to_any_grid_rover_recompressed.png",
+  "source_version": "v1",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.09231/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "三维建模与生成"
+    ],
+    "task_intro": [
+      "图像",
+      "模型"
+    ],
+    "core_idea": [
+      "图像",
+      "模型"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}
