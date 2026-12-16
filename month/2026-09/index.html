@@ -824,6 +824,112 @@ aria-label="我的笔记本" aria-multiline="true" spellcheck="false" data-place
 })();
 </script>
 <!-- personal-todos:end -->
+
+<!-- month-filter:start -->
+<style>
+.month-filter{margin:18px 0 10px;padding:12px 14px;border:1px solid #dfe7ef;border-radius:8px;background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px}
+.month-filter-label{font-weight:750;color:#334155}
+.month-filter label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.month-filter input{accent-color:#1769aa;width:16px;height:16px}
+.month-filter [hidden]{display:none!important}
+.month-filter-hidden,.month-toc-hidden{display:none!important}
+</style>
+<div class="month-filter" id="month-direction-filter" aria-label="方向筛选">
+  <span class="month-filter-label">方向：</span>
+  <label><input type="checkbox" value="embodied"> 具身智能</label>
+  <label><input type="checkbox" value="3d" checked> 3D</label>
+  <label><input type="checkbox" value="video"> 视频</label>
+  <label data-direction-others hidden><input type="checkbox" value="others"> 其他</label>
+</div>
+<script>
+(function () {
+  function init() {
+    var root = document.querySelector('.markdown-image-gallery') || document.body;
+    var panel = document.getElementById('month-direction-filter');
+    if (!panel) return;
+    var checks = Array.prototype.slice.call(panel.querySelectorAll('input[type="checkbox"]'));
+    var storageKey = 'daily-papers.monthly-directions.v1';
+    function restore() {
+      var selected = ['3d'];
+      try {
+        var saved = JSON.parse(localStorage.getItem(storageKey));
+        if (Array.isArray(saved) && saved.every(function (value) {
+          return typeof value === 'string' && checks.some(function (c) { return c.value === value; });
+        })) selected = saved;
+      } catch (e) {}
+      checks.forEach(function (c) { c.checked = selected.indexOf(c.value) >= 0; });
+    }
+    function remember() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(checks.filter(function (c) {
+          return c.checked;
+        }).map(function (c) { return c.value; })));
+      } catch (e) {}
+    }
+    function slug(text) {
+      text = (text || '').trim();
+      return text === '具身智能' ? 'embodied' : text === '3D' ? '3d' : text === '视频' ? 'video' : text === '其他' ? 'others' : text;
+    }
+    function isGroup(key) {
+      return ['embodied', '3d', 'video', 'others'].indexOf(key) >= 0;
+    }
+    var othersLabel = panel.querySelector('[data-direction-others]');
+    if (othersLabel) othersLabel.hidden = !Array.prototype.some.call(root.children, function (el) {
+      return (el.tagName === 'H3' || el.tagName === 'H4') && slug(el.textContent) === 'others';
+    });
+    function apply() {
+      var enabled = {};
+      checks.forEach(function (c) { if (c.checked) enabled[c.value] = true; });
+      var kids = Array.prototype.slice.call(root.children);
+      for (var i = 0; i < kids.length; i++) {
+        var el = kids[i];
+        if (el.tagName !== 'H3' && el.tagName !== 'H4') continue;
+        var key = slug(el.textContent);
+        if (!isGroup(key)) continue;
+        // Historical months put directions before dates (H3); current months
+        // put dates before directions (H4). Preserve both existing layouts.
+        var level = Number(el.tagName.slice(1));
+        var hasBox = checks.some(function (c) { return c.value === key; });
+        var show = hasBox ? !!enabled[key] : true;
+        el.classList.toggle('month-filter-hidden', !show);
+        var j = i + 1;
+        while (j < kids.length && !(
+          /^H[1-6]$/.test(kids[j].tagName) && Number(kids[j].tagName.slice(1)) <= level
+        )) {
+          kids[j].classList.toggle('month-filter-hidden', !show);
+          j++;
+        }
+      }
+      kids.forEach(function (el, idx) {
+        if (el.tagName !== 'H3') return;
+        if (isGroup(slug(el.textContent))) return;
+        var any = false;
+        for (var k = idx + 1; k < kids.length && kids[k].tagName !== 'H3' && kids[k].tagName !== 'H2'; k++) {
+          if (!kids[k].classList.contains('month-filter-hidden')) { any = true; break; }
+        }
+        el.classList.toggle('month-filter-hidden', !any);
+      });
+      document.querySelectorAll('.toc-link').forEach(function (a) {
+        var id = decodeURIComponent(a.hash.slice(1));
+        var target = id ? document.getElementById(id) : null;
+        if (target) a.classList.toggle('month-toc-hidden', target.classList.contains('month-filter-hidden'));
+      });
+    }
+    checks.forEach(function (c) {
+      c.addEventListener('change', function () { remember(); apply(); });
+    });
+    window.addEventListener('storage', function (event) {
+      if (event.key === storageKey || event.key === null) { restore(); apply(); }
+    });
+    restore();
+    remember();
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<!-- month-filter:end -->
 <h2 id="重点解析">重点解析</h2>
 <h3 id="3d">3D</h3>
 <h4 id="2026-09-30">2026-09-30</h4>
