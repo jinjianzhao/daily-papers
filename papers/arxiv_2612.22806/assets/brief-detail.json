@@ -1,0 +1,36 @@
+{
+  "domain": "偏微分方程求解",
+  "task_intro": "让模型从文字或测量直接求出方程的解。",
+  "core_idea": "把文字、测量或示例映射到同一个能认出方程的表示里，先快速预测，再让传统求解器按认出的方程校正。",
+  "inputs": "方程的文字描述、稀疏含噪测量或少量示例轨迹，以及查询初态、边界条件和时间跨度。",
+  "outputs": "未来时刻的解、识别出的方程族与系数、候选方程的不确定性、未测量的耦合场和数值精化解。",
+  "motivation": "现有方法要么每次写求解代码成本高，要么神经预测只是近似、可能违背方程。",
+  "baseline_paradigm": "LLM智能体为每个问题编写、调试专用求解代码；经典集合卡尔曼滤波需预先知道方程。",
+  "core_paradigm": "按1D、2D、3D分设专家，把文字、测量或示例统一编码进算子潜空间，在潜空间预测解并识别方程，再由经典求解器施加识别出的方程进行精化。",
+  "core_work": "训练算子潜空间，从文字、测量或示例预测解并识别方程，再用经典求解器精化。",
+  "contributions": [],
+  "original_figure_index": 0,
+  "original_caption": "文字陈述、稀疏测量或示例解按维度路由到对应专家，再统一编码为算子潜变量，与查询状态合成后由预测器推进并在谱空间解码出解；识别出的方程交给数值求解器精化。潜空间主成分显示，问题无需标签就按边界、方程族和系数分群。",
+  "diagram_caption": "用户给出文字、测量或示例以及查询与边界条件，输入分类器选择对应维度的专家；不同输入经各自编码器变为算子潜变量和查询状态，由融合器与预测器推进并解码出快速解；方程识别模块读出族和系数后，经典求解器或集合卡尔曼滤波做精化，新测量到达时重新编码并更新结果。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.22806v1/Figures/framework.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.22806v1",
+    "source_hash": "00911c57a1caa071c22cd2fd35fd69e5510a5897c105f976c7e6b02458a87597",
+    "item_ids": []
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.22806/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "偏微分方程求解"
+    ],
+    "task_intro": [
+      "模型"
+    ],
+    "core_idea": []
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

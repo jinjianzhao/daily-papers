@@ -1,0 +1,37 @@
+{
+  "domain": "图像与视频生成",
+  "task_intro": "让图像和视频生成得更快并保持质量。",
+  "core_idea": "先去噪出整体轮廓，补细节时只看附近一小块，省下大量计算。",
+  "inputs": "文本提示、任务指令或机器人当前环境观测，以及已训练好的扩散生成模型。",
+  "outputs": "图像、视频帧，或机器人动作与任务执行结果。",
+  "motivation": "画面越大、视频越长，注意力计算越贵，已有加速法多要改结构或重新训练。",
+  "baseline_paradigm": "全分辨率、每一步都对全部内容做完整注意力的常规去噪生成流程（Full-Dense），作为主要对照。",
+  "core_paradigm": "在去噪早期用较低分辨率、后期只让注意力看局部，由模型功率谱自动排出每步的分辨率和注意力范围，直接套在已有模型外层，也可用于后训练和预训练。",
+  "core_work": "提出按去噪阶段自动调低分辨率并缩小注意力范围的加速方法。",
+  "contributions": [],
+  "original_figure_index": 2,
+  "original_caption": "图像生成中，去噪过程逐步从粗分辨率提高到细分辨率，同时注意力从稠密变为局部稀疏；下方配有功率谱与不确定性随去噪变化的曲线，说明早期高频弱、后期不确定性集中在细节附近。",
+  "diagram_caption": "提示或观测先编码成条件与初始噪声；每一步根据当前去噪阶段选定分辨率和局部注意力范围，已有模型做一次去噪预测并更新状态；未完成则继续，完成后解码为图像或视频；机器人任务则执行动作并读取新观测继续。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.10446v1/method_image_arxiv_lowres.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.10446v1",
+    "source_hash": "588158434aa4db4af9ed9433e587c2a567aebbdbc561df2035f3ca31af2259b4",
+    "item_ids": []
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.10446/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "图像与视频生成"
+    ],
+    "task_intro": [
+      "图像",
+      "视频"
+    ],
+    "core_idea": []
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}
