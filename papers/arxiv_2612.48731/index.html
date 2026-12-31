@@ -570,6 +570,7 @@ div.pswp__img--placeholder,
 <h2 id="4-推理阶段整体流程与基模-约400字">4. 推理阶段整体流程与基模（约400字）</h2>
 <p>实际使用时采用最终 VisionCoder 模型，其骨干是 Qwen4-35B-A3B 多模态大模型：视觉编码器和投影器把视频与关键帧转成视觉 token，语言模型负责理解物体、编写和修订 MJCF 程序，并决定何时提交。</p>
 <ol><li>输入交互视频 \(V\)、关键帧 \(K\) 和元数据 \(m\) → 模型解析目标物体的静止姿态、可动部件、尺度线索和推动—保持—释放过程 → 输出初始重建计划与 MJCF 草稿，交给沙箱工具。</li><li>MJCF 草稿与编辑命令 → 沙箱执行文件编辑、本地 MuJoCo 仿真和多视角渲染，收集报错、物理检查结果和预览图 → 输出运行结果与预览，交回模型。</li><li>运行结果、预览与目标关键帧/视频 → 模型比较几何比例、支撑关系、碰撞、关节轴与范围、受力响应，判断需修改还是提交 → 输出修订后的程序或提交决定；需修改则回到步骤 2。</li><li>最终提交程序 → 独立物理环境用标准探针执行静止稳定性和受控力驱动 → 输出行为轨迹与外观、动力学验证结果，交给系统汇总。</li><li>程序与验证结果 → 系统整理并返回最终可执行 MJCF 程序及验证摘要 → 交付用户或下游仿真、空间推理与操作模块。</li></ol>
+<p><span class="embedded-image"><a class="pswp-image" href="assets/pipeline.svg" data-pswp-width="1" data-pswp-height="1" data-reference-image="true"><img src="assets/pipeline.svg" alt="依据论文原文重绘的方法流程；配图为原文示例" loading="lazy"></a><span class="image-caption">依据论文原文重绘的方法流程；配图为原文示例</span></span></p>
 <h2 id="5-核心方法-按论文-method-小节总结-约600字">5. 核心方法：按论文 Method 小节总结（约600字）</h2>
 <p>方法围绕三点：把物理感知写成可执行仿真程序的逆合成；用乘法物理门控和动力学加权规则阻止仅靠外观取巧；冻结视觉前端，使改进只能来自语言模型对不变视觉 token 的物理解释。</p>
 <h3 id="3-1-task-formulation-code-as-generator-任务形式化-代码即生成器">3.1 Task Formulation: Code as Generator（任务形式化：代码即生成器）</h3>
