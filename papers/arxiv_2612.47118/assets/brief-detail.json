@@ -1,0 +1,48 @@
+{
+  "domain": "多视角视频生成",
+  "task_intro": "让多个视角的相机拍出同一段连续视频。",
+  "core_idea": "先拼出一张全景当公共底图，让各视角边生成边与它互传画面。",
+  "inputs": "各智能体的初始透视图像、相机位姿与轨迹、文字描述",
+  "outputs": "各智能体的透视视频，以及一张同步的全景视频",
+  "motivation": "单个视角只看到环境一部分，多个预测容易对同一物体前后矛盾。",
+  "baseline_paradigm": "已有方法用共享表示或联合注意力把各视角的透视视频连接起来，但交互只发生在局部透视视频之间。",
+  "core_paradigm": "先把各视角初始画面投到公共全景上并补全成初始共享全景，再让全景流与各透视流联合去噪生成，并依几何对应双向交换特征。",
+  "core_work": "提出含共享全景状态的两阶段生成框架、几何引导的注意力机制和配套数据集。",
+  "contributions": [
+    "作者提出 PanoExchange，这是一个能同时处理多个观察者、并模拟场景怎样随时间变化的模型。它根据带有相机位置信息的初始画面生成一张全景参考图，然后同时预测这张全景图和每个观察者第一人称视频接下来怎样变化。",
+    "作者设计了一个叫 PanoExchange Attention 的模块。它利用全景视角和第一人称视角之间的几何关系，让这两类画面中提取的信息可以双向传递：全景的信息能影响第一人称视角，第一人称视角的信息也能反过来影响全景。",
+    "作者构建了 PanoXAgent 数据集，里面包含从多个视角拍摄、并且在时间上对齐的画面。这个数据集用来研究：当相机运动方式不同、不同视角之间的重叠范围不同时，不同视角得到的结果能否保持一致。"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "先由带位姿的初始透视图像估计深度，重投影到共同全景中心并补全成初始全景；再让初始全景和各智能体视角沿给定轨迹联合生成，注意力在全景流与透视流之间双向交换特征。",
+  "diagram_caption": "输入初始透视图像、相机轨迹与文本后，先估计深度并把观测投影到共同全景中心，补全得到初始共享全景；再联合生成全景视频和各智能体透视视频，经共享解码器还原为像素视频，最后整理输出。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.47118v1/fig_pipeline.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.47118v1#S1.I1",
+    "source_hash": "b65809e8e9dd62e79baaccf5bc03f2f40ada1378621a0ec08f0b647286b63404",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  },
+  "keywords": {
+    "domain": [
+      "多视角视频生成"
+    ],
+    "task_intro": [
+      "相机",
+      "视角"
+    ],
+    "core_idea": [
+      "画面",
+      "视角"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.47118/assets/overview.svg"
+}

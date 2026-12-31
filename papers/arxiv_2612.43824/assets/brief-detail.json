@@ -1,0 +1,44 @@
+{
+  "domain": "三维建模评测",
+  "task_intro": "检验智能体能否在Blender里完成真实建模任务。",
+  "core_idea": "用图纸等工程档案核对模型尺寸和运动是否正确，并检查改动有没有弄坏原本完好的部件。",
+  "inputs": "任务简报和只读参考材料（图纸、手册、专利等），以及可选的起始Blender场景。",
+  "outputs": "交付的final.blend文件和各项检查得分。",
+  "motivation": "看着像样不等于能用，现有基准难查三维工程错误。",
+  "baseline_paradigm": "原有三维基准主要按渲染外观或开放提示给模型打分。",
+  "core_paradigm": "模型读取档案后编写并反复修改Blender脚本，交付的场景先绑定部件语义，再用三维探针和正交视图检查评分。",
+  "core_work": "构建67项真实Blender任务基准，并提出先绑定后探针的验证协议。",
+  "contributions": [
+    "作者推出一个贴近工程实际的三维项目基准测试 BlenderWorks，包含67项任务。这些任务来自61份主要技术记录和45个入门项目，场景中的物体数量中位数为167，最多690个。任务把搭建、动画和修改三类工作放在同一套按基线标定过的 Blender 交付要求下考察。",
+    "作者提出一个分两步的检查流程：第一步只检查部件是否对齐，不对齐就直接记零分；第二步用487项固定的 Blender 脚本检查和18项从两个正交方向看外形的审查来核对结果。这个流程用盲审的人工检查，以及换一种表示方式后结果是否保持不变的测试来验证。",
+    "作者系统评测了8个前沿模型，共运行536次，并配套做了成对对照实验：把记录中的事实拿掉或改动，观察结果变化。评测量化了“只拿到部分分”和“完整交付”之间的差距，并定位出三个核心瓶颈：不同视角下的三维一致性、刚体运动，以及修改时不破坏原内容的编辑。"
+  ],
+  "original_figure_index": 2,
+  "original_caption": "场景清单提取后，名称规范的对象直接绑定，其余由视觉模型绑定到语义部件槽位；绑定完成后运行几何、运动和保持性探针及正交形态审计，再计算任务得分。",
+  "diagram_caption": "先识别场景中各对象对应哪个部件，再在三维空间检查尺寸、运动和是否误改其他部件，最后给出得分。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.43824v1/figures/fig2_protocol.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.43824v1#S1.I1",
+    "source_hash": "0ec34e8cbe822caa993aa3b086fecd894e9a9cff0f8f7dd5605259f11b4fcb61",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  },
+  "keywords": {
+    "domain": [
+      "三维建模评测"
+    ],
+    "task_intro": [],
+    "core_idea": [
+      "模型"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.43824/assets/overview.svg"
+}

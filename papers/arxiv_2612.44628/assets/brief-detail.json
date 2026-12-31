@@ -1,0 +1,45 @@
+{
+  "domain": "机器人操作智能体",
+  "task_intro": "让机器人看懂场景后分步完成操作任务。",
+  "core_idea": "挑能学到东西的场景多练，卡住时给个提示，练时统一加视觉干扰。",
+  "inputs": "用户任务指令、多视角图像和工具反馈。",
+  "outputs": "可执行代码或工具调用，经环境执行后返回新观察。",
+  "motivation": "现有在线训练常浪费在已会或全失败的场景，进步慢且不够稳。",
+  "baseline_paradigm": "以 Fast-RUA 作为主要对照基线，在相同模型起点和相同强化学习更新次数下比较在线训练效果。",
+  "core_paradigm": "视觉语言模型作策略做闭环交互，按场景动态分配采样，失败时由教师纠正，再用分组强化学习更新并统一加视觉扰动。",
+  "core_work": "把动态配额采样、纠正蒸馏和组一致视觉增强组合成高效训练配方。",
+  "contributions": [
+    "作者对 RUA 模型在已有基础上继续训练（后训练）做了系统实验，找出哪些做法能提高生成执行过程的效率、让模型在困难任务上尝试更多不同做法，并让它在画面条件变化时仍能正常表现。作者用控制变量的对比实验和逐项去掉某些做法的实验，说明这些做法是否有效。",
+    "作者把 GoodRUA 做成一个可靠、实用的 RUA 后训练对照方法。在常规测试和考察泛化能力的测试中，它在训练效率和操作任务表现两方面都取得了明显提升。"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "图示二元终端奖励下混合组概率在高饱和与零成功两端急剧下降，并展示反馈驱动的四桶动态配额采样与闭环交互、无特权教师在失败状态介入的纠正性蒸馏，以及两路损失联合更新策略的流程；组一致视觉扰动增强在线运行，评估时禁用。",
+  "diagram_caption": "从用户任务指令与初始多视角图像出发，策略模型生成代码或工具调用，工具层执行感知与运动原语并返回新观察，策略模型据此继续或重新规划，循环直到任务完成或终止。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.44628v1/fig1_en.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.44628v1#S1.I1",
+    "source_hash": "e7b0f9102d8a868fcff0c3184e372009ac5723ef1a47ded96587214c29ec047e",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2"
+    ]
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.44628/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作智能体"
+    ],
+    "task_intro": [
+      "机器人",
+      "场景"
+    ],
+    "core_idea": [
+      "场景"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}
