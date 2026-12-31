@@ -1,0 +1,39 @@
+{
+  "domain": "机器人操作控制",
+  "task_intro": "让机器人记住看到的事并推理，再完成操作。",
+  "core_idea": "示范不只记录动作，还记录专家每步看到、记住和判断了什么，让模型照此规划并决定何时重新看。",
+  "inputs": "任务指令、相机图像与标定参数、机械臂位姿与夹爪开合、上一命令的执行反馈",
+  "outputs": "文本形式的记忆更新、推理、子任务计划与可执行运动命令，以及下次观察时机",
+  "motivation": "现有开源模型不会记住消失的证据、也不会从结果推规则，成功率很低。",
+  "baseline_paradigm": "对照是现有开放权重的机器人控制视觉语言模型，直接按指令输出动作，未专门训练记忆与推理。",
+  "core_paradigm": "把机器人控制当成多轮对话：模型结合图像、状态与反馈，在同段文本里写出记忆、推理和带观察时机的关键位姿命令，执行后回传新反馈进入下一轮。",
+  "core_work": "造出记录专家所见所记所决的示范数据，并训练9B模型一次输出记忆推理和运动命令。",
+  "contributions": [],
+  "original_figure_index": 0,
+  "original_caption": "模型在Mind2Act World中回忆此前看到的符号值来算出键盘代码，通过试探按钮学会控制规则，并预测蛋糕转动时把马卡龙放在哪里。",
+  "diagram_caption": "先输入任务指令、相机标定、初始图像与机器人状态并组装上下文，模型据此生成记忆、推理、子任务计划和关键位姿命令；执行器完成动作后，传感器按截止时间或事件采集新图像与夹爪等反馈，未结束就回到上下文组装继续决策，遇到完成或中止则输出任务结果与执行记录。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.47164v1/rollouts.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.47164v1",
+    "source_hash": "2b9a5ace4dad5855c71ce660e378f341a184355f47ab73ced78cec2b1fa25539",
+    "item_ids": []
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.47164/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作控制"
+    ],
+    "task_intro": [
+      "机器人"
+    ],
+    "core_idea": [
+      "动作",
+      "模型"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

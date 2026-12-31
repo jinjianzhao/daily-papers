@@ -1,0 +1,46 @@
+{
+  "domain": "机器人操作",
+  "task_intro": "让机器人按指令完成操作，并预测未来画面。",
+  "core_idea": "用机器人自身形状和相机视角画成一张辅助图，让动作和画面更容易对上。",
+  "inputs": "语言指令、当前多视角照片、关节和夹爪状态、相机标定参数与机器人几何模型。",
+  "outputs": "未来动作序列、未来视频画面和未来运动学画布。",
+  "motivation": "现有方法只靠画面猜动作，画面和动作容易对不上。",
+  "baseline_paradigm": "以只用RGB视频与动作联合生成的WAM模型作为主要对照基线。",
+  "core_paradigm": "用机器人几何与相机视线生成像素对齐画布，和未来视频、动作一起联合生成，执行动作后闭环重规划。",
+  "core_work": "把机器人几何和相机视线画成辅助图，和动作、画面一起预测。",
+  "contributions": [
+    "作者设计了一种叫“运动学画布”的表示方式，供这类模型使用，它把空间位置和图像对应起来。具体做法是：根据关节角度算出机器人各部件的位置，再结合从相机出发的视线，把这些信息投影到图像上，作为额外的一路输入，从而把抽象的关节指令变成图像里具体像素位置上的目标。",
+    "作者提出一种以机器人为中心的动态裁剪办法：根据机器人各部件当前的位置和相机标定参数，动态决定裁剪哪里，把更多的图像分辨率分配给机器人正在与物体交互的区域。这个过程不需要额外的外部视觉跟踪。"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "左边把相机视角和机器人表面放进同一三维空间，画成画布并围绕夹爪裁剪；右边推理时根据当前画面、状态和指令，联合预测未来动作、视频和画布。",
+  "diagram_caption": "输入指令、多视角画面、关节状态与几何参数，先渲染出运动学画布，再由共享生成主干同时产出未来动作、视频和画布，执行动作后取新观测继续循环。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.44926v1/pipeline.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.44926v1#S1.I1",
+    "source_hash": "5a6015d9f9798c38dbe82be8cf7c52c3ffb48359c7dabafd6f1dbd5a75c1e9c0",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2"
+    ]
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.44926/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作"
+    ],
+    "task_intro": [
+      "机器人",
+      "画面"
+    ],
+    "core_idea": [
+      "机器人",
+      "画面"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

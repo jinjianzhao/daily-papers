@@ -1,0 +1,38 @@
+{
+  "domain": "长视频生成",
+  "task_intro": "生成视频时，让指定主体中途进入或离开。",
+  "core_idea": "让历史只留背景和运动、由参考图决定长相，并按生成先后分开记录误差。",
+  "inputs": "文本提示、初始参考图，以及生成过程中新增或移除参考的事件。",
+  "outputs": "连续的长视频；主体按提示进入或退出，并尽量保持身份、背景和运动连续。",
+  "motivation": "现有方法参考固定、时长短，不能中途让主体进出。",
+  "baseline_paradigm": "原有参考到视频生成把参考集固定在开头，只做短视频。",
+  "core_paradigm": "把参考图、历史帧和当前帧一起生成；训练时清洗历史身份并按生成步记录误差，推理时逐块生成并把片段回灌为历史。",
+  "core_work": "提出清洗历史身份和分步记录误差的设计，并构建长时交互基准。",
+  "contributions": [],
+  "original_figure_index": 0,
+  "original_caption": "参考图、历史帧和当前帧被拼成一个序列共同计算；门控去掉历史里冗余的主体外观，以增强新参考的作用，误差库按连续生成收集误差。",
+  "diagram_caption": "系统先整理文本、初始参考图和待执行的增删事件，再读取最近历史逐块生成并播放视频；若未结束，就按到时或用户触发更新参考或提示，并把新片段尾部回灌为历史，循环直到停止或达到目标时长，最后合并输出连续长视频。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.46912v1/sr2v_method_revised.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "unavailable",
+    "source_url": "https://arxiv.org/html/2612.46912v1",
+    "source_hash": "d5db643e669819fb95610ddbf9c5aafb0ab80a9a3803f44bbfc57cbecf3599cb",
+    "item_ids": []
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.46912/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "长视频生成"
+    ],
+    "task_intro": [
+      "视频"
+    ],
+    "core_idea": [
+      "参考图"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

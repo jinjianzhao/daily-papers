@@ -1,0 +1,38 @@
+{
+  "domain": "双臂机器人操作",
+  "task_intro": "为双臂机器人长时程操作建立评测基准",
+  "core_idea": "用可重复的叠叠乐积木组织长操作任务，并让真实与仿真的场景、摩擦和评分相互对齐。",
+  "inputs": "四路RGB观测、任务指令、机器人状态，以及选定的任务族和层数。",
+  "outputs": "机械臂动作序列，以及任务成功、操作进展和非目标扰动评分。",
+  "motivation": "现有基准多为短时程弱耦合任务，二值成功率也掩盖部分完成和误碰问题。",
+  "baseline_paradigm": "现有短时程、弱耦合的机器人操作基准作为对照起点；评测时以四种现有策略模型作为动作生成基线。",
+  "core_paradigm": "用叠叠乐任务套件定义统一操作计划，校准真实到仿真的对应环境，再让策略在真实和仿真中执行并由同一评分器评估。",
+  "core_work": "构建六个任务族、虚实对齐数据和进度/扰动指标，并评测四种策略。",
+  "contributions": [],
+  "original_figure_index": 1,
+  "original_caption": "展示从真实工作站和积木重建仿真资产、对齐固定与腕部相机、拟合机器人响应参数，以及测量积木接触摩擦的过程。",
+  "diagram_caption": "任务指令和层数配置先初始化环境并给出初始观测与机器人状态；策略据此生成动作块，环境执行后返回新观测和结构状态，循环至完成、失败或超时，再由评分器统计成功、进展和非目标扰动。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.47800v1/real2sim_detail.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "unavailable",
+    "source_url": "https://arxiv.org/html/2612.47800v1",
+    "source_hash": "ad83be7980aca68d7769d62fa348c93318658290ce3c648c732b3f23fb9e7c1c",
+    "item_ids": []
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.47800/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "双臂机器人操作"
+    ],
+    "task_intro": [
+      "机器人"
+    ],
+    "core_idea": [
+      "场景"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}
