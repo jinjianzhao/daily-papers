@@ -1,0 +1,47 @@
+{
+  "domain": "机器人操作",
+  "task_intro": "让机器人看懂三维空间并完成操作。",
+  "core_idea": "给每个像素配上机器人坐标下的三维位置，边练空间问答边练操作，学会按三维几何行动。",
+  "inputs": "多视角RGB图像、与像素对齐的机器人坐标点图、语言指令、机器人状态",
+  "outputs": "空间问答的文本或三维位置/框；驱动机器人抓取、放置、堆叠的连续动作",
+  "motivation": "图像缺少以米为单位的三维几何，机器人难以精确操作。",
+  "baseline_paradigm": "原有技术起点主要是让视觉-语言-动作模型只看RGB图像，再间接推断三维几何。",
+  "core_paradigm": "把RGB与点图逐像素融合后送入视觉-语言主干，先联合学习空间问答和离散动作，再加入连续动作专家联合训练，推理时输出空间答案或动作块。",
+  "core_work": "构建点图配对语料，用空间问答和机器人演示联合预训练。",
+  "contributions": [
+    "作者提出一个叫 PointmapVLA 的模型，它是首个把以机器人为视角的点图大规模用于预训练的视觉-语言-动作模型。点图记录场景的三维位置信息，作者用这种方式让模型同时学习理解三维空间和操控机器人。",
+    "作者用21.03万条带点图的机器人示范记录，以及1070万条配有点图的三维空间看图问答样本做预训练。这样除了根据动作来学习，还教模型理解点图中的几何关系。",
+    "在 LIBERO-Plus 和 RoboCasa 两个测试中，PointmapVLA 超过近期先进的视觉-语言-动作模型（VLA）和世界-动作模型（WAM）；在真实机器人操作任务中，它也超过所有参与比较的基线方法。作者还通过去掉部分设计再比较的实验说明，以机器人为视角的点图和三维空间看图问答预训练确实带来好处。"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "展示RGB图像和对齐点图分别编码后按块融合，再送入视觉-语言主干；训练分两阶段，先联合空间问答与离散动作，再加入连续动作专家。",
+  "diagram_caption": "先由多视角RGB/深度和相机标定生成机器人坐标点图，RGB与点图按像素位置融合后由视觉-语言主干形成共享上下文；有问答请求就输出文本或三维答案，需要动作则由动作专家生成动作块并执行，再采集新观测形成闭环。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.43639v1/fig_overview_gray.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.43639v1#S1.I1",
+    "source_hash": "68e6c05523da678b042234cb32d9d127ac967f2d6cff63ced1291c86b18e516a",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.43639/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作"
+    ],
+    "task_intro": [
+      "机器人"
+    ],
+    "core_idea": [
+      "三维几何",
+      "机器人"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

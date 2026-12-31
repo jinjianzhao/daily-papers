@@ -1,0 +1,48 @@
+{
+  "domain": "机器人操作",
+  "task_intro": "让机器人按指令完成桌面抓取和放置。",
+  "core_idea": "把手、物体和放置位置的关系变成动作提示，减少对预测画面的依赖。",
+  "inputs": "立体相机图像、语言指令、机器人本体状态（关节角、末端位姿）",
+  "outputs": "未来一小段动作，驱动机器人完成抓取、放置等桌面操作",
+  "motivation": "靠预测未来画面来生成动作，容易学捷径，换空间就不行。",
+  "baseline_paradigm": "对照流程：先预测未来视觉目标，再反推动作（如DIAL）。",
+  "core_paradigm": "从立体图像和指令出发，定位手与目标并建模几何关系，生成动作提议，再与视觉目标一起由动作专家输出动作块。",
+  "core_work": "提出GRAM模型，显式建模任务实体几何关系并生成动作提议，构建空间泛化基准。",
+  "contributions": [
+    "作者提出一个叫GRAM的统一模型，把三件事合在一起：看清物体的形状和空间位置，理解物体之间的关系，以及提出候选动作。这样，那些先预测画面目标的模型（它们根据图像和语言指令决定动作）就能按需要利用对场景变化的建模和空间位置信息，帮助减少偷懒走捷径的问题，不只看表面线索。",
+    "作者推出一个叫RoboCasa-Geom的评测基准，用来系统地检查做机器人操作任务的模型，在位置和空间布局发生变化时是否还能做好，也就是它的空间泛化能力。",
+    "在RoboCasa GR1 Tabletop和RoboCasa-Geom上，GRAM取得了目前最好的表现；在和训练时见过的数据分布不同的变体上，它也有竞争力。作者还在真实的IRON人形机器人上做了实验，进一步显示它在面对空间变化时更稳定。"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "GRAM框架：从立体输入估计点图，用token定位手部与目标并构建关系，生成动作提议，再结合视觉目标由动作专家输出动作。",
+  "diagram_caption": "流程从获取语言指令、立体图像与本体状态开始，估计点图并编码语义与视觉目标，定位手部与任务目标并取得几何表示，构建实体间几何关系并生成动作提议，汇总多源表示由动作专家生成动作块，执行动作并循环。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.40603v1/framework_detailed_thick.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.40603v1#S1.I1",
+    "source_hash": "41d83a8fe0fb63a7f509b2172f29edc8757289259c786c6af120ca12ea07c47f",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.40603/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作"
+    ],
+    "task_intro": [
+      "机器人",
+      "指令"
+    ],
+    "core_idea": [
+      "画面",
+      "动作"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。"
+}

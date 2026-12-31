@@ -1,0 +1,47 @@
+{
+  "domain": "机器人操作智能体",
+  "task_intro": "让机器人看懂画面并按指令完成操作。",
+  "core_idea": "让更强的老师只在结果好坏上带学生，学生照样自己练，既缩短思考也省训练时间。",
+  "inputs": "语言指令、多视角RGB图像、机器人本体状态和交互历史",
+  "outputs": "每步的JSON工具调用、动作增量或末端位姿，直到任务结束",
+  "motivation": "智能体长思维链拖慢每步，强化学习训练动辄上万GPU小时。",
+  "baseline_paradigm": "对照流程是PEAR：用任务奖励做强化学习，训练出直接输出动作的智能体。",
+  "core_paradigm": "冻结的同家族教师在相同初始状态并行试做，只在奖励和优势上引导学生自己试错学习。",
+  "core_work": "提出纯强化学习中的特权蒸馏，用于压缩推理和低成本训练新智能体。",
+  "contributions": [
+    "作者提出一种在纯强化学习中使用的蒸馏方法，让一个学生模型向教师模型学习；这里的纯强化学习指只靠奖励信号来学习。它用对一整段执行过程的奖励来引导学生模型，并加入一个增强机制，让学生模型能够超过教师模型。",
+    "作者让 Robota-PD-Fast 在减少思考量的同时，提高一个已有程序在低投入模式下的成功率；这个程序能自己决定每一步做什么。在一个它没有训练过的双臂机器人上也能做到这一点。",
+    "Robota-PD-Lite 在同样的三个任务套件上训练时，与 PEAR LIBERO-only 表现相当，但计算量少 2.7 倍以上；它还能扩展到四个任务套件，并且对扰动的稳健程度也类似。",
+    "Robota-PD-Lite 在真实图像中定位物体的能力比基础模型和 PEAR LIBERO-only 更好，并且它保留了基础模型的通用能力。"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "训练分两阶段：第一阶段分别训练教师和学生；第二阶段冻结教师，两者从同一初始状态各自试做，用教师轨迹为学生打分，并在学生成功而教师失败时加强该成功的优势。",
+  "diagram_caption": "每轮把语言指令、两视角图像、机器人状态和历史整理成上下文，学生模型输出推理与JSON响应；若调用几何工具，就返回三维估计等结果并追加回上下文，若是动作则交控制器执行，环境返回新图像和状态，直到输出finish结束。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.46308v1/method_dual_branch_distillation.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.46308v1#S1.I1",
+    "source_hash": "a57a636b28ee378470ed1f75f1885095b3230db669a0cf29ab1349a17c313580",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3",
+      "S1.I1.i4"
+    ]
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.46308/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作智能体"
+    ],
+    "task_intro": [
+      "机器人",
+      "画面"
+    ],
+    "core_idea": []
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

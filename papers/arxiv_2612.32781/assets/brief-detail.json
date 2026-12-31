@@ -1,0 +1,48 @@
+{
+  "domain": "机器人视觉规划",
+  "task_intro": "让机器人看着目标图规划动作。",
+  "core_idea": "只预测物体位置等变化，不管不变背景，按预测变化与目标变化的接近程度挑动作。",
+  "inputs": "当前RGB观测、目标图像和可选历史。",
+  "outputs": "候选动作序列并执行首个动作块。",
+  "motivation": "现有世界模型预测整幅未来或整体特征，容易把精力花在不变背景上，难以区分动作后果。",
+  "baseline_paradigm": "原有路线是像素世界模型预测未来图像、JEPA预测未来嵌入，再用完整未来评价候选动作。",
+  "core_paradigm": "固定视觉测量从RGB读出位置、角度和尺度，预测器按动作块累积预测这些几何变化；训练时对齐观测变化，规划时用候选变化与目标变化的匹配度搜索动作。",
+  "core_work": "作者证明只预测相关变化可保持规划排序，构建ChangeJEPA并在四个任务验证。",
+  "contributions": [
+    "作者从理论上说明了：在哪些情况下，只关注与任务有关的变化，就足以制定最佳行动方案。",
+    "作者提出一个叫 ChangeJEPA 的统一框架，用来学习“事情如何变化”并据此做规划；这样，负责预测环境变化的模型就能把预测重点放在与任务有关的变化上。",
+    "作者表明，简洁的变化预测可以用较少的数据支持规划；同时，按什么来衡量和给候选动作打分，会明显影响最终选出的动作。"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "左侧展示预测器按动作块累积变化，右侧从当前与目标的图像测量变化；训练时对齐预测与观测变化，规划时搜索使预测变化接近目标变化的动作。",
+  "diagram_caption": "从当前观测和目标图提取几何量与期望变化，让候选动作预测累计变化并评分搜索，执行首块后读取新观测、重测剩余变化，再决定继续或结束。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.32781v2/overview.png",
+  "source_version": "v2",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.32781v2#S1.I1",
+    "source_hash": "9422ff2a2855e3d0cbf685630d9c763cf00a6493c25ab9c55a85e70044767a84",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  },
+  "keywords": {
+    "domain": [
+      "机器人视觉规划"
+    ],
+    "task_intro": [
+      "目标图",
+      "机器人"
+    ],
+    "core_idea": [
+      "动作",
+      "物体"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.32781/assets/overview.svg"
+}

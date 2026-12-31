@@ -1,0 +1,40 @@
+{
+  "domain": "机器人操作",
+  "task_intro": "让机器人按指令完成桌面上的长程操作任务。",
+  "core_idea": "小模型每轮只写出带位置和偏移的代码，几何计算和控制交给固定框架，代码还能自动造训练数据并加速。",
+  "inputs": "语言任务指令、多视角RGB与深度图像、机器人状态反馈、此前生成的代码历史",
+  "outputs": "每轮一个可执行Python代码单元（含2D位置、3D偏移与原语调用），结束时输出done",
+  "motivation": "端到端策略遇扰动易失灵，大模型智能体成本高延迟大，小模型又依赖外部检测器。",
+  "baseline_paradigm": "以端到端视觉-语言-动作策略和世界-动作模型为主要对照，直接把图像与指令映射为连续机器人动作。",
+  "core_paradigm": "小型视觉语言模型每轮生成一个Python代码单元，只负责指向图像2D位置并预测3D偏移，由固定的9原语执行框架完成深度查询、2D到3D反投影、相机切换与逆运动学控制，并跨轮保留代码历史。",
+  "core_work": "让小型视觉语言模型写代码控制机器人，并用代码引擎合成训练数据、加速推理。",
+  "contributions": [],
+  "original_figure_index": 0,
+  "original_caption": "每轮由小型视觉语言模型写出一段Python代码，在图像上指向一个2D位置并设定3D偏移；代码引擎依据模拟器推演填入代码模板生成训练数据；同时对比每个成功回合的推理时间，以及多个基准上的成功率。",
+  "diagram_caption": "每轮先汇集任务指令、多视角图像与深度、机器人状态反馈和此前代码；模型据此生成一个Python代码单元，框架按代码查询深度把2D位置反投影为3D点并结合3D偏移、控制夹爪与机械臂动作；环境返回新观测后循环，直到收到done结束。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.45377v1/teaser4.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "unavailable",
+    "source_url": "https://arxiv.org/html/2612.45377v1",
+    "source_hash": "aeba7a5e6c2ce907ceca7c05322ec44ca22c328d75cf45770cea35ae105cf98c",
+    "item_ids": []
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.45377/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作"
+    ],
+    "task_intro": [
+      "机器人",
+      "指令"
+    ],
+    "core_idea": [
+      "几何",
+      "代码"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}
