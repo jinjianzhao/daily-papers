@@ -1,0 +1,47 @@
+{
+  "domain": "三维场景重建",
+  "task_intro": "用生成的全景图重建能反复看的三维场景。",
+  "core_idea": "先把相互冲突的视角拼成一致的骨架，再一处一处把细节固定进同一个三维场景。",
+  "inputs": "稀疏生成的全景图及其已知相机位姿。",
+  "outputs": "可重访的持久三维高斯场景，支持新视角渲染。",
+  "motivation": "不同生成视图的几何和外观不一致，直接重建会产生重影和纹理模糊。",
+  "baseline_paradigm": "对比基线把生成视图直接当RGB监督来拟合三维高斯场景。",
+  "core_paradigm": "先用对齐深度建立几何骨架并初始化高斯场景，再在采样位置用参考图恢复渲染，反复固定目标更新场景。",
+  "core_work": "提出深度对齐、前馈高斯初始化和逐位置焊接细化流程。",
+  "contributions": [
+    "作者把画面分成小块，逐块对齐不同视角下记录“每个位置离镜头多远”的信息（方法叫 TerraAlign）。这样做是为了消除不同视角看到的场景在形状和位置上对不上的地方，并搭出一个可靠的场景基本结构。",
+    "作者专门设计了一个叫 TerraInit 的预测方法，用来改善从新视角第一次生成的画面，同时保留已经确定的场景形状和位置。",
+    "作者设计了一种按位置逐处处理的修补办法（叫 3D Spot-Welding，配合 TerraFix 使用）。它把修复出来的细节一处一处放回同一个场景中的对应位置，并通过反复更新把这些细节接进去。"
+  ],
+  "original_figure_index": 1,
+  "original_caption": "展示深度对齐、按像素表面足迹预测高斯属性，以及在各采样位置用参考视图恢复渲染并复用结果更新场景；底部比较细化前后同一新视角。",
+  "diagram_caption": "输入稀疏全景和相机后，先修正深度得到几何骨架，再初始化三维高斯场景；随后逐个采样位置渲染六面并恢复固定目标，反复更新该处场景，直到覆盖全部位置，输出可重访场景。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.42213v1/reworld_pipeline_v2.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.42213v1#S1.I1",
+    "source_hash": "d77231d6a9ccf18b5f0b9acd82bcf632419b7339fef709aac35c3d836413d521",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  },
+  "keywords": {
+    "domain": [
+      "三维场景重建"
+    ],
+    "task_intro": [
+      "三维场景"
+    ],
+    "core_idea": [
+      "三维场景",
+      "视角"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.42213/assets/overview.svg"
+}

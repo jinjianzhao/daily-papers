@@ -1,0 +1,39 @@
+{
+  "domain": "实时音视频生成",
+  "task_intro": "让系统根据连续指令实时生成带声音的视频。",
+  "core_idea": "给生成过程配一份可修改的参考清单，新指令只改受影响的部分，其余沿用，保证前后一致。",
+  "inputs": "文本或语音指令、参考图像、首帧、源视频、控制或代理视频，以及空间交互中的头部姿态与场景反馈",
+  "outputs": "带同步立体声音频的720p连续视频流，以及按当前视角重投影后的画面",
+  "motivation": "传统视频模型多针对整段视频离线生成；实时交互中未来画面未知，还要在多轮指令间保持人物和场景一致。",
+  "baseline_paradigm": "以双向音视频基础模型为原有技术起点，对整段视频进行双向注意的离线生成，本工作再将其改造为因果流式版本。",
+  "core_paradigm": "规划器把多模态输入和反馈转成状态化参考序列与交互计划，渲染器依据该序列和近期视听历史逐块因果生成同步音视频，再由分离式服务栈与空间渲染实时送达。",
+  "core_work": "构建规划器与流式渲染器协同的系统，把双向模型改为按块少步生成，并加入切换处评分与实时空间渲染。",
+  "contributions": [],
+  "original_figure_index": 0,
+  "original_caption": "规划器把多模态输入和用户反馈转换为有状态多模态参考序列，用来条件化共享的因果DiT渲染器；渲染器在每个块中以四步去噪生成720p视频及同步音频。",
+  "diagram_caption": "用户多模态输入与环境反馈先由规划代理理解并更新世界状态与条件；更新后的参考序列连同近期视听历史送入共享渲染器按块生成同步音视频，再经实时服务解码播放或驱动环境；空间交互时结合当前头部姿态与三维场景重投影出视角一致的画面；过程中收集新请求、观测与头动反馈，在下一块边界切换条件回到规划步骤。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.45408v1/gwm_arch.svg",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.45408v1",
+    "source_hash": "1106396f40de3c89f2250aad8681c0b7c835cc7430245b4f0add1a01f1ed3637",
+    "item_ids": []
+  },
+  "keywords": {
+    "domain": [
+      "实时音视频生成"
+    ],
+    "task_intro": [
+      "指令",
+      "视频"
+    ],
+    "core_idea": [
+      "指令"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.45408/assets/overview.svg"
+}

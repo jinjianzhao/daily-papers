@@ -1,0 +1,40 @@
+{
+  "domain": "机器人操作",
+  "task_intro": "让机器人按指令完成桌面的操作任务。",
+  "core_idea": "把机器人最关注的那块画面暂时遮住，比较有无这块画面时动作预测的差别，让动作更依赖眼前的真实目标。",
+  "inputs": "语言指令、相机图像、机器人本体状态，以及基础策略给出的文本到视觉注意力图。",
+  "outputs": "增强后的机器人动作指令，机器人按动作块执行。",
+  "motivation": "场景变化后，策略虽已注意到正确目标，动作却仍沿用训练时的旧位置。",
+  "baseline_paradigm": "直接使用现成的视觉-语言-动作策略，按原样生成并执行动作，不做任何额外引导。",
+  "core_paradigm": "冻结基础策略：先由其给出动作与文本到视觉注意力，遮住高关注视觉区域后再预测一次，放大两次动作预测的差异来引导动作生成，不训练也不加辅助模型。",
+  "core_work": "提出免训练的测试时引导方法，遮住高关注视觉区域并放大两次动作预测的差异。",
+  "contributions": [],
+  "original_figure_index": 0,
+  "original_caption": "给定指令，策略从原观测预测基础速度，再从遮住最受关注视觉区域的观测预测对比速度，两者按引导强度加权相加得到引导后的速度；图中注意力已落在盘子上，但基础速度仍指向盘子的训练位置，引导后速度转向盘子。",
+  "diagram_caption": "每步先由基础策略给出动作和注意力，遮住高关注视觉区域后重新预测一次，比较两次预测并放大差异后执行动作块，环境返回新图像与状态，任务未结束就重新规划。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.27445v2/libero_method_figure.png",
+  "source_version": "v2",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.27445v2",
+    "source_hash": "d03fa325db4e69e1038af74ad144066619a78a1c730c22d24eb100c7073194a9",
+    "item_ids": []
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.27445/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作"
+    ],
+    "task_intro": [
+      "机器人",
+      "指令"
+    ],
+    "core_idea": [
+      "机器人",
+      "画面"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

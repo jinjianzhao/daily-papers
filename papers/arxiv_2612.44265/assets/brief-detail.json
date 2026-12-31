@@ -1,0 +1,40 @@
+{
+  "domain": "人形机器人移动操作",
+  "task_intro": "让机器人边走边用手完成拿取物体的任务。",
+  "core_idea": "先想清楚手要怎么和物体互动，再让身体想办法做到，因此可以大量借用人的第一视角视频来学。",
+  "inputs": "语言指令、当前第一视角图像、机器人本体状态（腕相对根的位姿、根倾斜、手配置）",
+  "outputs": "未来第一视角视频预测、交互轨迹、全身运动参考，以及最终的低层电机命令",
+  "motivation": "全身示范数据太贵，现有方法难以让行走与操作持续配合。",
+  "baseline_paradigm": "原有做法是多模态大模型做规划，或由视觉-语言-动作模型、世界-动作模型直接从观察和指令生成动作。",
+  "core_paradigm": "模型分三层：先预测未来第一视角视频与手和物体的交互轨迹，再据此生成全身运动参考，最后由高频控制器跟踪输出电机指令，并用大量人类第一视角视频预训练。",
+  "core_work": "作者搭建了三层世界-动作模型，并设计了交互介导的非对称注意力和渐进训练方案。",
+  "contributions": [],
+  "original_figure_index": 1,
+  "original_caption": "整体分三部分：System 2 一起预测未来视频的潜变量与交互轨迹，引导 System 1 生成供 System 0 跟踪的全身运动；中间的注意力示意显示视觉信息只经由交互状态传到全身运动分支；训练则从第一视角操作预训练，推进到全身演示上的联合训练和任务微调。",
+  "diagram_caption": "先汇集用户的指令、当前的第一视角图像和机器人本体状态，接着 System 2 预测未来的视频与交互轨迹，System 1 生成全身运动参考，System 0 以50赫兹跟踪并输出电机命令，机器人执行后读取新画面与本体状态；如果任务没结束，就把新观察送回重新规划。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.44265v1/gamma0_method_overview.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.44265v1",
+    "source_hash": "75030bd360cd6a08ddcc54de9346db7cc5cab3eba44ae6595cef86c422b2c9be",
+    "item_ids": []
+  },
+  "keywords": {
+    "domain": [
+      "人形机器人移动操作"
+    ],
+    "task_intro": [
+      "机器人",
+      "物体"
+    ],
+    "core_idea": [
+      "身体",
+      "物体"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.44265/assets/overview.svg"
+}

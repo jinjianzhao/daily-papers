@@ -1,0 +1,38 @@
+{
+  "domain": "人与物体三维重建",
+  "task_intro": "从单张图片还原人和物体的三维姿态及接触。",
+  "core_idea": "不追求干净标注，用大量自动生成的粗略标注训练，看图一次就还原人和物体及其接触",
+  "inputs": "单张图像、人与物体的框或掩码提示，以及规范坐标下的物体网格",
+  "outputs": "同一坐标系下的人体全身体态、物体的位置朝向与大小，以及人体各点到物体的距离和接触概率",
+  "motivation": "野外图片多却缺三维标注，实验室数据泛化差，逐图拟合代价高",
+  "baseline_paradigm": "现有方法多在实验室小数据上训练，或先用现成模型初始化再做逐图拟合优化。",
+  "core_paradigm": "冻结人体先验分支，并行新增交互分支读取其特征，联合预测物体姿态尺度、人体姿态修正、手部与距离场，只训练新分支。",
+  "core_work": "自动标注145万野外样本，训练可一次预测人-物交互的模型。",
+  "contributions": [],
+  "original_figure_index": 0,
+  "original_caption": "冻结权重的原有人体预测分支与新增的并行交互分支同时工作，交互分支可读取人体分支的中间结果，一次预测物体姿态、人-物距离场、人体姿态修正和手部姿态。",
+  "diagram_caption": "图像与提示先整理出人体、物体提示和规范物体网格，人体先验分支给出初始人体，交互分支一次预测物体姿态尺度、人体修正、手部与距离场，再组装成共享的三维人-物交互并合并导出场景。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.44439v1/fig/model_arch/input.jpg",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "unavailable",
+    "source_url": "https://arxiv.org/html/2612.44439v1",
+    "source_hash": "9a4b802aeda1c03b702722afbfe320e5b20f6400b4bc8a7b8dedbd4159974557",
+    "item_ids": []
+  },
+  "keywords": {
+    "domain": [
+      "人与物体三维重建"
+    ],
+    "task_intro": [
+      "物体"
+    ],
+    "core_idea": [
+      "物体"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。",
+  "diagram_image": "/daily-papers/papers/arxiv_2612.44439/assets/overview.svg"
+}
