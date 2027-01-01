@@ -1,0 +1,47 @@
+{
+  "domain": "长视频生成",
+  "task_intro": "按文字提示生成连贯的分钟级长视频。",
+  "core_idea": "训练时随机挡住部分历史画面信息，让模型不依赖旧内容，生成时还能少读历史来加速。",
+  "inputs": "用户文本提示、已生成视频的历史缓存",
+  "outputs": "分钟级（60秒或240秒）视频",
+  "motivation": "历史缓存会把生成误差带到后面，长视频容易变形、退化；需要限制模型过度依赖不完美历史。",
+  "baseline_paradigm": "主要对照是 Self Forcing、Causal Forcing 和 LongLive 等自回归视频生成器，以及直接丢弃历史 KV 的朴素做法。",
+  "core_paradigm": "训练时在每个去噪步重采样历史掩码，保留全部键、只对历史值做无偏丢弃；推理时再随机略过部分历史 KV，同时保留固定锚点和当前块。",
+  "core_work": "提出一种不改架构的历史正则化方法，并加入推理时历史缓存丢弃。",
+  "contributions": [
+    "作者先说明：训练时如果只是简单地随机丢掉一部分过去的信息，为什么效果会变差。然后作者提出一种训练方法：在生成过程中逐步去除噪声的每一步，都重新随机决定丢掉哪些历史内容，并且只对历史内容做“随机丢掉一部分、再把留下的按比例放大”的处理；这样不会让模型对历史内容的关注产生系统性偏差，也不需要改动模型结构或训练目标。",
+    "作者展示，用上述训练方法训练后，生成模型即使只拿到一部分历史信息也能正常工作。因此在实际生成时，可以直接丢掉一部分历史记录；这样做既能减少模型每次读取历史内容的工作量，又能进一步提高生成很长一段内容时的质量。",
+    "在 Self Forcing、Causal Forcing 和 LongLive 这三种已有方法上，这种训练方法在生成60秒和240秒长的内容时，都提升了画面质量、运动表现和随时间变化的稳定性；同时，在进入稳定运行阶段后，它把每生成一小段内容所需的等待时间减少了11.1%。"
+  ],
+  "original_figure_index": 0,
+  "original_caption": "训练阶段在每个去噪步骤重采样历史掩码，保留所有键，只对历史值随机置零并重缩放；推理阶段直接丢弃部分历史 KV，但保留 sink 和当前块词元。",
+  "diagram_caption": "从接收用户提示开始，经条件编码后逐块生成；每次读取历史缓存时保留固定锚点和当前块、随机略过部分历史，生成完当前块后更新缓存，最后拼接输出长视频。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.49296v1/method.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "listed",
+    "source_url": "https://arxiv.org/html/2612.49296v1#S1.I1",
+    "source_hash": "f994be21ad32fbdf732a7d4890afc236a6165ed81c0a6910f8451943f984f361",
+    "item_ids": [
+      "S1.I1.i1",
+      "S1.I1.i2",
+      "S1.I1.i3"
+    ]
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.49296/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "长视频生成"
+    ],
+    "task_intro": [
+      "视频"
+    ],
+    "core_idea": [
+      "画面",
+      "模型"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}
