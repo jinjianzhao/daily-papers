@@ -1,0 +1,39 @@
+{
+  "domain": "机器人操作学习",
+  "task_intro": "让机器人从失败中学会改自己的动作。",
+  "core_idea": "同一失败回放两次，错误前教它预防，出错时教它恢复，只学有用的新动作。",
+  "inputs": "任务指令、失败试验录像与动作记录、可重置场景、校正执行器（冻结策略、程序或人）。",
+  "outputs": "更新后的视觉语言动作策略及其自主生成的动作。",
+  "motivation": "失败只能看出错在哪，不告诉机器人该怎么改；整次任务奖励也说不清出错瞬间的动作。",
+  "baseline_paradigm": "以 π0.5 视觉语言动作策略作为原有基线，提升其任务成功率。",
+  "core_paradigm": "运行当前策略收集失败并定位错误，在错误前和错误时分别接管生成校正，只监督有效续段，并与原始演示和历轮校正合并迭代更新同一策略。",
+  "core_work": "提出失败重放双轨接管后训练，并做片段筛选与迭代更新。",
+  "contributions": [],
+  "original_figure_index": 0,
+  "original_caption": "一轮流程中，策略每执行十个动作后重新规划；系统定位错误并测试错误前与错误时两种接管，仿真由冻结策略或程序、硬件由模型或人提供校正；策略从保留片段、较早校正和原始演示中学习。",
+  "diagram_caption": "先定位首个可见错误，回到核验过的状态；再在错误前尝试预防、在错误时尝试恢复并生成校正续段；筛掉重放前缀和局部缺陷后，把有效片段、历史校正与原始演示合并训练，更新策略后重复收集新失败。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.51119v1/full_method_compact.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.51119v1",
+    "source_hash": "5e58d23513dca6552a4126f0640334db8bf1c46bf162f07fccc38f9f304961e4",
+    "item_ids": []
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.51119/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作学习"
+    ],
+    "task_intro": [
+      "机器人",
+      "动作"
+    ],
+    "core_idea": [
+      "动作"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

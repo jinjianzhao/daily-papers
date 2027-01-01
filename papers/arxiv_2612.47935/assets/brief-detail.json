@@ -1,0 +1,40 @@
+{
+  "domain": "机器人操作控制",
+  "task_intro": "让机器人按指令完成操作，又快又省钱。",
+  "core_idea": "把执行环节做成会进化的接口：常规划得快，出错才请大模型，并让它越用越准。",
+  "inputs": "任务目标、头部与双腕多视角图像、机器人本体感觉、历史观测。",
+  "outputs": "机器人动作，以及经核验的任务进度和成功或失败结果。",
+  "motivation": "大模型每步都调用，慢又贵；直接配动作策略又常指令不合、难恢复。",
+  "baseline_paradigm": "原有层次式做法由大模型逐步指挥快速动作策略，执行框架固定，不针对策略调整指令与验证。",
+  "core_paradigm": "大模型负责规划与审核，常规操作交给快速动作策略，出错、停滞或需要精度时切到慢速路点分支；两个本地轻量模型分别提供子任务表述参考和在线执行监测，并在离线阶段持续改进。",
+  "core_work": "做出快慢混合策略、两个轻量可学习包装器和离线协同进化，并构建子任务数据。",
+  "contributions": [],
+  "original_figure_index": 0,
+  "original_caption": "在线闭环执行时，大模型把常规子任务交给快速动作策略，或改由3D点查询与路点规划接管；快速评判器筛查执行片段，连续判定完成或失败、停滞时才唤醒大模型。离线阶段外部智能体审核运行日志改进封装策略，数据飞轮用回放数据重训两个小模型。",
+  "diagram_caption": "小模型先给出下一子任务的表述参考，大模型据此规划并选择分支：常规子任务由快速策略执行；遇到错误、停滞或精度关键步骤时，改走3D点查询与路点规划。快速评判器监测执行片段，仅在判定完成、失败或停滞时唤醒大模型审核；审核后决定推进下一子任务、继续执行、重规划或结束并输出结果。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.47935v1/figure2.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.47935v1",
+    "source_hash": "7bf2309576db12d64a6db39864d2e69f1b8c6c579ef6435447626d508364285d",
+    "item_ids": []
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.47935/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作控制"
+    ],
+    "task_intro": [
+      "机器人",
+      "指令"
+    ],
+    "core_idea": [
+      "接口",
+      "模型"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}

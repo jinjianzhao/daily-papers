@@ -1,0 +1,39 @@
+{
+  "domain": "机器人操作",
+  "task_intro": "让机器人按指令完成没见过的操作任务。",
+  "core_idea": "先想象任务成功的视频，自己挑出成功的，再拿这些视频改进自己。",
+  "inputs": "机器人的初始观测画面，以及自然语言任务指令；可选保留的源任务示范视频。",
+  "outputs": "可执行的动作序列和任务执行结果；另输出经筛选的成功未来视频。",
+  "motivation": "模型难泛化到没见过的任务，判断动作对错又必须真机执行。",
+  "baseline_paradigm": "以自改进前的统一世界动作模型（Cosmos3-Nano）直接预测动作为对照起点；非统一模型VPP2外接多模态理解模型也作对照。",
+  "core_paradigm": "模型为未见任务生成多条候选未来视频并自行评估筛选，只在视频上做测试时微调，再据此预测动作，可迭代形成闭环。",
+  "core_work": "提出测试时自改进框架，用自己筛出的成功视频微调模型以提升未见任务。",
+  "contributions": [],
+  "original_figure_index": 1,
+  "original_caption": "展示两部分内容：给定一个未见任务，先扩写指令生成候选视频，再自评挑出成功视频；随后仅用这些视频监督微调统一模型以增强未见任务表现。",
+  "diagram_caption": "从初始观测和任务指令出发，先扩写指令并采样多条候选未来视频，再由视频理解判断并选出成功视频，结合源任务示范轻量更新模型，然后预测并执行动作；若任务未成功则回到生成视频步骤继续迭代。",
+  "task_style": "plain-sentence-v1",
+  "original_image": "https://arxiv.org/html/2612.51192v1/img_real_world_main.png",
+  "source_version": "v1",
+  "author_contributions": {
+    "version": "author-list-v1",
+    "status": "not_listed",
+    "source_url": "https://arxiv.org/html/2612.51192v1",
+    "source_hash": "1574a6251494f2703b88baf7b9bb9492580a25228ae17b34163d472ca9bb78a9",
+    "item_ids": []
+  },
+  "diagram_image": "/daily-papers/papers/arxiv_2612.51192/assets/overview.svg",
+  "keywords": {
+    "domain": [
+      "机器人操作"
+    ],
+    "task_intro": [
+      "机器人",
+      "指令"
+    ],
+    "core_idea": [
+      "视频"
+    ]
+  },
+  "diagram_legend": "虚线表示条件或可选先验。紫色虚线为状态回写或重试；箭头提示注明用途。"
+}
